@@ -17,4 +17,4 @@ The code style follows angular-billboard. The [ESLint configuration license](esl
 
 ## Website
 
-The static site lives in `docs/`. Open `docs/index.html` locally to preview it. GitHub Pages publishes `main` from `/docs`.
+Run `npm run build` to copy the static site from `site/` to `dist/site/`. Open `dist/site/index.html` to preview the build. The Pages workflow on `main` uploads and deploys that artifact.

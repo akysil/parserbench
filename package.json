@@ -23,6 +23,7 @@
     "name": "parserbench",
     "private": true,
     "scripts": {
+        "build": "node scripts/buildSite.ts",
         "check": "npm run typecheck && npm run lint && npm run format:check",
         "format": "prettier . --write",
         "format:check": "prettier . --check",
