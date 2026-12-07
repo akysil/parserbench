@@ -17,6 +17,6 @@ The code style follows angular-billboard. The [ESLint configuration license](esl
 
 ## Website
 
-Run `npm run build` to copy the static site from `site/` to `dist/site/`. Open `dist/site/index.html` to preview the build. The Pages workflow on `main` uploads and deploys that artifact.
+Run `npm run build` to generate the static site in `dist/site/`. The built `index.html` embeds its stylesheet so it can be opened as a standalone file. The Pages workflow on `main` uploads and deploys the same build.
 
 See [Design direction](docs/design.md) for the site's visual decisions.

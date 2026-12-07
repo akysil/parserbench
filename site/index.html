@@ -3,77 +3,132 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="description" content="ParserBench is building reproducible comparisons of npm CSV parsers across workloads and JavaScript runtimes." />
+        <meta name="description" content="Compare npm CSV parsers by throughput, parse time, memory, and output correctness." />
         <meta name="theme-color" content="#ffffff" />
         <title>ParserBench | CSV parser benchmarks</title>
-        <link rel="stylesheet" href="./styles.css" />
+        <style>
+            @import url('./styles.css');
+        </style>
     </head>
     <body>
         <a class="skip-link" href="#main">Skip to content</a>
+
         <header class="site-header">
             <div class="container header-inner">
-                <a class="wordmark" href="./"><span class="brand-mark" aria-hidden="true">[ , ]</span> ParserBench</a>
-                <nav aria-label="Main">
-                    <a href="#coverage">Benchmark plan</a>
-                    <a href="https://github.com/akysil/parserbench">GitHub <span aria-hidden="true">↗</span></a>
-                </nav>
+                <a class="wordmark" href="./"><span class="brand-mark" aria-hidden="true">[,]</span> ParserBench</a>
+                <a href="https://github.com/akysil/parserbench">GitHub <span aria-hidden="true">↗</span></a>
             </div>
         </header>
 
         <main class="container" id="main">
-            <section class="hero" aria-labelledby="title">
-                <div>
-                    <h1 id="title">Find the right <span>CSV parser.</span></h1>
-                    <p class="intro">
-                        ParserBench is building reproducible comparisons of npm CSV parsers. See how they handle the files, runtimes, and output your project needs.
-                    </p>
-                    <div class="hero-links">
-                        <a class="button" href="#coverage">See what we’ll measure <span aria-hidden="true">↓</span></a>
-                        <p class="status">Results pending</p>
-                    </div>
+            <h1 id="title">CSV parser benchmarks</h1>
+            <p class="intro">Compare npm libraries on the same CSV workload.</p>
+
+            <section class="comparison" aria-labelledby="title">
+                <div class="benchmark-context">
+                    <dl class="workload">
+                        <div>
+                            <dt>Runtime</dt>
+                            <dd>Node.js 22</dd>
+                        </div>
+                        <div>
+                            <dt>Workload</dt>
+                            <dd><a href="#sample">Quoted fields</a></dd>
+                        </div>
+                        <div>
+                            <dt>Input size</dt>
+                            <dd>10 MB</dd>
+                        </div>
+                    </dl>
+                    <p class="status" id="mock-data">Mock results</p>
                 </div>
 
-                <figure class="fixture">
-                    <figcaption>
-                        <span>quoted-fields.csv</span>
-                        <span>Example input</span>
-                    </figcaption>
-                    <pre><code><span class="csv-header">id, name, note</span>
-<span class="csv-id">01</span>,"<span class="csv-string">Acme, Inc.</span>","<span class="csv-string">Contains a comma</span>"
-<span class="csv-id">02</span>,"<span class="csv-string">Café Nord</span>","<span class="csv-string">Unicode text</span>"
-<span class="csv-id">03</span>,"<span class="csv-string">Field Lab</span>","<span class="csv-string">Line one
-Line two</span>"</code></pre>
-                    <p>Quoted commas, Unicode, and a line break inside a field.</p>
-                </figure>
+                <div class="table-scroll" role="region" aria-label="Library comparison" tabindex="0">
+                    <table aria-label="CSV parser comparison" aria-describedby="mock-data">
+                        <thead>
+                            <tr>
+                                <th scope="col">Library</th>
+                                <th scope="col">Throughput <span>MB/s</span></th>
+                                <th scope="col">Parse time <span>ms</span></th>
+                                <th scope="col">Peak memory <span>MB</span></th>
+                                <th scope="col">Correctness</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row"><a href="https://www.npmjs.com/package/papaparse">papaparse</a></th>
+                                <td>
+                                    <div class="throughput">250 <span class="bar" style="--value: 100%" aria-hidden="true"></span></div>
+                                </td>
+                                <td>40.0</td>
+                                <td>34</td>
+                                <td>Pass</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><a href="https://www.npmjs.com/package/csv-parse">csv-parse</a></th>
+                                <td>
+                                    <div class="throughput">200 <span class="bar" style="--value: 80%" aria-hidden="true"></span></div>
+                                </td>
+                                <td>50.0</td>
+                                <td>29</td>
+                                <td>Pass</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><a href="https://www.npmjs.com/package/csv-parser">csv-parser</a></th>
+                                <td>
+                                    <div class="throughput">160 <span class="bar" style="--value: 64%" aria-hidden="true"></span></div>
+                                </td>
+                                <td>62.5</td>
+                                <td>22</td>
+                                <td>Pass</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><a href="https://www.npmjs.com/package/@fast-csv/parse">@fast-csv/parse</a></th>
+                                <td>
+                                    <div class="throughput">125 <span class="bar" style="--value: 50%" aria-hidden="true"></span></div>
+                                </td>
+                                <td>80.0</td>
+                                <td>26</td>
+                                <td>Pass</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="scroll-hint">Scroll horizontally to see all metrics.</p>
             </section>
 
-            <section class="coverage" id="coverage" aria-labelledby="coverage-title">
-                <h2 id="coverage-title">The benchmark plan</h2>
-                <p class="section-intro">Each comparison will describe the workload, the runtime, and the output required of every parser.</p>
-                <dl class="coverage-grid">
-                    <div>
-                        <dt>Workloads</dt>
-                        <dd>Small files, large streams, and CSV edge cases such as quoted line breaks and mixed line endings.</dd>
-                    </div>
-                    <div>
-                        <dt>Runtimes</dt>
-                        <dd>Browser and Node.js results reported separately, with runtime versions and input modes recorded.</dd>
-                    </div>
-                    <div>
-                        <dt>Measurements</dt>
-                        <dd>Correctness, elapsed time, and memory where the runtime supports comparable measurement.</dd>
-                    </div>
-                    <div>
-                        <dt>Reproducibility</dt>
-                        <dd>Pinned package versions, public fixtures, and machine-readable results linked from each comparison.</dd>
-                    </div>
-                </dl>
-            </section>
+            <div class="details">
+                <section id="sample" aria-labelledby="sample-title">
+                    <h2 id="sample-title">Sample CSV</h2>
+                    <p>Excerpt with a quoted comma, Unicode, and an embedded line break.</p>
+                    <pre><code>id,name,note
+01,"Acme, Inc.","New customer"
+02,"Café Nord","First line
+Second line"</code></pre>
+                </section>
+
+                <section aria-labelledby="metrics-title">
+                    <h2 id="metrics-title">Metric definitions</h2>
+                    <dl class="metrics">
+                        <div>
+                            <dt>Parse time</dt>
+                            <dd>Median time to parse the input into rows.</dd>
+                        </div>
+                        <div>
+                            <dt>Throughput</dt>
+                            <dd>Input size divided by the median parse time.</dd>
+                        </div>
+                        <div>
+                            <dt>Peak memory</dt>
+                            <dd>Maximum increase in process resident memory during parsing.</dd>
+                        </div>
+                        <div>
+                            <dt>Correctness</dt>
+                            <dd>Whether parsed rows and field values match the expected output.</dd>
+                        </div>
+                    </dl>
+                </section>
+            </div>
         </main>
-
-        <footer class="container site-footer">
-            <span>ParserBench</span>
-            <a href="https://github.com/akysil/parserbench">Source on GitHub <span aria-hidden="true">↗</span></a>
-        </footer>
     </body>
 </html>
