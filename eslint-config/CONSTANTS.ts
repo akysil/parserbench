@@ -23,12 +23,12 @@ export const CONSTANT_OUTSIDE_CONSTANTS = {
 };
 
 export const INDEX_EXPORT_ALL_ONLY = {
-    message: "An index.ts holds only `export * from './fileName.ts';` lines.",
+    message: "An index.ts holds only `export * from './fileName';` lines.",
     selector: 'Program > :not(ExportAllDeclaration[exportKind="value"])',
 };
 
 export const INDEX_SIBLINGS_ONLY = {
-    message: "An index.ts re-exports sibling files only: `export * from './fileName.ts';`.",
+    message: "An index.ts re-exports sibling files only: `export * from './fileName';`.",
     selector: 'ExportAllDeclaration[source.value!=/^\\.\\/[^/]+$/], ExportAllDeclaration[exported!=null]',
 };
 
