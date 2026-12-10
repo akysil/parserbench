@@ -1,22 +1,24 @@
-import path from 'node:path';
-
 import js from '@eslint/js';
 import { defineConfig } from 'eslint/config';
 import perfectionist from 'eslint-plugin-perfectionist';
+import prettier from 'eslint-plugin-prettier/recommended';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import sortDestructureKeys from 'eslint-plugin-sort-destructure-keys';
 import tsdoc from 'eslint-plugin-tsdoc';
 import tseslint from 'typescript-eslint';
 
-import { NO_CONST_IN_DESCRIBE, NO_INLINE_HTML } from './CONSTANTS';
-
 const sortOptions = { ignoreCase: true, order: 'asc', type: 'natural' } as const;
+const files = ['**/*.{ts,tsx}'];
 
 export const typescriptConfig = defineConfig([
     {
         extends: [js.configs.recommended, tseslint.configs.recommendedTypeChecked, tseslint.configs.stylisticTypeChecked],
-        files: ['**/*.ts'],
-        languageOptions: { parserOptions: { projectService: true, tsconfigRootDir: path.dirname(import.meta.dirname) } },
+        files,
+        languageOptions: {
+            parserOptions: {
+                projectService: true,
+            },
+        },
         plugins: {
             perfectionist,
             'simple-import-sort': simpleImportSort,
@@ -24,6 +26,7 @@ export const typescriptConfig = defineConfig([
             tsdoc,
         },
         rules: {
+            '@typescript-eslint/consistent-type-definitions': 'off',
             '@typescript-eslint/explicit-function-return-type': 'error',
             '@typescript-eslint/explicit-module-boundary-types': 'error',
             '@typescript-eslint/member-ordering': [
@@ -59,6 +62,7 @@ export const typescriptConfig = defineConfig([
             '@typescript-eslint/prefer-literal-enum-member': 'error',
             '@typescript-eslint/prefer-nullish-coalescing': 'error',
             '@typescript-eslint/prefer-optional-chain': 'error',
+            '@typescript-eslint/require-await': 'off',
             '@typescript-eslint/restrict-template-expressions': 'off',
             '@typescript-eslint/switch-exhaustiveness-check': 'error',
             '@typescript-eslint/unified-signatures': 'error',
@@ -84,7 +88,13 @@ export const typescriptConfig = defineConfig([
             'simple-import-sort/imports': [
                 'error',
                 {
-                    groups: [['^\\^@'], ['^node:'], ['^@?\\w'], ['^\\.\\.(?!/?$)', '^\\.\\./?$'], ['^\\./(?=.*/)(?!/?$)', '^\\.(?!/?$)', '^\\./?$'], ['^.+\\.s?css$']],
+                    groups: [
+                        ['^\\u0000'],
+                        ['^node:', '^(child_process|crypto|fs|path|url|util)(/.*|$)'],
+                        ['^@?\\w'],
+                        ['^\\.\\.(?!/?$)', '^\\.\\./?$'],
+                        ['^\\./(?=.*/)(?!/?$)', '^\\.(?!/?$)', '^\\./?$'],
+                    ],
                 },
             ],
             'sort-destructure-keys/sort-destructure-keys': 'error',
@@ -93,16 +103,11 @@ export const typescriptConfig = defineConfig([
         },
     },
     {
-        files: ['**/*.ts'],
-        ignores: ['**/*.spec.ts'],
-        rules: {
-            'no-restricted-syntax': ['error', NO_INLINE_HTML],
-        },
+        extends: [tseslint.configs.disableTypeChecked],
+        files: ['*.config.ts', 'eslintConfig/**'],
     },
     {
-        files: ['**/*.spec.ts'],
-        rules: {
-            'no-restricted-syntax': ['error', NO_CONST_IN_DESCRIBE],
-        },
+        extends: [prettier],
+        files,
     },
 ]);

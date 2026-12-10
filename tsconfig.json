@@ -1,5 +1,6 @@
 {
     "compilerOptions": {
+        "jsx": "preserve",
         "module": "Preserve",
         "moduleResolution": "Bundler",
         "noEmit": true,
@@ -13,5 +14,5 @@
         "types": ["node"],
         "verbatimModuleSyntax": true
     },
-    "include": ["eslint.config.ts", "eslint-config/**/*.ts", "scripts/**/*.ts", "src/**/*.ts"]
+    "include": ["src", "scripts", "viteConfig", "eslintConfig", "types", "*.ts", "*.tsx"]
 }
