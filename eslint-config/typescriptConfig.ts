@@ -8,7 +8,7 @@ import sortDestructureKeys from 'eslint-plugin-sort-destructure-keys';
 import tsdoc from 'eslint-plugin-tsdoc';
 import tseslint from 'typescript-eslint';
 
-import { NO_CONST_IN_DESCRIBE, NO_INLINE_HTML } from './CONSTANTS.ts';
+import { NO_CONST_IN_DESCRIBE, NO_INLINE_HTML } from './CONSTANTS';
 
 const sortOptions = { ignoreCase: true, order: 'asc', type: 'natural' } as const;
 

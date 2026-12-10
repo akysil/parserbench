@@ -1,8 +1,16 @@
 {
+    "dependencies": {
+        "csv-parse": "^7.0.3",
+        "d3-dsv": "^3.0.2",
+        "papaparse": "^5.7.1",
+        "udsv": "^0.7.3"
+    },
     "description": "Benchmarks for npm CSV parsers",
     "devDependencies": {
         "@eslint/js": "^10.0.1",
+        "@types/d3-dsv": "^3.0.7",
         "@types/node": "^22.20.7",
+        "@types/papaparse": "^5.5.2",
         "eslint": "^10.16.0",
         "eslint-config-prettier": "^10.1.9",
         "eslint-plugin-check-file": "^3.3.2",
@@ -23,7 +31,7 @@
     "name": "parserbench",
     "private": true,
     "scripts": {
-        "build": "node scripts/buildSite.ts",
+        "build": "jiti scripts/buildSite.ts",
         "check": "npm run typecheck && npm run lint && npm run format:check",
         "format": "prettier . --write",
         "format:check": "prettier . --check",

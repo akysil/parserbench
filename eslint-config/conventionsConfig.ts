@@ -1,7 +1,7 @@
 import { defineConfig } from 'eslint/config';
 import checkFile from 'eslint-plugin-check-file';
 
-import { CONSTANT_OUTSIDE_CONSTANTS, INDEX_EXPORT_ALL_ONLY, INDEX_SIBLINGS_ONLY, NO_INLINE_HTML, NO_SCRIPT_FOLDER_IMPORT, ONE_EXPORT } from './CONSTANTS.ts';
+import { CONSTANT_OUTSIDE_CONSTANTS, INDEX_EXPORT_ALL_ONLY, INDEX_SIBLINGS_ONLY, NO_INLINE_HTML, NO_SCRIPT_FOLDER_IMPORT, ONE_EXPORT } from './CONSTANTS';
 
 const CONVENTION_FOLDERS = ['scripts', 'src', 'eslint-config'];
 

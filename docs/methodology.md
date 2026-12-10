@@ -1,27 +1,43 @@
 # Benchmark methodology
 
-## Workload
+## V0 workload
 
-For v0, run batch benchmarks in Chromium against one large UTF-8 CSV. The file includes quoted commas, escaped quotes, embedded newlines, Unicode, and empty fields. Publish its checksum, byte size, row and column counts, and the expected output checksum.
+| Setting | Value                                                                                                |
+| ------- | ---------------------------------------------------------------------------------------------------- |
+| Runtime | Chromium main thread                                                                                 |
+| Mode    | Batch                                                                                                |
+| Fixture | One large UTF-8 CSV with quoted commas, escaped quotes, embedded newlines, Unicode, and empty fields |
+| Input   | Full CSV                                                                                             |
+| Output  | All parsed rows                                                                                      |
 
-Provide the full CSV as input and collect all parsed rows.
+## Benchmark procedure
 
-## Correctness and timing
+1. **Validate in a separate run.** Compare row count and order, field count, and exact string values against the expected output. Publish timings only for packages that pass.
+2. **Prepare.** Load the package and prepare the input before starting the timer. Use the same warm-up and timed run counts for every package. Interleave package runs to reduce ordering effects.
+3. **Measure.** Start when the harness hands over the input. Stop once parsing is complete and the consumer has received the final output. Measure main-thread blocking over the same interval.
+4. **Summarize.** Retain individual samples and calculate the median for each timing metric. See [Metrics](metrics.md).
 
-Check correctness in a separate run. Verify row count and order, field count, and exact string values against the expected output. Compare timings only for configurations that pass correctness under the same thread configuration.
+## Failure records
 
-Load the package and prepare the input before timing. Start when the harness hands over the input. Stop when parsing is complete and the consumer has received the final output. Include worker messaging during parsing. Measure main-thread blocking over the parse interval. See [Metrics](metrics.md).
+- Record unsupported configurations explicitly.
+- Retain every failed attempt, including when a retry succeeds.
+- Distinguish incorrect output, parser errors, timeouts, browser crashes, and harness failures.
+- For incorrect output, record the first differing row and field.
+- Retain available console output, stack traces, and crash details with the run. Redact secrets before publishing logs.
 
-## Repeated runs and failures
+## V0 result JSON
 
-Use the same warm-up and sampling protocol for every package. Interleave package runs to reduce ordering effects. Report medians and retain individual samples. Pin the fixture size, timeout, and warm-up and sample counts before publishing the first run.
+One array. One entry per npm package with valid measurements after passing correctness.
 
-Record unsupported configurations explicitly. Keep a record of every failed attempt, even if a retry succeeds. Distinguish incorrect output, parser errors, timeouts, browser crashes, and harness failures. Record the first differing row and field for output mismatches. Retain available console output, stack traces, or crash details with the run, and remove secrets before publishing logs.
-
-## Published results
-
-Give each published run a stable URL and link to its versioned JSON. Include the run ID, harness revision, exact package and Chromium versions, fixture checksum, hardware and OS, parser options, thread configuration, sampling protocol, and attempt outcomes. Link to diagnostic logs when available.
+| Field                            | Type   | Value                                            |
+| -------------------------------- | ------ | ------------------------------------------------ |
+| `packageName`                    | string | npm package name                                 |
+| `medianParseCompletionTimeMs`    | number | Median parse completion time in milliseconds     |
+| `medianMainThreadBlockingTimeMs` | number | Median main-thread blocking time in milliseconds |
 
 ## Later
 
-Benchmark streaming separately from batch. Feed the same CSV in fixed-size chunks and consume rows incrementally without retaining the full result. Record the chunk size and measure time to the first complete data row.
+- **Run configuration.** Pin the fixture size, timeout, and warm-up and sample counts before publishing results with that setup.
+- **Streaming.** Benchmark separately from batch. Feed the same CSV in fixed-size chunks and consume rows incrementally without retaining the full result. Record chunk size and time to the first complete data row.
+- **Published metadata.** Add package and Chromium versions, fixture metadata, parser options, sampling settings, harness revision, hardware, and OS.
+- **Published run details.** Add run identifiers, attempt outcomes, diagnostic links, and running averages.
