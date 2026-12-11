@@ -11,12 +11,12 @@ Some parsers fail validation with defaults: Papa Parse adds a trailing `[""]` ro
 
 ## Options
 
-- Simplest call, defaults, `string[][]` out
+- Defaults, plus only what's needed to get every row as `string[][]`
 - Tune options and post-process until each passes
 
 ## Decision
 
-Simplest call. Wrong output from defaults is a recorded failure, not something to hide. Hangs belong to the harness, which validates under a timeout (uDSV can hang on short rows).
+Defaults, plus only what's needed to get every row as `string[][]` (e.g. uDSV's `header: () => []`). No other options or post-processing. Wrong output from defaults is a recorded failure, not something to hide. Hangs belong to the harness, which validates under a timeout (uDSV can hang on short rows).
 
 ## Consequences
 
