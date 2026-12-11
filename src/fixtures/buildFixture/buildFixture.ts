@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 
 import { CONSTANTS } from './CONSTANTS';
 
-const { casePeriod, cases, columns, currency, plainDescription, products, rowCount, updatedMonth, vendors } = CONSTANTS;
+const { casePeriod, cases, columns, currency, plain, products, rowCount, updatedMonth, vendors } = CONSTANTS;
 const { length: productCount } = products;
 const { length: vendorCount } = vendors;
 
@@ -10,7 +10,7 @@ export function buildFixture(count: number = rowCount): { csv: string; expectedR
     const dataRows: string[][] = [];
 
     for (let index = 0; index < count; index++) {
-        const { description = plainDescription, emptySku, titleSuffix = '', vendor } = cases[index % casePeriod] ?? {};
+        const { description, emptySku, titleSuffix, vendor } = cases[index % casePeriod] ?? plain;
         const id = index + 1;
         const [product, category] = products[index % productCount];
 
@@ -33,7 +33,7 @@ export function buildFixture(count: number = rowCount): { csv: string; expectedR
         encodeRow(columns) +
         dataRows
             .map((row, index) => {
-                const { quote } = cases[index % casePeriod] ?? {};
+                const { quote } = cases[index % casePeriod] ?? plain;
                 return encodeRow(row, quote);
             })
             .join('');
