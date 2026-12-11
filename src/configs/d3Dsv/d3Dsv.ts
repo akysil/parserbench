@@ -4,6 +4,7 @@ import { connector } from './connector';
 
 export const d3Dsv = {
     connector,
+    connectorUrl: new URL('./connector.ts', import.meta.url),
     name,
     version,
 };
