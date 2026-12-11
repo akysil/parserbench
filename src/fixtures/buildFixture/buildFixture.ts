@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { sha } from '../../sha';
 
 import { CONSTANTS } from './CONSTANTS';
 
@@ -31,9 +31,7 @@ export function buildFixture(count: number = ROW_COUNT): { csv: string; expected
         csv += encodeRow(row, quote);
     }
 
-    const fixtureSha = createHash('sha256').update(csv, 'utf8').digest('hex').slice(0, 12);
-
-    return { csv, expectedRows, fixtureSha };
+    return { csv, expectedRows, fixtureSha: sha(csv) };
 }
 
 function encodeRow(row: readonly string[], quote = false): string {
