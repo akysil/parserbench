@@ -14,6 +14,7 @@ npm run build     # build the site into dist/site/
 
 ## Rules
 
+- Every character must earn its place, in code and docs.
 - Read [docs/README.md](docs/README.md) before changing behavior. The architecture and decisions there are the source of truth.
 - Follow the accepted [decisions](docs/decisions/README.md). To change one, write a new ADR that supersedes it; don't silently diverge.
 - Connectors call each parser with its defaults and return `string[][]`. Don't add options or post-processing to make a parser pass ([ADR 0002](docs/decisions/0002-connectors-use-library-defaults.md)).
