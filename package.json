@@ -41,7 +41,6 @@
         "build": "jiti scripts/buildSite.ts",
         "check": "npm run typecheck && npm run lint && npm test",
         "lint": "eslint .",
-        "lint:fix": "eslint . --fix",
         "test": "vitest run --coverage",
         "typecheck": "tsc"
     },
