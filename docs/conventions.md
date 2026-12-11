@@ -15,3 +15,7 @@ Named values a unit introduces go in its `CONSTANTS.ts`, exported as one `CONSTA
 ## Destructuring
 
 Always prefer destructuring over `object.property` reads.
+
+## Hoisting
+
+Declare a value in the highest scope that has it, e.g. module level, not inside a function that reruns.
