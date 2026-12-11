@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
 
+export const QUICK_START_DESCRIPTION = 'Includes a "quick start" guide.';
+
 const columns = ['sku', 'title', 'category', 'price', 'currency', 'stock', 'active', 'vendor', 'updated_at', 'description'];
 const products = [
     ['Desk lamp', 'Lighting'],
@@ -11,7 +13,7 @@ const vendors = ['Northline', 'Oak Studio', 'Form Works', 'Field Supply'];
 const descriptions = [
     '',
     '',
-    'Includes a "quick start" guide.',
+    QUICK_START_DESCRIPTION,
     'Unpack before use.\nKeep the box for storage.',
     'Store upright.\r\nKeep dry.',
     'Label reads "small, fragile".\nHandle with care.',

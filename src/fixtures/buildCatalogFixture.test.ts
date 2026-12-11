@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 
 import { parse } from 'csv-parse/sync';
 
-import { buildCatalogFixture } from './buildCatalogFixture';
+import { buildCatalogFixture, QUICK_START_DESCRIPTION } from './buildCatalogFixture';
 
 describe('buildCatalogFixture', () => {
     it('generates the same rows, CSV, and hash for the same row count', () => {
@@ -21,7 +21,7 @@ describe('buildCatalogFixture', () => {
         expect(csv).toContain('\r\n,Desk lamp 1,Lighting,1.00,USD,0,false,Northline,2026-01-01,\r\n');
         expect(csv).toContain('\r\n"","Wall clock 2","Decor","1.37","USD","13","true","Northline","2026-01-02",""\r\n');
         expect(csv).toContain('000003,"Storage basket 3, small",Storage,1.74,USD,26,true,東京照明 💡');
-        expect(csv).toContain('"Includes a ""quick start"" guide."\r\n');
+        expect(csv).toContain(`"${QUICK_START_DESCRIPTION.replaceAll('"', '""')}"\r\n`);
         expect(csv).toContain('"Unpack before use.\nKeep the box for storage."\r\n');
         expect(csv).toContain('"Store upright.\r\nKeep dry."\r\n');
         expect(csv.endsWith('"Label reads ""small, fragile"".\nHandle with care."\r\n')).toBe(true);
