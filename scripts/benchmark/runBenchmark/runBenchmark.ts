@@ -80,7 +80,7 @@ async function bundle(): Promise<{ assets: Map<string, Asset>; codeSha: string }
     const { outputFiles } = await build({
         bundle: true,
         entryPoints: [
-            { in: fileURLToPath(new URL('./sample.ts', import.meta.url)), out: 'sample' },
+            { in: fileURLToPath(new URL('./prepareSample/prepareSample.ts', import.meta.url)), out: 'sample' },
             ...configs.map(({ connectorUrl, name }) => ({ in: fileURLToPath(connectorUrl), out: name })),
         ],
         format: 'esm',
@@ -133,11 +133,22 @@ async function runSample(browser: Browser, assets: ReadonlyMap<string, Asset>, n
             },
         );
 
-        return await beforeDeadline(
-            run.evaluate((sample) => sample()),
-            SAMPLE_TIMEOUT_MS,
-            () => ({ error: 'timeout' }),
-        );
+        let crashed = false;
+        page.once('crash', () => {
+            crashed = true;
+        });
+        try {
+            return await beforeDeadline(
+                run.evaluate((sample) => sample()),
+                SAMPLE_TIMEOUT_MS,
+                () => ({ error: 'timeout' }),
+            );
+        } catch (error) {
+            if (crashed && browser.isConnected()) {
+                return { error: 'renderer crashed' };
+            }
+            throw error;
+        }
     } finally {
         await page.close();
     }
@@ -156,8 +167,7 @@ async function beforeDeadline<T>(operation: Promise<T>, timeoutMs: number, onTim
 function median(samples: number[]): number {
     samples.sort((left, right) => left - right);
     const { length } = samples;
-    const middle = Math.floor(length / 2);
-    return length % 2 === 0 ? (samples[middle - 1] + samples[middle]) / 2 : samples[middle];
+    return (samples[Math.floor((length - 1) / 2)] + samples[Math.floor(length / 2)]) / 2;
 }
 
 function sha(value: string): string {

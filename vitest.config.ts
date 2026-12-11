@@ -4,7 +4,7 @@ export default defineConfig({
     test: {
         coverage: {
             enabled: true,
-            include: ['src/**/*.ts'],
+            include: ['src/**/*.ts', 'scripts/benchmark/runBenchmark/**/*.ts'],
             thresholds: { branches: 100, functions: 100, lines: 100, statements: 100 },
         },
         globals: true,
