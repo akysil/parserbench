@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted; failure handling superseded by ADR 0008
 date: 2026-12-10
 ---
 
@@ -16,11 +16,9 @@ Timings only count for correct output. Validation first ran separately.
 
 ## Decision
 
-- Deterministic failures, like Papa Parse's trailing `[""]`, are committed as an `error` (`kind`, `row`, `field`) in place of timings. Validation stops at the first error; an entry with `error` is incorrect.
-- Transient failures (timeout, crash, harness) are retried, logged, never committed. Previous stays untouched.
+Validation stops at the first error; an entry with `error` (`kind`, `row`, `field`) in place of timings is incorrect.
 
 ## Consequences
 
 - Every committed number comes from checked output.
-- Flaky runs can't reset counts.
 - Runs take longer.
