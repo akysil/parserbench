@@ -1,49 +1,37 @@
 import { createHash } from 'node:crypto';
 
-export const QUICK_START_DESCRIPTION = 'Includes a "quick start" guide.';
+import { catalogFixtureData } from './catalogFixtureData';
 
-const columns = ['sku', 'title', 'category', 'price', 'currency', 'stock', 'active', 'vendor', 'updated_at', 'description'];
-const products = [
-    ['Desk lamp', 'Lighting'],
-    ['Wall clock', 'Decor'],
-    ['Storage basket', 'Storage'],
-    ['Ceramic planter', 'Garden'],
-];
-const vendors = ['Northline', 'Oak Studio', 'Form Works', 'Field Supply'];
-const descriptions = [
-    '',
-    '',
-    QUICK_START_DESCRIPTION,
-    'Unpack before use.\nKeep the box for storage.',
-    'Store upright.\r\nKeep dry.',
-    'Label reads "small, fragile".\nHandle with care.',
-];
-
-export function buildCatalogFixture(rowCount = 100_000): { csv: string; expectedRows: string[][]; fixtureSha: string } {
+export function buildCatalogFixture(rowCount: number = catalogFixtureData.rowCount): {
+    csv: string;
+    expectedRows: string[][];
+    fixtureSha: string;
+} {
     if (!Number.isSafeInteger(rowCount) || rowCount < 0) {
         throw new RangeError('rowCount must be a nonnegative safe integer');
     }
 
-    const expectedRows = [columns.slice()];
+    const { columns, currency, descriptionCases, descriptions, products, smallTitleSuffix, unicodeVendor, updatedMonth, vendors } = catalogFixtureData;
+    const expectedRows: string[][] = [[...columns]];
 
     for (let index = 0; index < rowCount; index++) {
         const scenario = index % 100;
         const id = index + 1;
         const [product, category] = products[index % products.length];
-        const title = scenario === 2 ? `${product} ${id}, small` : `${product} ${id}`;
-        const vendor = scenario === 2 ? '東京照明 💡' : vendors[Math.floor(index / products.length) % vendors.length];
+        const title = `${product} ${id}${scenario === 2 ? smallTitleSuffix : ''}`;
+        const vendor = scenario === 2 ? unicodeVendor : vendors[Math.floor(index / products.length) % vendors.length];
 
         expectedRows.push([
             scenario < 2 ? '' : String(id).padStart(6, '0'),
             title,
             category,
             ((((index * 37) % 14_900) + 100) / 100).toFixed(2),
-            'USD',
+            currency,
             String((index * 13) % 500),
             String(index % 11 !== 0),
             vendor,
-            `2026-01-${String((index % 31) + 1).padStart(2, '0')}`,
-            descriptions[scenario] ?? 'Wipe clean with a damp cloth.',
+            `${updatedMonth}-${String((index % 31) + 1).padStart(2, '0')}`,
+            descriptionCases[scenario] ?? descriptions.default,
         ]);
     }
 
