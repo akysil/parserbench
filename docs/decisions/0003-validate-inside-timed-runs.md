@@ -16,7 +16,7 @@ Timings only count for correct output. Validation first ran separately.
 
 ## Decision
 
-- Deterministic failures, like Papa Parse's trailing `[""]`, are committed as `correct: false` with `error` (`kind`, `row`, `field`) and no timings.
+- Deterministic failures, like Papa Parse's trailing `[""]`, are committed as an `error` (`kind`, `row`, `field`) in place of timings. Validation stops at the first error; an entry with `error` is incorrect.
 - Transient failures (timeout, crash, harness) are retried, logged, never committed. Previous stays untouched.
 
 ## Consequences
