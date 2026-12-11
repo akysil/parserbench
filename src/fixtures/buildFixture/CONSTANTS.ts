@@ -13,18 +13,18 @@ const embeddedCrLf = { ...plain, description: 'Store upright.\r\nKeep dry.' };
 const combined = { ...plain, description: 'Label reads "small, fragile".\nHandle with care.' };
 
 export const CONSTANTS = {
-    casePeriod: 100,
-    cases: [unquotedEmptyFields, quotedEmptyFields, quotedCommaAndUnicode, embeddedLf, embeddedCrLf, combined],
-    columns: ['sku', 'title', 'category', 'price', 'currency', 'stock', 'active', 'vendor', 'updated_at', 'description'],
-    currency: 'USD',
-    plain,
-    products: [
+    CASE_PERIOD: 100,
+    CASES: [unquotedEmptyFields, quotedEmptyFields, quotedCommaAndUnicode, embeddedLf, embeddedCrLf, combined],
+    COLUMNS: ['sku', 'title', 'category', 'price', 'currency', 'stock', 'active', 'vendor', 'updated_at', 'description'],
+    CURRENCY: 'USD',
+    PLAIN: plain,
+    PRODUCTS: [
         ['Desk lamp', 'Lighting'],
         ['Wall clock', 'Decor'],
         ['Storage basket', 'Storage'],
         ['Ceramic planter', 'Garden'],
     ],
-    rowCount: 100_000,
-    updatedMonth: '2026-01',
-    vendors: ['Northline', 'Oak Studio', 'Form Works', 'Field Supply'],
+    ROW_COUNT: 100_000,
+    UPDATED_MONTH: '2026-01',
+    VENDORS: ['Northline', 'Oak Studio', 'Form Works', 'Field Supply'],
 } as const;
