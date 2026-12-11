@@ -7,4 +7,4 @@
 - Every character must earn its place, in code and docs.
 - DRY, in code and docs: state each fact once and link to it.
 - [docs/](docs/) describes what is; keep it true in the same PR as the code.
-- Record why behind hard-to-reverse choices as ADRs in [docs/decisions/](docs/decisions/). Edit until implemented; supersede after.
+- Record the why of hard-to-reverse choices as ADRs in [docs/decisions/](docs/decisions/). Edit until implemented; supersede after.
