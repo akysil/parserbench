@@ -1,8 +1,15 @@
 import { buildFixture } from './buildFixture';
 
 describe('buildFixture', () => {
-    it('generates the exact CSV and expected rows for the six special cases', () => {
-        const { csv, expectedRows } = buildFixture(6);
+    it('builds the default fixture for the benchmark', () => {
+        const { expectedRows, fixtureSha } = buildFixture();
+
+        expect(expectedRows).toHaveLength(100_001);
+        expect(fixtureSha).toBe('66deabb51924');
+    });
+
+    it('builds a smaller fixture when tests supply a row count', () => {
+        const { csv, expectedRows, fixtureSha } = buildFixture(6);
 
         expect(csv).toBe(
             [
@@ -24,12 +31,6 @@ describe('buildFixture', () => {
             ['000005', 'Desk lamp 5', 'Lighting', '2.48', 'USD', '52', 'true', 'Oak Studio', '2026-01-05', 'Store upright.\r\nKeep dry.'],
             ['000006', 'Wall clock 6', 'Decor', '2.85', 'USD', '65', 'true', 'Oak Studio', '2026-01-06', 'Label reads "small, fragile".\nHandle with care.'],
         ]);
-    });
-
-    it('keeps the default fixture size and hash stable', () => {
-        const { expectedRows, fixtureSha } = buildFixture();
-
-        expect(expectedRows).toHaveLength(100_001);
-        expect(fixtureSha).toBe('66deabb51924');
+        expect(fixtureSha).toBe('4e5bc7148320');
     });
 });
