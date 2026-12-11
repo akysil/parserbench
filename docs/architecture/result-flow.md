@@ -10,9 +10,9 @@ flowchart TD
     check -. harness failure .-> log["Failure log<br/>retried, never committed"]
     check -- pass or package error --> entry["Result entry<br/>timings, or error"]
     entry --> zod["Zod schema<br/>every fixed value is a z.literal"]
-    configs -- name · version · connectorSha --> zod
+    configs -- name · version --> zod
     fixture -- fixtureSha --> zod
-    harness["Harness bundle"]:::later -. harnessSha .-> zod
+    bundles["Bundles<br/>harness + connectors"]:::later -. codeSha .-> zod
     zod --> decide{"Does Previous parse<br/>with the new schema?"}:::branch
     previous[(Previous)] --> decide
     decide -- yes --> aggregate(["Aggregate<br/>running mean of run medians"])
