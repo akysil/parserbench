@@ -1,6 +1,6 @@
 # Conventions
 
-A unit is a source file plus the files that serve it, such as its tests and `CONSTANTS.ts`.
+A unit is one source file, e.g. `buildFixture.ts`, plus the files that exist only for it: its tests, its `CONSTANTS.ts`, its private helpers.
 
 ## Constants
 
