@@ -20,7 +20,7 @@ Validate in each run, after the timer stops; stop at the first error.
 
 - A package's wrong output, parser error, or timeout is that package's `error`, in place of timings: a deterministic string such as `timeout`, `throws: <message>`, or `row 12, field 3`. The run continues and commits.
 - An `error` sticks until the result resets ([ADR 0004](0004-key-results-with-zod-literals.md)); later runs don't replace it.
-- Harness and browser failures are retried, logged, and never committed; Previous stays untouched.
+- Harness and browser failures are retried, logged as CI artifacts, and never committed; Previous stays untouched.
 
 ## Consequences
 
