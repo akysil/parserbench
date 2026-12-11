@@ -19,7 +19,7 @@ const embeddedCrLf = { description: 'Store upright.\r\nKeep dry.' };
 const combined = { description: 'Label reads "small, fragile".\nHandle with care.' };
 const cases: readonly (RowCase | undefined)[] = [unquotedEmptyFields, quotedEmptyFields, quotedCommaAndUnicode, embeddedLf, embeddedCrLf, combined];
 
-export const fixtureData = {
+export const CONSTANTS = {
     casePeriod: 100,
     cases,
     columns: ['sku', 'title', 'category', 'price', 'currency', 'stock', 'active', 'vendor', 'updated_at', 'description'],
