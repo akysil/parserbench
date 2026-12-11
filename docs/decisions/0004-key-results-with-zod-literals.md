@@ -24,9 +24,10 @@ Zod schema with these as `z.literal`s:
 - `fixtureSha`: SHA-256 of the generated CSV, 12 hex
 - `harnessSha`: harness bundle hash, built deterministically apart from parser chunks; added once the harness exists
 
-Hashes use `node:crypto`, not git blob ids. Previous parses: aggregate. Fails: start over. One schema covers all packages, so they always share the same runs.
+Hashes use `node:crypto`, not git blob ids. Previous parses: aggregate. Fails: start over.
 
 ## Consequences
 
 - One schema both validates and defines comparability.
+- All packages come from the same runs, so they stay comparable.
 - A single bump discards all accumulated runs; batch bumps, and make one run publishable.
