@@ -223,7 +223,7 @@ tbody a:focus-visible {
 .bar {
     height: 0.25rem;
     border-radius: 1rem;
-    background: linear-gradient(to right, var(--accent) 0 var(--value), var(--accent-surface) var(--value) 100%);
+    background: linear-gradient(to right, var(--accent) 0 var(--value, 0%), var(--accent-surface) var(--value, 0%) 100%);
 }
 
 .scroll-hint {
