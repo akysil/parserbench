@@ -24,7 +24,7 @@ Zod schema with these as `z.literal`s:
 - `fixtureSha`: SHA-256 of the generated CSV, 12 hex
 - `harnessSha`: harness bundle hash, built deterministically apart from parser chunks; added once the harness exists
 
-Hashes use `node:crypto`, not git blob ids. Previous parses: aggregate. Fails: start over. Any package change resets the whole tuple, so all packages share the same runs.
+Hashes use `node:crypto`, not git blob ids. Previous parses: aggregate. Fails: start over. One schema covers all packages, so they always share the same runs.
 
 ## Consequences
 
