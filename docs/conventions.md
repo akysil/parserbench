@@ -11,3 +11,7 @@ Named values a unit introduces go in its `CONSTANTS.ts`, exported as one `CONSTA
 - A unit of 2+ files moves into a folder named after its source file, e.g. `buildFixture/`.
 - The folder's `index.ts` exports only what the unit makes public.
 - Folders nest; these rules apply at every level.
+
+## Destructuring
+
+Read properties by destructuring, e.g. `const { rowCount } = CONSTANTS;`, not `CONSTANTS.rowCount`.
