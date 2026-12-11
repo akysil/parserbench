@@ -14,4 +14,4 @@ Named values a unit introduces go in its `CONSTANTS.ts`, exported as one `CONSTA
 
 ## Destructuring
 
-Prefer destructuring over `object.property` reads.
+Always prefer destructuring over `object.property` reads.
