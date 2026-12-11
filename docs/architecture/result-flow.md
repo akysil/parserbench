@@ -1,6 +1,6 @@
 # Result flow
 
-How a run becomes a committed result. Target design; the harness isn't built yet.
+How a run becomes a committed result.
 
 ```mermaid
 flowchart TD

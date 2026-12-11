@@ -1,6 +1,6 @@
 # Result model
 
-Target design. Replaces the [v0 result JSON](../methodology.md#v0-result-json) once the harness exists.
+Target design; the harness isn't built yet.
 
 ## Shape
 
@@ -27,5 +27,4 @@ Zod schema with each value as a `z.literal`. Hashes use `node:crypto`, not git b
 
 - Previous parses with the new schema: aggregate, `count` + 1. Otherwise: new result, `count: 1`.
 - Any package change resets the whole tuple. Batch dependency bumps.
-- Value: running mean of per-run medians. Never label it a median.
-- CI commits through concurrency group `benchmark`, `queue: max`. Git history keeps old results.
+- Values: [ADR 0005](../decisions/0005-report-running-mean-of-run-medians.md). Commits: [ADR 0006](../decisions/0006-serialize-result-commits.md).

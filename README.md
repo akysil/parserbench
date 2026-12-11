@@ -1,26 +1,23 @@
 # ParserBench
 
-ParserBench compares npm packages that parse CSV.
+Benchmarks npm CSV parsers in Chromium and publishes the results to GitHub Pages.
 
 ## Development
 
-Use Node.js 22.22.2 or later in the 22.x line.
+Node.js version: [.nvmrc](.nvmrc).
 
 ```sh
 npm ci
-npm run check
+npm run check     # tsc, ESLint, Prettier; must pass
+npm run lint:fix
+npm run format
+npm run build     # site → dist/site/
 ```
 
-`npm run check` runs TypeScript, ESLint, and Prettier. Use `npm run lint:fix` to apply ESLint fixes and `npm run format` to format the workspace.
+The build inlines the stylesheet, so `dist/site/index.html` opens standalone. Pushes to `main` deploy it to Pages.
 
-The code style follows angular-billboard. The [ESLint configuration license](eslint-config/LICENSE) covers the adapted configuration.
+ESLint config is adapted from angular-billboard ([license](eslint-config/LICENSE)).
 
-## Website
+## Docs
 
-Run `npm run build` to generate the static site in `dist/site/`. The built `index.html` embeds its stylesheet so it can be opened as a standalone file. The Pages workflow on `main` uploads and deploys the same build.
-
-See [Design direction](docs/design.md) for the site's visual decisions.
-
-## Documentation
-
-[docs/](docs/README.md); agents start at [AGENTS.md](AGENTS.md).
+[docs/](docs/README.md). Agents: [AGENTS.md](AGENTS.md).

@@ -1,6 +1,6 @@
 # Decisions
 
-Short ADRs, loosely [MADR](https://adr.github.io/madr/). Write one for a choice that is hard to reverse or would surprise a newcomer: copy [template.md](template.md), take the next number, list it here. Never edit an accepted ADR's decision; supersede it.
+Short ADRs, loosely [MADR](https://adr.github.io/madr/). Write one in the same PR for a choice that is hard to reverse or would surprise a newcomer: copy [template.md](template.md), take the next number, list it here. Never edit an accepted ADR's decision; supersede it.
 
 | ADR                                                | Decision                                     |
 | -------------------------------------------------- | -------------------------------------------- |

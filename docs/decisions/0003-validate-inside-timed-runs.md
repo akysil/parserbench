@@ -7,7 +7,7 @@ date: 2026-12-10
 
 ## Context
 
-Timings only count for correct output. Methodology first validated in a separate run.
+Timings only count for correct output. Validation first ran separately.
 
 ## Options
 
@@ -18,8 +18,7 @@ Timings only count for correct output. Methodology first validated in a separate
 
 Validate in each run, after the timer stops.
 
-- Entry is a Zod union on `correct`: `true` + `values`, or `false` + deterministic `error` (`kind`, `row`, `field`).
-- Deterministic failures, like Papa Parse's trailing `[""]`, are committed.
+- Deterministic failures, like Papa Parse's trailing `[""]`, are committed as `correct: false` ([shape](../architecture/result-model.md#shape)).
 - Transient failures (timeout, crash, harness) are retried, logged, never committed. Previous stays untouched.
 
 ## Consequences
