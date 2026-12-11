@@ -20,9 +20,8 @@ Runs accumulate in CI. A run may join the previous result only if nothing affect
 Zod schema with these as `z.literal`s:
 
 - `name`, `version`: installed package
-- `connectorSha`: connector content hash
 - `fixtureSha`: SHA-256 of the generated CSV, 12 hex
-- `harnessSha`: harness bundle hash, built deterministically apart from parser chunks; added once the harness exists
+- `codeSha`: hash of every built chunk, harness and connectors ([ADR 0007](0007-harness.md))
 
 Hashes use `node:crypto`, not git blob ids. Previous parses: aggregate. Fails: start over.
 
