@@ -20,7 +20,6 @@ Architecture docs must grow with the code and serve people and AI agents.
 Markdown in `docs/`, changed in the same PR as the code. GitHub renders it; agents edit it like code.
 
 - Diagrams: Mermaid. Excalidraw only for throwaway sketches.
-- Decisions: ADRs in `docs/decisions/`.
 - Agents: `AGENTS.md`. No `CLAUDE.md`; Claude Code falls back to `AGENTS.md`.
 
 ## Consequences

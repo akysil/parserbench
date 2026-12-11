@@ -16,7 +16,7 @@ Each run reduces its samples to a median. Samples aren't kept across runs.
 
 ## Decision
 
-Running mean, updated from Previous and `count`. Label it so, never as a median.
+Update from Previous and `count`. Never label it a median.
 
 ## Consequences
 

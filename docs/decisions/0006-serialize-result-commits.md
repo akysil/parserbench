@@ -17,7 +17,7 @@ Concurrent CI runs could read the same Previous and overwrite each other.
 
 ## Decision
 
-Concurrency group with `queue: max`: one run at a time, none dropped. No archive; git history keeps old results.
+`queue: max` runs one at a time and drops none. No archive; git history keeps old results.
 
 ## Consequences
 

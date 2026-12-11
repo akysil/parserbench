@@ -16,8 +16,6 @@ Timings only count for correct output. Validation first ran separately.
 
 ## Decision
 
-Validate in each run, after the timer stops.
-
 - Deterministic failures, like Papa Parse's trailing `[""]`, are committed as `correct: false` ([shape](../architecture/result-model.md#shape)).
 - Transient failures (timeout, crash, harness) are retried, logged, never committed. Previous stays untouched.
 

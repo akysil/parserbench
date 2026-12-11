@@ -25,10 +25,6 @@
 - For incorrect output, record the first differing row and field.
 - Retain available console output, stack traces, and crash details with the run. Redact secrets before publishing logs.
 
-## Results
-
-See [Result model](architecture/result-model.md).
-
 ## Later
 
 - **Run configuration.** Pin the fixture size, timeout, and warm-up and sample counts before publishing results with that setup.
