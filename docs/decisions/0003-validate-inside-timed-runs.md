@@ -1,5 +1,5 @@
 ---
-status: accepted; failure handling and error shape superseded by ADR 0008
+status: accepted
 date: 2026-12-10
 ---
 
@@ -7,7 +7,7 @@ date: 2026-12-10
 
 ## Context
 
-Timings only count for correct output. Validation first ran separately.
+Timings only count for correct output. Validation first ran separately. uDSV hangs on short rows every time.
 
 ## Options
 
@@ -16,11 +16,14 @@ Timings only count for correct output. Validation first ran separately.
 
 ## Decision
 
-- Deterministic failures, like Papa Parse's trailing `[""]`, are committed as an `error` (`kind`, `row`, `field`) in place of timings. Validation stops at the first error; an entry with `error` is incorrect.
-- Transient failures (timeout, crash, harness) are retried, logged, never committed. Previous stays untouched.
+Validate in each run, after the timer stops; stop at the first error.
+
+- A package's wrong output, parser error, or timeout is that package's `error`, in place of timings: a deterministic string such as `timeout`, `throws: <message>`, or `row 12, field 3`. The run continues and commits.
+- Harness and browser failures are retried, logged, and never committed; Previous stays untouched.
 
 ## Consequences
 
 - Every committed number comes from checked output.
-- Flaky runs can't reset counts.
+- One package can't block a run; a flaky harness can't reset counts.
+- A flaky package timeout is committed as an error.
 - Runs take longer.
