@@ -7,7 +7,7 @@ date: 2026-12-11
 
 ## Context
 
-#5 needs a way to load each parser into Chromium, time it, and validate it. GitHub-hosted runners are noisy (about 5% run-to-run).
+[#5](https://github.com/akysil/parserbench/issues/5) needs a way to load each parser into Chromium, time it, and validate it. GitHub-hosted runners are noisy (about 5% run-to-run).
 
 ## Options
 
