@@ -2,7 +2,7 @@
 
 ## Constants
 
-Named values a scope introduces go in its `CONSTANTS.ts`, exported as one `CONSTANTS` object.
+Named values a unit introduces go in `CONSTANTS.ts` beside its main file, exported as one `CONSTANTS` object.
 
 ## Folders
 
