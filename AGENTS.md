@@ -2,6 +2,8 @@
 
 `npm run check` must pass.
 
+PR titles are [Conventional Commits](https://www.conventionalcommits.org/) subjects, e.g. `docs: add code conventions`; squash merges keep them as commit subjects.
+
 ## Rules
 
 - Every character must earn its place, in code and docs.
