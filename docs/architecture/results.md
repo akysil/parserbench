@@ -15,7 +15,7 @@ flowchart TD
     configs -- name · version --> zod
     fixture -- fixtureSha --> zod
     bundles["Bundles<br/>harness + connectors"]:::later -. codeSha .-> zod
-    chromium["Chromium"] -- chromiumVersion --> zod
+    env["Environment<br/>Chromium version"] -- envSha --> zod
     zod --> decide{"Does Previous parse<br/>with the new schema?"}:::branch
     previous[(Previous)] --> decide
     decide -- yes --> aggregate(["Aggregate<br/>running mean of run medians"])
