@@ -30,4 +30,4 @@ flowchart TD
 
 Dotted: failure, schema, or feedback. Dashed box: not built yet.
 
-Why: [ADR 0003](decisions/0003-validate-inside-timed-runs.md) (validation, failures), [0004](decisions/0004-key-results-with-zod-literals.md) (Zod key, reset), [0005](decisions/0005-report-running-mean-of-run-medians.md) (mean of medians), [0006](decisions/0006-serialize-result-commits.md) (commits).
+Why: [ADR 0003](../decisions/0003-validate-inside-timed-runs.md) (validation, failures), [0004](../decisions/0004-key-results-with-zod-literals.md) (Zod key, reset), [0005](../decisions/0005-report-running-mean-of-run-medians.md) (mean of medians), [0006](../decisions/0006-serialize-result-commits.md) (commits).
