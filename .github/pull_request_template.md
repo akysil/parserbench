@@ -1,0 +1,1 @@
+- [ ] Follows the AGENTS.md rules
