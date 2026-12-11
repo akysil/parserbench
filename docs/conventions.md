@@ -4,7 +4,7 @@ A unit is one source file, e.g. `buildFixture.ts`, plus the files that exist onl
 
 ## Constants
 
-Named values a unit introduces go in its `CONSTANTS.ts`, exported as one `CONSTANTS` object.
+Named values a unit introduces go in its `CONSTANTS.ts`, exported as one `CONSTANTS` object with CONSTANT_CASE keys.
 
 ## Folders
 
