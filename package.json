@@ -12,6 +12,8 @@
         "@types/d3-dsv": "^3.0.7",
         "@types/node": "^22.20.7",
         "@types/papaparse": "^5.5.2",
+        "@vitest/coverage-v8": "^5.1.2",
+        "@vitest/eslint-plugin": "1.6.27",
         "eslint": "^10.16.0",
         "eslint-config-prettier": "^10.1.9",
         "eslint-plugin-perfectionist": "^5.14.0",
@@ -22,7 +24,8 @@
         "jiti": "^2.7.0",
         "prettier": "^3.10.1",
         "typescript": "~5.9.3",
-        "typescript-eslint": "^8.74.0"
+        "typescript-eslint": "^8.74.0",
+        "vitest": "^5.1.2"
     },
     "engines": {
         "node": "^22.22.2"
@@ -31,11 +34,12 @@
     "private": true,
     "scripts": {
         "build": "jiti scripts/buildSite.ts",
-        "check": "npm run typecheck && npm run lint && npm run format:check",
+        "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
         "format": "prettier . --write",
         "format:check": "prettier . --check",
         "lint": "eslint .",
         "lint:fix": "eslint . --fix",
+        "test": "vitest run --coverage",
         "typecheck": "tsc"
     },
     "type": "module",
