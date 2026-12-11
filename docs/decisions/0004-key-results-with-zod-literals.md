@@ -22,6 +22,7 @@ Zod schema with these as `z.literal`s:
 - `name`, `version`: installed package
 - `fixtureSha`: SHA-256 of the generated CSV, 12 hex
 - `codeSha`: hash of every built chunk, harness and connectors ([ADR 0007](0007-harness.md))
+- `chromiumVersion`: the browser running the parsers
 
 Hashes use `node:crypto`, not git blob ids. Previous parses: aggregate. Fails: start over.
 
