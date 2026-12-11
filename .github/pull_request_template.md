@@ -1,6 +1,7 @@
 ## What and why
 
-## Docs
+## Checklist
 
-- [ ] Docs in `docs/` match this change, or none are affected
-- [ ] New or changed decisions are recorded as an ADR in `docs/decisions/`, or none were made
+- [ ] Every character earns its place: code, docs, commits, this description
+- [ ] `docs/` matches this change
+- [ ] New decisions have an ADR

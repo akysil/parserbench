@@ -1,34 +1,29 @@
 ---
 status: accepted
 date: 2026-12-10
-decision-makers: Alex
 ---
 
-# Validate output inside each run, after the timer stops
+# Validate in each run, after the timer
 
-## Context and Problem Statement
+## Context
 
-Timings are only meaningful for parsers that produce correct output. The original methodology validated in a separate run before measuring. How should correctness and failures be recorded?
+Timings only count for correct output. Methodology first validated in a separate run.
 
-## Considered Options
+## Options
 
-- Validate in a separate run before timing
-- Validate once per run, inside the run, after the timer stops
+- Separate validation run
+- Validate in each run, after the timer stops
 
-## Decision Outcome
+## Decision
 
-Chosen option: validate inside each run after the timer stops, because every committed number then comes from a run whose output was checked, and validation never affects the measurement.
+Validate in each run, after the timer stops.
 
-- Each result entry is a Zod discriminated union on `correct`: `true` with timing `values`, or `false` with a deterministic `error` (`kind`, `row`, `field`) and no timings.
-- Deterministic failures, such as Papa Parse's trailing `[""]` row, are part of the result.
-- Transient failures (timeouts, browser crashes, harness errors) are retried, then logged separately. They are never committed, and the previous result is left untouched, so one flaky run can't reset the counts.
+- Entry is a Zod union on `correct`: `true` + `values`, or `false` + deterministic `error` (`kind`, `row`, `field`).
+- Deterministic failures, like Papa Parse's trailing `[""]`, are committed.
+- Transient failures (timeout, crash, harness) are retried, logged, never committed. Previous stays untouched.
 
-### Consequences
+## Consequences
 
-- Good, because correctness is re-checked on every run instead of once.
-- Good, because a flaky environment can't change published results.
-- Bad, because each run also pays for validation, which makes runs longer.
-
-## More Information
-
-See [Result flow](../architecture/result-flow.md). This supersedes step 1 of the procedure originally in [Methodology](../methodology.md).
+- Every committed number comes from checked output.
+- Flaky runs can't reset counts.
+- Runs take longer.

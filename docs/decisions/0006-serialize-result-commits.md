@@ -1,28 +1,25 @@
 ---
 status: accepted
 date: 2026-12-10
-decision-makers: Alex
 ---
 
-# Serialize result commits in CI
+# Serialize result commits
 
-## Context and Problem Statement
+## Context
 
-Benchmark runs in CI read the previous result, aggregate, and commit the new one. Two runs at once could both read the same previous result and one would overwrite the other.
+Concurrent CI runs could read the same Previous and overwrite each other.
 
-## Considered Options
+## Options
 
-- A workflow `concurrency` group named `benchmark` with `queue: max`
-- A results branch or archive written by each run
-- Merging concurrent results after the fact
+- Concurrency group `benchmark`, `queue: max`
+- Results branch or archive
+- Merge results after the fact
 
-## Decision Outcome
+## Decision
 
-Chosen option: a `concurrency` group with `queue: max`, because GitHub then runs benchmark jobs one at a time without dropping queued ones, so each run sees the latest committed result.
+Concurrency group with `queue: max`: one run at a time, none dropped. No archive; git history keeps old results.
 
-There is no separate results branch or archive. When the tuple resets, git history keeps the old result.
+## Consequences
 
-### Consequences
-
-- Good, because there is no race and no merge logic.
-- Bad, because runs wait for each other, so a burst of pushes takes longer to publish.
+- No race, no merge logic.
+- Bursts of pushes publish slowly.

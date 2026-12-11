@@ -1,36 +1,25 @@
 ---
 status: accepted
 date: 2026-12-10
-decision-makers: Alex
 ---
 
-# Key results with Zod literals and reset the whole tuple
+# Zod literals key results; whole tuple resets
 
-## Context and Problem Statement
+## Context
 
-Results accumulate across CI runs. A new run may only be combined with the previous result if nothing that affects the numbers has changed. How do we decide whether two runs are combinable?
+Runs accumulate in CI. A run may join the previous result only if nothing affecting the numbers changed.
 
-## Considered Options
+## Options
 
-- Build a Zod schema from the current run with every fixed value as a `z.literal`, and parse the previous result with it
-- Compare a hand-written list of fields
-- Track each package's results independently
+- Zod schema of literals; parse Previous with it
+- Hand-written field comparison
+- Per-package results
 
-## Decision Outcome
+## Decision
 
-Chosen option: a Zod schema of literals, because the same schema that validates the file also defines comparability, so the two can't drift apart.
+Zod schema of literals ([keys](../architecture/result-model.md#key)). Parse succeeds: aggregate. Fails: start over. Any package change resets the whole tuple, so all packages share the same runs.
 
-- The literals are `name`, `version`, `connectorSha`, `fixtureSha` (SHA-256 of the generated CSV, 12 hex characters) and, once the harness exists, `harnessSha` (hash of the harness bundle, built separately from parser chunks with a deterministic build).
-- Hashes are content hashes computed with `node:crypto`, not git blob ids.
-- If the previous result parses, the run is aggregated. If it doesn't, a new result starts at `count: 1`.
-- Any change to any package resets the whole tuple. This is intentional: every package always shares the same runs, so they stay comparable. A single run must be publishable on its own, so batch dependency bumps.
+## Consequences
 
-### Consequences
-
-- Good, because comparability is checked mechanically, with no list of fields to maintain.
-- Good, because all packages in a result always come from the same runs.
-- Bad, because one dependency bump discards every package's accumulated runs.
-
-## More Information
-
-See [Result model](../architecture/result-model.md).
+- One schema both validates and defines comparability.
+- A single bump discards all accumulated runs; batch bumps, and make one run publishable.

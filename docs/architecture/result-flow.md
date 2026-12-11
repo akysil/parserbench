@@ -1,6 +1,6 @@
 # Result flow
 
-How a benchmark run becomes a committed result. This is the target design; the harness that implements it is not written yet.
+How a run becomes a committed result. Target design; the harness isn't built yet.
 
 ```mermaid
 flowchart TD
@@ -28,11 +28,6 @@ flowchart TD
     classDef branch fill:#ffe600,color:#111,stroke:#111
 ```
 
-Solid arrows are the main flow. Dotted arrows are branches, failures, the schema, and the feedback loop. The dashed box is not built yet.
+Dotted: failure, schema, or feedback. Dashed box: not built yet.
 
-## Reading the flow
-
-1. **One run produces one validated entry, or nothing.** Output is checked after the timer stops. Transient failures (timeouts, crashes, harness errors) are retried and logged, and the run is not committed. See [ADR 0003](../decisions/0003-validate-inside-timed-runs.md).
-2. **Everything that must stay fixed becomes a Zod literal.** Package name and version, connector hash, fixture hash, and later the harness hash. See [Result model](result-model.md).
-3. **The schema decides whether to keep averaging or start over.** If the previous result parses with the new schema, the run is aggregated; otherwise every package starts again at count 1. See [ADR 0004](../decisions/0004-key-results-with-zod-literals.md).
-4. **Commits are serialized** so concurrent CI runs can't race, and the committed result becomes the next run's Previous. Older results stay in git history.
+Why: [ADR 0003](../decisions/0003-validate-inside-timed-runs.md) (validation), [0004](../decisions/0004-key-results-with-zod-literals.md) (Zod key, reset), [0005](../decisions/0005-report-running-mean-of-run-medians.md) (mean of medians), [0006](../decisions/0006-serialize-result-commits.md) (commits). Details: [Result model](result-model.md).

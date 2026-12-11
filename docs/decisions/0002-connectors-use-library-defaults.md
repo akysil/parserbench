@@ -1,32 +1,24 @@
 ---
 status: accepted
 date: 2026-12-10
-decision-makers: Alex
 ---
 
-# Connectors call each parser with its defaults
+# Connectors use parser defaults
 
-## Context and Problem Statement
+## Context
 
-Each CSV package is wrapped in a connector that turns the benchmark fixture into rows. Some parsers fail validation with their defaults, for example Papa Parse emits a trailing `[""]` row and uDSV guesses a schema from the first line. Should connectors configure or post-process around these behaviors?
+Some parsers fail validation with defaults: Papa Parse adds a trailing `[""]` row; uDSV infers a schema from the first line.
 
-## Considered Options
+## Options
 
-- Use the simplest call with no or minimal config, returning `string[][]`
-- Tune options and post-process output until each parser passes
+- Simplest call, defaults, `string[][]` out
+- Tune options and post-process until each passes
 
-## Decision Outcome
+## Decision
 
-Chosen option: the simplest call with defaults, because the benchmark should measure what users get out of the box. A parser's default behavior that produces wrong output is recorded as a deterministic failure, not hidden by the connector.
+Simplest call. Wrong output from defaults is a recorded failure, not something to hide. Hangs belong to the harness, which validates under a timeout (uDSV can hang on short rows).
 
-Hangs or crashes caused by a parser's defaults are the harness's job. The harness runs validation with a timeout, because uDSV can hang on short rows.
+## Consequences
 
-### Consequences
-
-- Good, because connectors stay small and comparable, and results reflect real default usage.
-- Good, because a connector change is rare, so `connectorSha` rarely resets results.
-- Bad, because some parsers are marked as failing even though a one-line option would fix them.
-
-## More Information
-
-Discussed in the review of pull request #10.
+- Results reflect out-of-the-box use; connectors rarely change.
+- Some parsers fail where one option would fix them.

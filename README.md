@@ -23,4 +23,4 @@ See [Design direction](docs/design.md) for the site's visual decisions.
 
 ## Documentation
 
-See [docs/README.md](docs/README.md) for the methodology, architecture, and decision records. AI agents start from [AGENTS.md](AGENTS.md).
+[docs/](docs/README.md); agents start at [AGENTS.md](AGENTS.md).
