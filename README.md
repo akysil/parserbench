@@ -20,3 +20,7 @@ The code style follows angular-billboard. The [ESLint configuration license](esl
 Run `npm run build` to generate the static site in `dist/site/`. The built `index.html` embeds its stylesheet so it can be opened as a standalone file. The Pages workflow on `main` uploads and deploys the same build.
 
 See [Design direction](docs/design.md) for the site's visual decisions.
+
+## Documentation
+
+See [docs/README.md](docs/README.md) for the methodology, architecture, and decision records. AI agents start from [AGENTS.md](AGENTS.md).

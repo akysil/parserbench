@@ -12,7 +12,7 @@
 
 ## Benchmark procedure
 
-1. **Validate in a separate run.** Compare row count and order, field count, and exact string values against the expected output. Publish timings only for packages that pass.
+1. **Validate inside each run, after the timer stops.** Compare row count and order, field count, and exact string values against the expected output. Publish timings only for packages that pass. See [ADR 0003](decisions/0003-validate-inside-timed-runs.md).
 2. **Prepare.** Load the package and prepare the input before starting the timer. Use the same warm-up and timed run counts for every package. Interleave package runs to reduce ordering effects.
 3. **Measure.** Start when the harness hands over the input. Stop once parsing is complete and the consumer has received the final output. Measure main-thread blocking over the same interval.
 4. **Summarize.** Retain individual samples and calculate the median for each timing metric. See [Metrics](metrics.md).
@@ -28,6 +28,8 @@
 ## V0 result JSON
 
 One array. One entry per npm package with valid measurements after passing correctness.
+
+The planned replacement is described in [Result model](architecture/result-model.md).
 
 | Field                            | Type   | Value                                            |
 | -------------------------------- | ------ | ------------------------------------------------ |
