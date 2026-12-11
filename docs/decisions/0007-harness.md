@@ -20,6 +20,7 @@ date: 2026-12-11
 
 Playwright library, no test runner.
 
+- **Workload:** Chromium main thread, batch: the whole CSV in, all rows out.
 - **Bundles:** esbuild, one chunk per connector plus a harness chunk. `codeSha` hashes all chunks, so any code change resets results.
 - **Serving:** `page.route` serves bundles and fixture with COOP/COEP, so `performance.now` has 5 µs resolution, not 100 µs.
 - **Isolation:** a fresh page per package per round. Rounds interleave packages in rotating order. `gc()` (`--js-flags=--expose-gc`) before each sample.
