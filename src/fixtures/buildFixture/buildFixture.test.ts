@@ -4,15 +4,15 @@ import { buildFixture } from './index';
 const { rowCount } = CONSTANTS;
 
 describe('buildFixture', () => {
-    it('includes the default number of data rows plus a header', () => {
+    it('uses the default data row count', () => {
         const { expectedRows } = buildFixture();
 
-        expect(expectedRows).toHaveLength(rowCount + 1);
+        expect(expectedRows.slice(1)).toHaveLength(rowCount);
     });
 
-    it('includes the requested number of data rows plus a header', () => {
+    it('uses the requested data row count', () => {
         const { expectedRows } = buildFixture(6);
 
-        expect(expectedRows).toHaveLength(7);
+        expect(expectedRows.slice(1)).toHaveLength(6);
     });
 });
