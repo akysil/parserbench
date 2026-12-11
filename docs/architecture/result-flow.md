@@ -8,7 +8,7 @@ flowchart TD
     fixture["Fixture<br/>generated CSV"] -- data --> runs
     runs[["Runs<br/>timed samples"]] -- output --> check["Check output<br/>after the timer stops"]
     check -. harness failure .-> log["Failure log<br/>retried, never committed"]
-    check -- pass or package error --> entry["Result entry<br/>timings, or error (kind, row, field)"]
+    check -- pass or package error --> entry["Result entry<br/>timings, or error"]
     entry --> zod["Zod schema<br/>every fixed value is a z.literal"]
     configs -- name · version · connectorSha --> zod
     fixture -- fixtureSha --> zod

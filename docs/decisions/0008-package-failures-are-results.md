@@ -16,7 +16,7 @@ ADR 0003 treated every timeout as transient and never committed. uDSV hangs on s
 
 ## Decision
 
-A package's wrong output, parser error, or timeout is that package's `error`; the run continues and commits. Only harness and browser failures are retried, logged, and never committed; Previous stays untouched.
+A package's wrong output, parser error, or timeout is that package's `error`: a deterministic string such as `timeout`, `throws: <message>`, or `row 12, field 3`. The run continues and commits. Only harness and browser failures are retried, logged, and never committed; Previous stays untouched.
 
 ## Consequences
 

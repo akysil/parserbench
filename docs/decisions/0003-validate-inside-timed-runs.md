@@ -16,7 +16,7 @@ Timings only count for correct output. Validation first ran separately.
 
 ## Decision
 
-Validation stops at the first error; an entry with `error` (`kind`, `row`, `field`) in place of timings is incorrect.
+Validation stops at the first error; an entry with `error` in place of timings is incorrect.
 
 ## Consequences
 
