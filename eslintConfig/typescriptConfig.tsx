@@ -1,5 +1,4 @@
 import js from '@eslint/js';
-import vitest from '@vitest/eslint-plugin';
 import { defineConfig } from 'eslint/config';
 import perfectionist from 'eslint-plugin-perfectionist';
 import prettier from 'eslint-plugin-prettier/recommended';
@@ -102,11 +101,6 @@ export const typescriptConfig = defineConfig([
             'spaced-comment': ['error', 'always', { block: { balanced: true } }],
             'tsdoc/syntax': 'error',
         },
-    },
-    {
-        extends: [vitest.configs.recommended],
-        files: ['**/*.test.ts'],
-        languageOptions: { globals: vitest.environments.env.globals },
     },
     {
         extends: [tseslint.configs.disableTypeChecked],
