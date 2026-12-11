@@ -7,14 +7,15 @@ const { length: productCount } = PRODUCTS;
 const { length: vendorCount } = VENDORS;
 
 export function buildFixture(count: number = ROW_COUNT): { csv: string; expectedRows: string[][]; fixtureSha: string } {
-    const dataRows: string[][] = [];
+    const expectedRows: string[][] = [[...COLUMNS]];
+    let csv = encodeRow(COLUMNS);
 
     for (let index = 0; index < count; index++) {
-        const { description, emptySku, titleSuffix, vendor } = CASES[index % CASE_PERIOD] ?? PLAIN;
+        const { description, emptySku, quote, titleSuffix, vendor } = CASES[index % CASE_PERIOD] ?? PLAIN;
         const id = index + 1;
         const [product, category] = PRODUCTS[index % productCount];
 
-        dataRows.push([
+        const row = [
             emptySku ? '' : String(id).padStart(6, '0'),
             `${product} ${id}${titleSuffix}`,
             category,
@@ -25,18 +26,11 @@ export function buildFixture(count: number = ROW_COUNT): { csv: string; expected
             vendor ?? VENDORS[Math.floor(index / productCount) % vendorCount],
             `${UPDATED_MONTH}-${String((index % 31) + 1).padStart(2, '0')}`,
             description,
-        ]);
+        ];
+        expectedRows.push(row);
+        csv += encodeRow(row, quote);
     }
 
-    const expectedRows = [[...COLUMNS], ...dataRows];
-    const csv =
-        encodeRow(COLUMNS) +
-        dataRows
-            .map((row, index) => {
-                const { quote } = CASES[index % CASE_PERIOD] ?? PLAIN;
-                return encodeRow(row, quote);
-            })
-            .join('');
     const fixtureSha = createHash('sha256').update(csv, 'utf8').digest('hex').slice(0, 12);
 
     return { csv, expectedRows, fixtureSha };

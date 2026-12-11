@@ -1,11 +1,10 @@
 const plain = { description: 'Wipe clean with a damp cloth.', emptySku: false, quote: false, titleSuffix: '', vendor: undefined } as const;
-const commaTitleSuffix = ', small';
 const unquotedEmptyFields = { ...plain, description: '', emptySku: true };
 const quotedEmptyFields = { ...unquotedEmptyFields, quote: true };
 const quotedCommaAndUnicode = {
     ...plain,
     description: 'Includes a "quick start" guide.',
-    titleSuffix: commaTitleSuffix,
+    titleSuffix: ', small',
     vendor: '東京照明 💡',
 };
 const embeddedLf = { ...plain, description: 'Unpack before use.\nKeep the box for storage.' };
