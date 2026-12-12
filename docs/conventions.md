@@ -2,14 +2,14 @@
 
 A unit consists of an entry file and the files dedicated to it. Units may contain other units. Tests sit beside what they test.
 
-| Role      | What it is                            | Where          | Example        |
-| --------- | ------------------------------------- | -------------- | -------------- |
-| Entry     | the file the unit is named after      | root           | `udsv.ts`      |
-| Part      | a function only the entry uses        | root           | `connector.ts` |
-| Helper    | a function 2+ of the unit's files use | `helpers/`     |                |
-| Model     | an exported type                      | `models/`      | `Fixture.ts`   |
-| Constants | the unit's named values               | `CONSTANTS.ts` |                |
-| Barrel    | the unit's public surface             | `index.ts`     |                |
+| Role      | What it is                                         | Where          | Example        |
+| --------- | -------------------------------------------------- | -------------- | -------------- |
+| Entry     | the file the unit is named after                   | root           | `udsv.ts`      |
+| Part      | a step extracted from the entry's flow for clarity | root           | `connector.ts` |
+| Helper    | a stateless utility supporting the unit            | `helpers/`     |                |
+| Model     | an exported type                                   | `models/`      | `Fixture.ts`   |
+| Constants | the unit's named values                            | `CONSTANTS.ts` |                |
+| Barrel    | the unit's public surface                          | `index.ts`     |                |
 
 ## Files
 
