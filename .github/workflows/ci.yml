@@ -19,4 +19,22 @@ jobs:
                   node-version-file: .nvmrc
                   cache: npm
             - run: npm ci
+            - run: npx playwright install --with-deps --only-shell chromium
             - run: npm run check
+            - name: Benchmark
+              run: |
+                  for attempt in 1 2; do
+                      log="$RUNNER_TEMP/benchmark-$attempt.log"
+                      if npm run --silent benchmark 2>"$log"; then
+                          rm "$log"
+                          exit 0
+                      fi
+                      cat "$log" >&2
+                  done
+                  exit 1
+            - uses: actions/upload-artifact@v7
+              if: ${{ !cancelled() }}
+              with:
+                  name: benchmark-logs
+                  path: ${{ runner.temp }}/benchmark-*.log
+                  if-no-files-found: ignore
