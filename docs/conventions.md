@@ -8,16 +8,17 @@ A unit consists of an entry file and the files dedicated to it. Units may contai
 | Part      | a step extracted from the entry's flow for clarity | root           | `connector.ts` |
 | Helper    | a stateless utility supporting the unit            | `helpers/`     |                |
 | Model     | an exported type                                   | `models/`      | `Fixture.ts`   |
-| Constants | the unit's named values                            | `CONSTANTS.ts` |                |
+| Config    | parameters controlling the unit's behavior         | `CONFIG.ts`    | `ROW_COUNT`    |
+| Labels    | human-readable text                                | `LABELS.ts`    |                |
+| Constants | fixed implementation values                        | `CONSTANTS.ts` | `CSV_PATH`     |
+| Data      | static domain data                                 | `DATA.ts`      | `PRODUCTS`     |
 | Barrel    | the unit's public surface                          | `index.ts`     |                |
 
 ## Files
 
 A non-barrel file may export at most one symbol, named after the file. Types used only inside it stay in it.
 
-## Constants
-
-Named values a unit introduces go in its `CONSTANTS.ts`, exported as one `CONSTANTS` object with CONSTANT_CASE keys.
+Create only the config, labels, constants, and data files the unit needs. Each exports one object with CONSTANT_CASE keys.
 
 ## Folders
 
