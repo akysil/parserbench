@@ -2,6 +2,11 @@
 
 A unit is one source file, e.g. `fixture.ts`, plus the files that exist only for it: its tests, its `CONSTANTS.ts`, its private helpers.
 
+## Files
+
+- A file other than `index.ts` has one export, named after the file. Types used only inside it stay in it.
+- Each exported type gets its own file in the unit's `models/` folder, which has an `index.ts`.
+
 ## Constants
 
 Named values a unit introduces go in its `CONSTANTS.ts`, exported as one `CONSTANTS` object with CONSTANT_CASE keys.
@@ -9,7 +14,7 @@ Named values a unit introduces go in its `CONSTANTS.ts`, exported as one `CONSTA
 ## Folders
 
 - A unit of 3+ files, not counting `index.ts`, moves into a folder named after its source file, e.g. `fixture/`.
-- The folder's `index.ts` exports only what the unit makes public.
+- Every unit folder has an index.ts that exports only what it makes public.
 - Folders nest; these rules apply at every level.
 
 ## Destructuring

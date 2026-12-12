@@ -1,2 +1,2 @@
-export type { Fixture } from './fixture';
 export { fixture } from './fixture';
+export type { Fixture } from './models';
