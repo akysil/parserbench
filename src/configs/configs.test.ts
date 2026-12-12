@@ -4,6 +4,6 @@ import { configs } from './configs';
 
 describe('configs', () => {
     it('names each package', () => {
-        expect(map(configs, 'name')).toEqual(['papaparse', 'd3-dsv', 'csv-parse', 'udsv']);
+        expect(map(configs, 'packageName')).toEqual(['papaparse', 'd3-dsv', 'csv-parse', 'udsv']);
     });
 });

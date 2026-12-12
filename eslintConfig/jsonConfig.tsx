@@ -9,7 +9,7 @@ export const jsonConfig = defineConfig([
         language: 'json/json',
         plugins: { json, prettier },
         rules: {
-            'json/sort-keys': ['error', 'asc', { caseSensitive: false, natural: true }], //
+            'json/sort-keys': ['error', 'asc', { caseSensitive: false, natural: true }],
             'prettier/prettier': 'error',
         },
     },

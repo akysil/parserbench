@@ -12,6 +12,6 @@ describe(connector, () => {
     });
 
     it('returns rows', () => {
-        expect(connector('csv')).toBe(rows);
+        expect(connector({ csv: 'csv' })).toBe(rows);
     });
 });

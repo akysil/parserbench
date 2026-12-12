@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { sha } from '../sha';
 
 import { CONFIG } from './CONFIG';
 import { DATA } from './DATA';
@@ -10,9 +10,9 @@ const { CASES, COLUMNS, CURRENCY, PLAIN, PRODUCTS, UPDATED_MONTH, VENDORS } = DA
 const { length: productCount } = PRODUCTS;
 const { length: vendorCount } = VENDORS;
 
-export function fixture(count: number = ROW_COUNT): Fixture {
+export function fixture({ count = ROW_COUNT }: { count?: number } = {}): Fixture {
     const expectedRows: string[][] = [[...COLUMNS]];
-    let csv = encodeRow(COLUMNS);
+    let csv = encodeRow({ row: COLUMNS });
 
     for (let index = 0; index < count; index++) {
         const { description, emptySku, quote, titleSuffix, vendor } = CASES[index % CASE_PERIOD] ?? PLAIN;
@@ -32,10 +32,8 @@ export function fixture(count: number = ROW_COUNT): Fixture {
             description,
         ];
         expectedRows.push(row);
-        csv += encodeRow(row, quote);
+        csv += encodeRow({ quote, row });
     }
 
-    const fixtureSha = createHash('sha256').update(csv, 'utf8').digest('hex').slice(0, 12);
-
-    return { csv, expectedRows, fixtureSha };
+    return { csv, expectedRows, fixtureSha: sha({ value: csv }) };
 }

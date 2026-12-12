@@ -1,5 +1,5 @@
 export interface Config {
-    connector: (csv: string) => string[][];
-    name: string;
+    connector: (input: { csv: string }) => string[][];
+    packageName: string;
     version: string;
 }

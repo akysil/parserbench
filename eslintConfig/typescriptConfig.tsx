@@ -70,6 +70,7 @@ export const typescriptConfig = defineConfig([
             'arrow-body-style': ['error', 'as-needed'],
             complexity: ['error', 15],
             eqeqeq: 'error',
+            'func-style': ['error', 'declaration', { overrides: { namedExports: 'declaration' } }],
             'no-alert': 'error',
             'no-console': 'error',
             'no-debugger': 'error',
