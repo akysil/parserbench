@@ -14,7 +14,7 @@ flowchart TD
     entry --> zod["Zod schema<br/>every fixed value is a z.literal"]
     configs -- name · version --> zod
     fixture -- fixtureSha --> zod
-    bundles["Bundles<br/>harness + connectors"]:::later -. codeSha .-> zod
+    bundle["Bundle<br/>harness + configs"] -- codeSha --> zod
     env["Environment<br/>Chromium version"] -- envSha --> zod
     zod --> decide{"Does Previous parse<br/>with the new schema?"}:::branch
     previous[(Previous)] --> decide
@@ -25,10 +25,9 @@ flowchart TD
     zod -. schema .-> commit
     commit -. next run .-> previous
 
-    classDef later stroke-dasharray: 5 5
     classDef branch fill:#ffe600,color:#111,stroke:#111
 ```
 
-Dotted: failure, schema, or feedback. Dashed box: not built yet.
+Dotted: failure, schema, or feedback.
 
 Why: [ADR 0003](../decisions/0003-validate-inside-timed-runs.md) (validation, failures), [0004](../decisions/0004-key-results-with-zod-literals.md) (Zod key, reset), [0005](../decisions/0005-report-running-mean-of-run-medians.md) (mean of medians), [0006](../decisions/0006-serialize-result-commits.md) (commits).
