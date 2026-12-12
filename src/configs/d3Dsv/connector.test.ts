@@ -1,10 +1,12 @@
+import { csvParseRows } from 'd3-dsv';
+
 import { connector } from './connector';
 
-describe('connector', () => {
-    it('parses CSV to string[][]', () => {
-        expect(connector('a,b\n1,2')).toEqual([
-            ['a', 'b'],
-            ['1', '2'],
-        ]);
-    });
+vi.mock('d3-dsv');
+
+it("returns csvParseRows' rows", () => {
+    const rows = [['a']];
+    vi.mocked(csvParseRows).mockReturnValue(rows);
+    expect(connector('csv')).toBe(rows);
+    expect(csvParseRows).toHaveBeenCalledWith('csv');
 });

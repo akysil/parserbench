@@ -1,10 +1,12 @@
+import { parse } from 'csv-parse/browser/esm/sync';
+
 import { connector } from './connector';
 
-describe('connector', () => {
-    it('parses CSV to string[][]', () => {
-        expect(connector('a,b\n1,2')).toEqual([
-            ['a', 'b'],
-            ['1', '2'],
-        ]);
-    });
+vi.mock('csv-parse/browser/esm/sync');
+
+it("returns parse's rows", () => {
+    const rows = [['a']];
+    vi.mocked(parse).mockReturnValue(rows);
+    expect(connector('csv')).toBe(rows);
+    expect(parse).toHaveBeenCalledWith('csv');
 });

@@ -1,10 +1,12 @@
+import { parse } from 'papaparse';
+
 import { connector } from './connector';
 
-describe('connector', () => {
-    it('parses CSV to string[][]', () => {
-        expect(connector('a,b\n1,2')).toEqual([
-            ['a', 'b'],
-            ['1', '2'],
-        ]);
-    });
+vi.mock('papaparse', () => ({ parse: vi.fn() }));
+
+it("returns parse's data", () => {
+    const rows = [['a']];
+    vi.mocked(parse).mockReturnValue({ data: rows } as never);
+    expect(connector('csv')).toBe(rows);
+    expect(parse).toHaveBeenCalledWith('csv');
 });
