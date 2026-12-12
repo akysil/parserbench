@@ -1,4 +1,7 @@
+import { checkRows } from './checkRows';
 import { sample } from './sample';
+
+vi.mock('./checkRows');
 
 const csv = 'a,b\r\nc,d\r\n';
 const rows = [
@@ -11,8 +14,10 @@ it('times only the connector call', () => {
     expect(sample(() => rows, csv, rows)).toEqual({ batchParseTime: 3 });
 });
 
-it('reports wrong rows', () => {
-    expect(sample(() => [['a', 'b']], csv, rows)).toEqual({ error: 'rows: expected 2, got 1' });
+it("reports checkRows' error", () => {
+    vi.mocked(checkRows).mockReturnValue({ error: 'wrong' });
+    expect(sample(() => rows, csv, rows)).toEqual({ error: 'wrong' });
+    expect(checkRows).toHaveBeenCalledWith(rows, rows);
 });
 
 it.each([

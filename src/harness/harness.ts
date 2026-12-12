@@ -1,9 +1,10 @@
+import { median } from 'd3-array';
+import { zipWith } from 'lodash-es';
 import type { Browser } from 'playwright';
 
 import type { Config } from '../configs/Config';
 import type { buildFixture } from '../fixtures/buildFixture';
 import type { Run } from '../results';
-import { median } from '../results';
 import { sha } from '../sha';
 
 import { bundle } from './bundle';
@@ -28,9 +29,9 @@ export async function harness(browser: Browser, { configsUrl, fixture }: { confi
         ROUNDS,
         (name) => measure(browser, load, name),
     );
-    const entries = configs.map(({ name, version }, index) => {
-        const outcome = outcomes[index];
-        return 'error' in outcome ? { error: outcome.error, name, version } : { batchParseTime: median(outcome.samples), name, version };
-    });
+    const entries = zipWith(configs, outcomes, ({ name, version }, outcome) =>
+        // Rounds ≥ 1, so an outcome without an error has samples.
+        'error' in outcome ? { error: outcome.error, name, version } : { batchParseTime: median(outcome.samples)!, name, version },
+    );
     return { codeSha, entries, envSha: sha(browser.version()), fixtureSha };
 }
