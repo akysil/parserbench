@@ -8,7 +8,7 @@ Named values a unit introduces go in its `CONSTANTS.ts`, exported as one `CONSTA
 
 ## Folders
 
-- A unit of 2+ files moves into a folder named after its source file, e.g. `buildFixture/`.
+- A unit of 3+ files, not counting `index.ts`, moves into a folder named after its source file, e.g. `buildFixture/`.
 - The folder's `index.ts` exports only what the unit makes public.
 - Folders nest; these rules apply at every level.
 
