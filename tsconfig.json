@@ -11,8 +11,7 @@
         "skipLibCheck": true,
         "strict": true,
         "target": "ES2022",
-        "types": ["node", "vitest/globals"],
-        "verbatimModuleSyntax": true
+        "types": ["node", "vitest/globals"]
     },
     "include": ["src", "scripts", "viteConfig", "eslintConfig", "types", "*.ts", "*.tsx"]
 }

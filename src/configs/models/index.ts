@@ -1,1 +1,1 @@
-export type { Config } from './Config';
+export * from './Config';

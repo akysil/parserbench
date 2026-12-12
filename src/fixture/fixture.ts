@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 
 import { CONSTANTS } from './CONSTANTS';
-import type { Fixture } from './models';
+import { Fixture } from './models';
 
 const { CASE_PERIOD, CASES, COLUMNS, CURRENCY, PLAIN, PRODUCTS, ROW_COUNT, UPDATED_MONTH, VENDORS } = CONSTANTS;
 const { length: productCount } = PRODUCTS;

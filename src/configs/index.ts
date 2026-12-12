@@ -1,2 +1,2 @@
 export * from './configs';
-export type { Config } from './models';
+export * from './models';

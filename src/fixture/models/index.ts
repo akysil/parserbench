@@ -1,1 +1,1 @@
-export type { Fixture } from './Fixture';
+export * from './Fixture';

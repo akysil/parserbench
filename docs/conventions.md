@@ -22,7 +22,7 @@ Named values a unit introduces go in its `CONSTANTS.ts`, exported as one `CONSTA
 ## Folders
 
 - A unit of 3+ files, not counting `index.ts`, moves into a folder named after its entry, e.g. `fixture/`.
-- Every unit, `helpers/` and `models/` folder has an `index.ts` that exports only what it makes public.
+- Every unit, `helpers/` and `models/` folder has an `index.ts` that re-exports, with `export *`, only what it makes public.
 - Folders nest; these rules apply at every level.
 
 ## Destructuring
