@@ -1,6 +1,6 @@
 # Conventions
 
-A unit is an entry file plus the files below; each is a unit itself. Tests sit beside what they test.
+A unit consists of an entry file and the files dedicated to it. Units may contain other units. Tests sit beside what they test.
 
 | Role      | What it is                            | Where          | Example        |
 | --------- | ------------------------------------- | -------------- | -------------- |
@@ -13,7 +13,7 @@ A unit is an entry file plus the files below; each is a unit itself. Tests sit b
 
 ## Files
 
-A file other than `index.ts` has one export, named after the file. Types used only inside it stay in it.
+A non-barrel file may export at most one symbol, named after the file. Types used only inside it stay in it.
 
 ## Constants
 
@@ -21,18 +21,18 @@ Named values a unit introduces go in its `CONSTANTS.ts`, exported as one `CONSTA
 
 ## Folders
 
-- A unit of 3+ files, not counting `index.ts`, moves into a folder named after its entry, e.g. `fixture/`.
+- At 3+ files, move the unit into a folder named after its entry, e.g. `fixture/`. Count tests and exclude barrels. Count each nested unit once.
 - Every unit, `helpers/` and `models/` folder has an `index.ts` that re-exports, with `export *`, only what it makes public.
-- Folders nest; these rules apply at every level.
+- Import files within a unit directly. Use another unit's barrel when it has one.
 
 ## Destructuring
 
-Always prefer destructuring over `object.property` reads.
+Prefer destructuring over `object.property` reads.
 
 ## Hoisting
 
-Declare a value in the highest scope that has it, e.g. module level, not inside a function that reruns.
+Hoist immutable values to the highest scope where they remain valid.
 
 ## Libraries
 
-Prefer a library function to writing our own.
+Prefer existing library functions over custom implementations.
