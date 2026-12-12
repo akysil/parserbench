@@ -1,11 +1,16 @@
 # Conventions
 
-A unit is one source file, e.g. `fixture.ts`, plus the files that exist only for it: its tests, its `CONSTANTS.ts`, its private helpers.
+A unit is one source file, e.g. `fixture.ts`, plus the files that exist only for it: its tests, its `CONSTANTS.ts`, its helpers.
 
 ## Files
 
 - A file other than `index.ts` has one export, named after the file. Types used only inside it stay in it.
 - Each exported type gets its own file in the unit's `models/` folder, which has an `index.ts`.
+
+## Helpers
+
+- A procedure several of a unit's files reuse goes in its `helpers/` folder, which has an `index.ts`. Other procedures stay at the unit root.
+- Each helper is a unit; these rules apply to it.
 
 ## Constants
 
