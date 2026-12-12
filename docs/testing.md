@@ -16,7 +16,7 @@ vi.mock('dependency', () => ({
 
 let result: Result;
 
-describe(`${unit.name}`, () => {
+describe(unit, () => {
     beforeEach(() => {
         result = fresh();
     });
@@ -29,4 +29,4 @@ describe(`${unit.name}`, () => {
 
 - Mock modules with a `vi.mock` factory that reads module-level variables.
 - Declare those variables with `let` below the mocks; assign them in `beforeEach`.
-- Name the `describe` block `${unit.name}`, so it follows renames.
+- Name the `describe` block after the unit: `describe(unit, …)`, so it follows renames.

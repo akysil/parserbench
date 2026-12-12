@@ -1,16 +1,16 @@
 import { CONSTANTS } from './CONSTANTS';
-import { buildFixture } from './index';
+import { fixture } from './fixture';
 
 const { ROW_COUNT } = CONSTANTS;
 
-describe('buildFixture', () => {
+describe(fixture, () => {
     it('includes the default number of data rows plus a header', () => {
-        const { expectedRows } = buildFixture();
+        const { expectedRows } = fixture();
         expect(expectedRows).toHaveLength(ROW_COUNT + 1);
     });
 
     it('includes the requested number of data rows plus a header', () => {
-        const { expectedRows } = buildFixture(6);
+        const { expectedRows } = fixture(6);
         expect(expectedRows).toHaveLength(7);
     });
 });
