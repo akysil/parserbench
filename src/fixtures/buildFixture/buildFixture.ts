@@ -36,6 +36,7 @@ export function buildFixture(count: number = ROW_COUNT): { csv: string; expected
     return { csv, expectedRows, fixtureSha };
 }
 
+// Hand-written: library encoders are contestants or ship with one.
 function encodeRow(row: readonly string[], quote = false): string {
     return row.map((value) => encodeField(value, quote)).join(',') + '\r\n';
 }
