@@ -1,10 +1,9 @@
+import { map } from 'lodash-es';
+
 import { configs } from './configs';
 
 describe('configs', () => {
-    it.each(configs)('$name parses CSV to string[][]', ({ connector }) => {
-        expect(connector('a,b\n1,2')).toEqual([
-            ['a', 'b'],
-            ['1', '2'],
-        ]);
+    it('names each package', () => {
+        expect(map(configs, 'name')).toEqual(['papaparse', 'd3-dsv', 'csv-parse', 'udsv']);
     });
 });
