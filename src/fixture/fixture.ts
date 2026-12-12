@@ -6,7 +6,13 @@ const { CASE_PERIOD, CASES, COLUMNS, CURRENCY, PLAIN, PRODUCTS, ROW_COUNT, UPDAT
 const { length: productCount } = PRODUCTS;
 const { length: vendorCount } = VENDORS;
 
-export function buildFixture(count: number = ROW_COUNT): { csv: string; expectedRows: string[][]; fixtureSha: string } {
+export interface Fixture {
+    csv: string;
+    expectedRows: string[][];
+    fixtureSha: string;
+}
+
+export function fixture(count: number = ROW_COUNT): Fixture {
     const expectedRows: string[][] = [[...COLUMNS]];
     let csv = encodeRow(COLUMNS);
 
