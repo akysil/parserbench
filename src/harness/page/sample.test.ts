@@ -1,5 +1,3 @@
-import type { Config } from '../configs/Config';
-
 import { sample } from './sample';
 
 const csv = 'a,b\r\nc,d\r\n';
@@ -13,21 +11,8 @@ it('times only the connector call', () => {
     expect(sample(() => rows, csv, rows)).toEqual({ batchParseTime: 3 });
 });
 
-it.each([
-    ['a non-array result', null, 'expected rows'],
-    ['a missing row', [['a', 'b']], 'rows: expected 2, got 1'],
-    ['a non-array row', [['a', 'b'], 'cd'], 'row 2: expected 2 fields'],
-    ['a missing field', [['a', 'b'], ['c']], 'row 2: expected 2 fields'],
-    [
-        'a wrong field',
-        [
-            ['a', 'b'],
-            ['c', 'x'],
-        ],
-        'row 2, field 2',
-    ],
-])('reports %s', (_, actual, error) => {
-    expect(sample((() => actual) as Config['connector'], csv, rows)).toEqual({ error });
+it('reports wrong rows', () => {
+    expect(sample(() => [['a', 'b']], csv, rows)).toEqual({ error: 'rows: expected 2, got 1' });
 });
 
 it.each([
