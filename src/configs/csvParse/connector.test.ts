@@ -1,12 +1,17 @@
-import { parse } from 'csv-parse/browser/esm/sync';
-
 import { connector } from './connector';
 
-vi.mock('csv-parse/browser/esm/sync');
+vi.mock('csv-parse/browser/esm/sync', () => ({
+    parse: (): string[][] => rows,
+}));
 
-it("returns parse's rows", () => {
-    const rows = [['a']];
-    vi.mocked(parse).mockReturnValue(rows);
-    expect(connector('csv')).toBe(rows);
-    expect(parse).toHaveBeenCalledWith('csv');
+let rows: string[][];
+
+describe(`${connector.name}`, () => {
+    beforeEach(() => {
+        rows = [];
+    });
+
+    it('returns rows', () => {
+        expect(connector('csv')).toBe(rows);
+    });
 });

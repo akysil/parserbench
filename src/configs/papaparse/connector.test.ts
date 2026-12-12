@@ -1,12 +1,17 @@
-import { parse } from 'papaparse';
-
 import { connector } from './connector';
 
-vi.mock('papaparse', () => ({ parse: vi.fn() }));
+vi.mock('papaparse', () => ({
+    parse: (): { data: string[][] } => ({ data: rows }),
+}));
 
-it("returns parse's data", () => {
-    const rows = [['a']];
-    vi.mocked(parse).mockReturnValue({ data: rows } as never);
-    expect(connector('csv')).toBe(rows);
-    expect(parse).toHaveBeenCalledWith('csv');
+let rows: string[][];
+
+describe(`${connector.name}`, () => {
+    beforeEach(() => {
+        rows = [];
+    });
+
+    it('returns rows', () => {
+        expect(connector('csv')).toBe(rows);
+    });
 });

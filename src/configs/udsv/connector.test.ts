@@ -1,11 +1,20 @@
-import { initParser } from 'udsv';
+import { constant, noop } from 'lodash-es';
 
 import { connector } from './connector';
 
-vi.mock('udsv');
+vi.mock('udsv', () => ({
+    inferSchema: noop,
+    initParser: constant({ stringArrs: (): string[][] => rows }),
+}));
 
-it("returns stringArrs' rows", () => {
-    const rows = [['a']];
-    vi.mocked(initParser).mockReturnValue({ stringArrs: () => rows } as never);
-    expect(connector('csv')).toBe(rows);
+let rows: string[][];
+
+describe(`${connector.name}`, () => {
+    beforeEach(() => {
+        rows = [];
+    });
+
+    it('returns rows', () => {
+        expect(connector('csv')).toBe(rows);
+    });
 });
