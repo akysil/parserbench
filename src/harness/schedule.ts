@@ -1,4 +1,4 @@
-import type { Sample } from '../sample';
+import type { Sample } from './sample';
 
 export type Outcome = { error: string } | { samples: number[] };
 

@@ -1,4 +1,4 @@
-import type { Config } from '../../configs/Config';
+import type { Config } from '../configs/Config';
 
 import { sample } from './sample';
 

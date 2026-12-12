@@ -1,4 +1,4 @@
-import type { Config } from '../../configs/Config';
+import type { Config } from '../configs/Config';
 
 export type Sample = { batchParseTime: number } | { error: string };
 
