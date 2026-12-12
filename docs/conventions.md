@@ -19,3 +19,7 @@ Always prefer destructuring over `object.property` reads.
 ## Hoisting
 
 Declare a value in the highest scope that has it, e.g. module level, not inside a function that reruns.
+
+## Libraries
+
+Prefer a library function to writing our own.
