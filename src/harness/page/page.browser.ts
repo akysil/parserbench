@@ -1,6 +1,6 @@
-import { configs } from '../configs';
+import { configs } from '../../configs';
+import { CONSTANTS } from '../CONSTANTS';
 
-import { CONSTANTS } from './CONSTANTS';
 import type { Sample } from './sample';
 import { sample } from './sample';
 

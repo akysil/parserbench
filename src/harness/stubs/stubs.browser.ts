@@ -1,4 +1,4 @@
-import type { Config } from '../configs/Config';
+import type { Config } from '../../configs/Config';
 
 const version = '1.0.0';
 

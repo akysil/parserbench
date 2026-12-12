@@ -1,4 +1,4 @@
-import type { Sample } from './sample';
+import type { Sample } from './page';
 import { schedule } from './schedule';
 
 it('rotates the starting package each round', async () => {

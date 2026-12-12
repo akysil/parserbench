@@ -26,7 +26,7 @@ afterEach(async () => {
 }, 30_000);
 
 it("reports each package's median or first error", { timeout: 60_000 }, async () => {
-    const run = await harness(browser, { configsUrl: new URL('./stubConfigs.browser.ts', import.meta.url), fixture });
+    const run = await harness(browser, { configsUrl: new URL('./stubs/stubs.browser.ts', import.meta.url), fixture });
     expect(run).toEqual({
         codeSha: sha,
         entries: [
@@ -41,6 +41,6 @@ it("reports each package's median or first error", { timeout: 60_000 }, async ()
 });
 
 it('rejects when the browser closes mid-sample', { timeout: 30_000 }, async () => {
-    const run = harness(browser, { configsUrl: new URL('./hangs.browser.ts', import.meta.url), fixture });
+    const run = harness(browser, { configsUrl: new URL('./stubs/hangs.browser.ts', import.meta.url), fixture });
     await Promise.all([expect(run).rejects.toThrow(), setTimeout(3_000).then(() => browser.close())]);
 });
