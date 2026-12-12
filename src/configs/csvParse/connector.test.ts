@@ -6,7 +6,7 @@ vi.mock('csv-parse/browser/esm/sync', () => ({
 
 let rows: string[][];
 
-describe(`${connector.name}`, () => {
+describe(connector, () => {
     beforeEach(() => {
         rows = [];
     });

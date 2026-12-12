@@ -3,7 +3,7 @@ import { fixture } from './fixture';
 
 const { ROW_COUNT } = CONSTANTS;
 
-describe(`${fixture.name}`, () => {
+describe(fixture, () => {
     it('includes the default number of data rows plus a header', () => {
         const { expectedRows } = fixture();
         expect(expectedRows).toHaveLength(ROW_COUNT + 1);

@@ -6,7 +6,7 @@ vi.mock('papaparse', () => ({
 
 let rows: string[][];
 
-describe(`${connector.name}`, () => {
+describe(connector, () => {
     beforeEach(() => {
         rows = [];
     });

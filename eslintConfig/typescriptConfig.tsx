@@ -106,6 +106,7 @@ export const typescriptConfig = defineConfig([
     {
         extends: [vitest.configs.recommended],
         files: ['**/*.test.ts'],
+        settings: { vitest: { typecheck: true } },
     },
     {
         extends: [tseslint.configs.disableTypeChecked],
