@@ -1,38 +1,39 @@
 # Conventions
 
-A unit is an entry file plus the files below; each is a unit itself. Tests sit beside what they test.
+A unit is an entry file and its supporting files. Units may nest. Tests sit beside what they test.
 
-| Role      | What it is                            | Where          | Example        |
-| --------- | ------------------------------------- | -------------- | -------------- |
-| Entry     | the file the unit is named after      | root           | `udsv.ts`      |
-| Part      | a function only the entry uses        | root           | `connector.ts` |
-| Helper    | a function 2+ of the unit's files use | `helpers/`     |                |
-| Model     | an exported type                      | `models/`      | `Fixture.ts`   |
-| Constants | the unit's named values               | `CONSTANTS.ts` |                |
-| Barrel    | the unit's public surface             | `index.ts`     |                |
+| Role      | What it is                                                     | Where          | Example        |
+| --------- | -------------------------------------------------------------- | -------------- | -------------- |
+| Entry     | the file the unit is named after                               | root           | `udsv.ts`      |
+| Step      | a distinct stage of the unit's workflow                        | root           | `measure.ts`   |
+| Helper    | a stateless operation supporting a step                        | `helpers/`     | `checkRows.ts` |
+| Model     | an exported type                                               | `models/`      | `Fixture.ts`   |
+| Config    | parameters intended to be tuned                                | `CONFIG.ts`    | `CASE_PERIOD`  |
+| Labels    | human-readable text                                            | `LABELS.ts`    |                |
+| Constants | fixed values dictated by the implementation or a specification | `CONSTANTS.ts` | `CSV_PATH`     |
+| Data      | static domain data                                             | `DATA.ts`      | `PRODUCTS`     |
+| Barrel    | the unit's public surface                                      | `index.ts`     |                |
 
 ## Files
 
-A file other than `index.ts` has one export, named after the file. Types used only inside it stay in it.
+A non-barrel file may export at most one symbol, named after the file. Types used only inside it stay in it.
 
-## Constants
-
-Named values a unit introduces go in its `CONSTANTS.ts`, exported as one `CONSTANTS` object with CONSTANT_CASE keys.
+Create only the config, labels, constants, and data files the unit needs. Each exports one object with CONSTANT_CASE keys.
 
 ## Folders
 
-- A unit of 3+ files, not counting `index.ts`, moves into a folder named after its entry, e.g. `fixture/`.
+- At 3+ files, move the unit into a folder named after its entry, e.g. `fixture/`. Count tests and exclude barrels. Count each subfolder once.
 - Every unit, `helpers/` and `models/` folder has an `index.ts` that re-exports, with `export *`, only what it makes public.
-- Folders nest; these rules apply at every level.
+- Import through a folder's barrel when importing from outside that folder.
 
 ## Destructuring
 
-Always prefer destructuring over `object.property` reads.
+Prefer destructuring over `object.property` reads.
 
 ## Hoisting
 
-Declare a value in the highest scope that has it, e.g. module level, not inside a function that reruns.
+Hoist immutable values to the highest scope where they remain valid.
 
 ## Libraries
 
-Prefer a library function to writing our own.
+Prefer existing library functions to writing our own.

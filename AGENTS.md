@@ -6,6 +6,7 @@ PR titles are [Conventional Commits](https://www.conventionalcommits.org/) subje
 
 ## Rules
 
+- Documented rules take precedence over existing patterns.
 - Every character must earn its place, in code and docs.
 - DRY, in code and docs: state each fact once and link to it.
 - [docs/architecture/](docs/architecture/) describes what is; keep it true in the same PR as the code.
