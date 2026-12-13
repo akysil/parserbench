@@ -2,9 +2,9 @@ import { median } from 'd3-array';
 import { map, zipWith } from 'lodash-es';
 import { Browser } from 'playwright';
 
+import { Run } from '../aggregate';
 import { Config } from '../configs';
 import { Fixture } from '../fixture';
-import { Run } from '../results';
 import { sha } from '../sha';
 
 import { bundle } from './bundle';
