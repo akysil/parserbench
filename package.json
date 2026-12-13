@@ -40,7 +40,7 @@
     "name": "parserbench",
     "private": true,
     "scripts": {
-        "build": "jiti scripts/buildSite.ts",
+        "build": "jiti scripts/buildSite",
         "check": "npm run typecheck && npm run lint && npm test",
         "lint": "eslint .",
         "test": "vitest run",

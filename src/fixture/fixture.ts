@@ -1,9 +1,12 @@
 import { createHash } from 'node:crypto';
 
-import { CONSTANTS } from './CONSTANTS';
+import { CONFIG } from './CONFIG';
+import { DATA } from './DATA';
+import { encodeRow } from './helpers';
 import { Fixture } from './models';
 
-const { CASE_PERIOD, CASES, COLUMNS, CURRENCY, PLAIN, PRODUCTS, ROW_COUNT, UPDATED_MONTH, VENDORS } = CONSTANTS;
+const { CASE_PERIOD, ROW_COUNT } = CONFIG;
+const { CASES, COLUMNS, CURRENCY, PLAIN, PRODUCTS, UPDATED_MONTH, VENDORS } = DATA;
 const { length: productCount } = PRODUCTS;
 const { length: vendorCount } = VENDORS;
 
@@ -35,13 +38,4 @@ export function fixture(count: number = ROW_COUNT): Fixture {
     const fixtureSha = createHash('sha256').update(csv, 'utf8').digest('hex').slice(0, 12);
 
     return { csv, expectedRows, fixtureSha };
-}
-
-// Hand-written: library encoders are contestants or ship with one.
-function encodeRow(row: readonly string[], quote = false): string {
-    return row.map((value) => encodeField(value, quote)).join(',') + '\r\n';
-}
-
-function encodeField(value: string, quote: boolean): string {
-    return quote || /[",\r\n]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value;
 }
