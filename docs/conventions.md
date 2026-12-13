@@ -1,6 +1,6 @@
 # Conventions
 
-A unit consists of an entry file and the files dedicated to it. Units may contain other units. Tests sit beside what they test.
+A unit is an entry file and its supporting files. Units may nest. Tests sit beside what they test.
 
 | Role      | What it is                                                     | Where          | Example       |
 | --------- | -------------------------------------------------------------- | -------------- | ------------- |
@@ -36,4 +36,4 @@ Hoist immutable values to the highest scope where they remain valid.
 
 ## Libraries
 
-Prefer existing library functions over custom implementations.
+Prefer existing library functions to writing our own.
