@@ -4,6 +4,8 @@
 
 PR titles are [Conventional Commits](https://www.conventionalcommits.org/) subjects, e.g. `docs: add code conventions`; squash merges keep them as commit subjects.
 
+Branches are `type/issue-slug`, with a Conventional Commits type, e.g. `feat/5-harness`; without an issue, `type/slug`.
+
 ## Rules
 
 - Documented rules take precedence over existing patterns.
