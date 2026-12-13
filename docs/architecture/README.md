@@ -11,6 +11,6 @@ flowchart LR
 
 Dashed: not built yet.
 
-- [Benchmark](benchmark.md): what a run measures and how.
-- [Results](results.md): how a run joins the previous result.
+- [Run](run.md): what a run measures and how.
+- [Result](result.md): how a run joins the previous result.
 - [Site](site.md): how results are shown.

@@ -1,4 +1,4 @@
-# Results
+# Result
 
 How a run joins the previous result.
 

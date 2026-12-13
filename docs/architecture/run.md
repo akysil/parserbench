@@ -1,4 +1,4 @@
-# Benchmark
+# Run
 
 - **Runtime:** Chromium main thread, batch: the whole CSV in, all rows out ([ADR 0007](../decisions/0007-harness.md)).
 - **Format:** [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180), UTF-8.
