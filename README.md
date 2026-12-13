@@ -2,20 +2,7 @@
 
 Benchmarks npm CSV parsers in Chromium: speed and correctness on the same CSV.
 
-```mermaid
-flowchart LR
-    configs["Configs<br/>one per package"] --> run
-    fixture["Fixture<br/>generated CSV"] --> run
-    run["Run<br/>timed in Chromium"]:::later --> result["Result<br/>joined or started over"]:::later
-    result --> site["Site"]
-    classDef later stroke-dasharray: 5 5
-```
-
-Dashed: not built yet.
-
-- [Configs](src/configs/): a connector, name, and version per package.
-- [Fixture](src/fixture/): the CSV and its expected rows.
-- [Site](site/): how results are shown.
+[Results](https://akysil.github.io/parserbench/) · [How it works](src/)
 
 ## Method
 
