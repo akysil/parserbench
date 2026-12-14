@@ -3,7 +3,7 @@ import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { CONSTANTS } from './CONSTANTS';
 import { LABELS } from './LABELS';
 
-const { INDEX, STYLESHEET, STYLESHEET_IMPORT } = CONSTANTS;
+const { INDEX, README, STYLESHEET, STYLESHEET_IMPORT } = CONSTANTS;
 const { MISSING_STYLESHEET } = LABELS;
 const source = new URL('../../site/', import.meta.url);
 const output = new URL('../../dist/site/', import.meta.url);
@@ -16,5 +16,5 @@ if (standalonePage === page) {
 }
 
 rmSync(output, { force: true, recursive: true });
-cpSync(source, output, { recursive: true });
+cpSync(source, output, { filter: (path) => !path.endsWith(README), recursive: true });
 writeFileSync(new URL(INDEX, output), standalonePage);

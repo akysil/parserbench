@@ -13,12 +13,17 @@ A unit is an entry file and its supporting files. Units may nest. Tests sit besi
 | Constants | fixed values dictated by the implementation or a specification | `CONSTANTS.ts` | `CSV_PATH`     |
 | Data      | static domain data                                             | `DATA.ts`      | `PRODUCTS`     |
 | Barrel    | the unit's public surface                                      | `index.ts`     |                |
+| Readme    | what the unit is                                               | `README.md`    |                |
 
 ## Files
 
 A non-barrel file may export at most one symbol, named after the file. Types used only inside it stay in it.
 
 Create only the config, labels, constants, and data files the unit needs. Each exports one object with CONSTANT_CASE keys.
+
+## Readmes
+
+A readme links to its parts' readmes, so readmes nest like units. It draws a diagram, of only its own parts, when those parts pass data to each other.
 
 ## Folders
 
