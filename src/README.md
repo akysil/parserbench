@@ -12,7 +12,7 @@ flowchart TD
     entry --> zod["Zod schema<br/>every fixed value is a z.literal"]
     configs -- name · version --> zod
     fixture -- fixtureSha --> zod
-    bundles["Bundles<br/>harness + connectors"]:::later -. codeSha .-> zod
+    bundles["Bundles<br/>harness + connectors"] -. codeSha .-> zod
     env["Environment<br/>Chromium version"] -- envSha --> zod
     zod --> decide{"Does Previous parse<br/>with the new schema?"}:::branch
     previous[(Previous)] --> decide
@@ -23,6 +23,7 @@ flowchart TD
     zod -. schema .-> commit
     commit -. next run .-> previous
 
+    class runs,check,log,entry,zod,bundles,env,decide,previous,aggregate,reset,commit later
     classDef later stroke-dasharray: 5 5
     classDef branch fill:#ffe600,color:#111,stroke:#111
 ```
