@@ -2,7 +2,7 @@
 
 Benchmarks npm CSV parsers in Chromium: speed and correctness on the same CSV.
 
-[Results](https://akysil.github.io/parserbench/) · [How it works](src/)
+[Results](https://akysil.github.io/parserbench/) · [How it works](src/) · [Site](site/)
 
 ## Method
 
