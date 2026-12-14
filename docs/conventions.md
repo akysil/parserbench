@@ -23,7 +23,7 @@ Create only the config, labels, constants, and data files the unit needs. Each e
 
 ## Readmes
 
-A readme's diagram shows only its unit's parts and links each to its own readme, so diagrams nest like units. Draw one only for a flow of 2+ parts.
+A readme links to its parts' readmes, so readmes nest like units. It draws a diagram, of only its own parts, when those parts pass data to each other.
 
 ## Folders
 
