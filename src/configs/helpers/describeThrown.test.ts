@@ -5,6 +5,6 @@ describe(describeThrown, () => {
         ['an error', new Error('bad CSV')],
         ['a non-error', 'bad CSV'],
     ])('labels %s', (_, thrown) => {
-        expect(describeThrown({ thrown })).toBe('throws: bad CSV');
+        expect(describeThrown({ thrown })).toBe('bad CSV');
     });
 });

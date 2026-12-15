@@ -28,19 +28,19 @@ describe(run, () => {
                 ['a', 'b'],
                 ['c', 'x'],
             ],
-            'row 2',
+            2,
         ],
-        ['a missing row', [['a', 'b']], 'row 2'],
-        ['an extra row', [...rows, ['e', 'f']], 'row 3'],
-    ])('reports the first wrong row for %s', (_, actual, error) => {
+        ['a missing row', [['a', 'b']], 2],
+        ['an extra row', [...rows, ['e', 'f']], 3],
+    ])('reports the first wrong row for %s', (_, actual, row) => {
         connector = (): string[][] => actual;
-        expect(run({ csv, expectedRows: rows, packageName: 'a' })).toEqual({ error });
+        expect(run({ csv, expectedRows: rows, packageName: 'a' })).toEqual({ error: 'mismatch', row });
     });
 
     it('reports what the connector threw', () => {
         connector = (): never => {
             throw new Error('bad CSV');
         };
-        expect(run({ csv, expectedRows: rows, packageName: 'a' })).toEqual({ error: 'described Error: bad CSV' });
+        expect(run({ csv, expectedRows: rows, packageName: 'a' })).toEqual({ detail: 'described Error: bad CSV', error: 'throws' });
     });
 });

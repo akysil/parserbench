@@ -7,6 +7,6 @@ export function time({ connector, csv }: { connector: Config['connector']; csv: 
         connector({ csv });
         return { value: performance.now() - start };
     } catch (thrown) {
-        return { error: describeThrown({ thrown }) };
+        return { detail: describeThrown({ thrown }), error: 'throws' };
     }
 }

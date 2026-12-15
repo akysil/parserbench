@@ -38,7 +38,9 @@ Dotted: schema or feedback. Dashed box: not built yet.
 - [Metrics](metrics/): what a trial measures.
 - [Verifications](verifications/): what is verified.
 - [Verify](verify/): runs a verification on every package, as a report.
+- [Benchmark](benchmark.ts): every task in every runtime, as trial and verify reports.
 - [Bundle](bundle.ts): a task, a metric or a verification, as one script any runtime can load.
+- [Models](models/): what units share: task, bundle, runner, failure, report keys.
 - [Runtimes](runtimes/): where a trial measures it.
 - [Trial](trial/): runs a metric on every package in rounds, as a report.
 

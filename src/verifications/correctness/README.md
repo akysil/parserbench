@@ -9,7 +9,7 @@ flowchart TD
     subgraph run["run, in the page"]
         parse["connector({ csv })"] --> compare["Compare rows"]
     end
-    run -- "passed, row N, or throws" --> out[(VerifyOutcome)]
+    run -- "passed, mismatch row, or throws" --> out[(VerifyOutcome)]
 ```
 
 Why: [ADR 0009](../../../docs/decisions/0009-verify-separately-from-timing.md).
