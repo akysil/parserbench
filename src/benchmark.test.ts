@@ -1,14 +1,17 @@
 import { benchmark } from './benchmark';
-import { Bundle, Runner } from './models';
+import { Bundle, Runner, Task } from './models';
 
 vi.mock('./fixture', () => ({
     fixture: (): typeof data => data,
 }));
+vi.mock('./bundle', () => ({
+    bundle: ({ taskName }: Task): Promise<Bundle> => Promise.resolve({ ...bundled, taskName }),
+}));
 vi.mock('./metrics', () => ({
-    metrics: [(): Promise<Bundle> => Promise.resolve({ ...bundled, taskName: 'metric' })],
+    metrics: [(): Partial<Task> => ({ taskName: 'metric' })],
 }));
 vi.mock('./verifications', () => ({
-    verifications: [(): Promise<Bundle> => Promise.resolve({ ...bundled, taskName: 'verification' })],
+    verifications: [(): Partial<Task> => ({ taskName: 'verification' })],
 }));
 vi.mock('./runtimes', () => ({
     runtimes: [
