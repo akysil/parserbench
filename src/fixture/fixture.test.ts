@@ -16,7 +16,7 @@ describe(fixture, () => {
     });
 
     it('includes the requested number of data rows plus a header', () => {
-        const { expectedRows } = fixture(6);
+        const { expectedRows } = fixture({ count: 6 });
         expect(expectedRows).toHaveLength(7);
     });
 });

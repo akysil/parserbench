@@ -7,7 +7,7 @@ date: 2026-12-10
 
 ## Context
 
-Runs accumulate in CI. A run may join the previous result only if nothing affecting the numbers changed.
+Trials accumulate in CI. A trial may join the previous result only if nothing affecting the numbers changed.
 
 ## Options
 
@@ -19,15 +19,18 @@ Runs accumulate in CI. A run may join the previous result only if nothing affect
 
 Zod schema with these as `z.literal`s:
 
-- `name`, `version`: installed package
+- `packageName`: installed package
 - `fixtureSha`: SHA-256 of the generated CSV, 12 hex
 - `codeSha`: hash of every built chunk, harness and connectors ([ADR 0007](0007-harness.md))
-- `envSha`: hash of the environment that affects timings; today the Chromium version
+- `taskName`: what is measured or verified, e.g. `batchParseTime`
+- `runnerName`: the browser and version that runs the task, e.g. `Chromium 131.0.6778.33`
+
+`version` is displayed, not a key: `codeSha` already changes with the package's code.
 
 Hashes use `node:crypto`, not git blob ids. Previous parses: aggregate. Fails: start over.
 
 ## Consequences
 
 - One schema both validates and defines comparability.
-- All packages come from the same runs, so they stay comparable.
-- A single bump discards all accumulated runs; batch bumps, and make one run publishable.
+- All packages come from the same trials, so they stay comparable.
+- A single bump discards all accumulated trials; batch bumps, and make one trial publishable.

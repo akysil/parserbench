@@ -5,7 +5,7 @@ A unit is an entry file and its supporting files. Units may nest. Tests sit besi
 | Role      | What it is                                                     | Where          | Example        |
 | --------- | -------------------------------------------------------------- | -------------- | -------------- |
 | Entry     | the file the unit is named after                               | root           | `udsv.ts`      |
-| Step      | a distinct stage of the unit's workflow                        | root           | `measure.ts`   |
+| Step      | a distinct stage of the unit's workflow                        | root           | `run.ts`       |
 | Helper    | a stateless operation supporting a step                        | `helpers/`     | `checkRows.ts` |
 | Model     | an exported type                                               | `models/`      | `Fixture.ts`   |
 | Config    | parameters intended to be tuned                                | `CONFIG.ts`    | `CASE_PERIOD`  |
@@ -19,6 +19,8 @@ A unit is an entry file and its supporting files. Units may nest. Tests sit besi
 
 A non-barrel file may export at most one symbol, named after the file. Types used only inside it stay in it.
 
+Name functions with a `function` declaration; arrows stay inline.
+
 Create only the config, labels, constants, and data files the unit needs. Each exports one object with CONSTANT_CASE keys.
 
 ## Readmes
@@ -30,6 +32,14 @@ A readme links to its parts' readmes, so readmes nest like units. It draws a dia
 - At 3+ files, move the unit into a folder named after its entry, e.g. `fixture/`. Count tests and exclude barrels. Count each subfolder once.
 - Every unit, `helpers/` and `models/` folder has an `index.ts` that re-exports, with `export *`, only what it makes public.
 - Import through a folder's barrel when importing from outside that folder.
+
+## Comments
+
+Comment only what the code can't say: a why, not a what. Names and types document the rest.
+
+## Parameters
+
+A function with parameters takes one destructured object, unless a library or a fixed contract dictates its signature.
 
 ## Destructuring
 
