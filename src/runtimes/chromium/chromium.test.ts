@@ -56,8 +56,7 @@ describe(chromium, () => {
     });
 
     it('closes the browser', async () => {
-        const { close } = await chromium(bundled);
-        await close();
+        await (await chromium(bundled))[Symbol.asyncDispose]();
         expect(closed).toBe(true);
     });
 });

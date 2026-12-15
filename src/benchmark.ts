@@ -1,6 +1,5 @@
 import { fixture } from './fixture';
 import { metrics } from './metrics';
-import { Bundle, Runner } from './models';
 import { runtimes } from './runtimes';
 import { trial, TrialReport } from './trial';
 import { verifications } from './verifications';
@@ -15,25 +14,14 @@ export async function benchmark(): Promise<{ trialReports: TrialReport[]; verify
     const trialReports: TrialReport[] = [];
     const verifyReports: VerifyReport[] = [];
     for (const runtime of runtimes) {
-        for (const bundled of verificationBundles) verifyReports.push(await withRunner({ bundled, runtime, use: (runner) => verify({ ...data, ...bundled, ...runner }) }));
-        for (const bundled of metricBundles) trialReports.push(await withRunner({ bundled, runtime, use: (runner) => trial({ ...data, ...bundled, ...runner }) }));
+        for (const bundled of verificationBundles) {
+            await using runner = await runtime(bundled);
+            verifyReports.push(await verify({ ...data, ...bundled, ...runner }));
+        }
+        for (const bundled of metricBundles) {
+            await using runner = await runtime(bundled);
+            trialReports.push(await trial({ ...data, ...bundled, ...runner }));
+        }
     }
     return { trialReports, verifyReports };
-}
-
-async function withRunner<R, T>({
-    bundled,
-    runtime,
-    use,
-}: {
-    bundled: Bundle<R>;
-    runtime: (bundled: Bundle<R>) => Promise<Runner<R>>;
-    use: (runner: Runner<R>) => Promise<T>;
-}): Promise<T> {
-    const runner = await runtime(bundled);
-    try {
-        return await use(runner);
-    } finally {
-        await runner.close();
-    }
 }

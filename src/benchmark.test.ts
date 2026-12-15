@@ -15,12 +15,12 @@ vi.mock('./runtimes', () => ({
         ({ taskName }: Bundle): Promise<Runner<unknown>> => {
             events.push(`open ${taskName}`);
             return Promise.resolve({
-                close: (): Promise<void> => {
+                run: vi.fn(),
+                runnerName: 'Chromium 1',
+                [Symbol.asyncDispose]: (): Promise<void> => {
                     events.push(`close ${taskName}`);
                     return Promise.resolve();
                 },
-                run: vi.fn(),
-                runnerName: 'Chromium 1',
             });
         },
     ],

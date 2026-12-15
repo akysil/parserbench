@@ -10,8 +10,8 @@ const { LAUNCH_ARGS } = CONSTANTS;
 export async function chromium<R>({ args, script }: Bundle<R>): Promise<Runner<R>> {
     const browser = await playwright.launch({ args: [...LAUNCH_ARGS] });
     return {
-        close: () => browser.close(),
         run: ({ packageName }) => run<R>({ args: { ...args, packageName }, browser, script }),
         runnerName: `Chromium ${browser.version()}`,
+        [Symbol.asyncDispose]: () => browser.close(),
     };
 }

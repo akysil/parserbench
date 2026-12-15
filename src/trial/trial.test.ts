@@ -21,7 +21,11 @@ describe(trial, () => {
             a: [{ value: 3 }, { value: 1 }, { value: 2 }, { value: 5 }, { value: 4 }],
             b: [{ value: 1 }, { error: 'timeout' }],
         };
-        runner = { close: vi.fn(), run: ({ packageName }): Promise<Failure | TrialOutcome> => Promise.resolve(outcomes[packageName].shift()!), runnerName: 'Chromium 1' };
+        runner = {
+            run: ({ packageName }): Promise<Failure | TrialOutcome> => Promise.resolve(outcomes[packageName].shift()!),
+            runnerName: 'Chromium 1',
+            [Symbol.asyncDispose]: vi.fn(),
+        };
     });
 
     it("reports each package's median or first error, keyed by task, code, runner and fixture", async () => {

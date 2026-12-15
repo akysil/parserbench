@@ -17,9 +17,9 @@ let runner: Runner<VerifyOutcome>;
 describe(verify, () => {
     beforeEach(() => {
         runner = {
-            close: vi.fn(),
             run: ({ packageName }): Promise<Failure | VerifyOutcome> => Promise.resolve(packageName === 'a' ? { error: 'mismatch', row: 2 } : { passed: true }),
             runnerName: 'Chromium 1',
+            [Symbol.asyncDispose]: vi.fn(),
         };
     });
 
