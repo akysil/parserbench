@@ -1,3 +1,5 @@
+import { over } from 'lodash-es';
+
 import { fixture } from './fixture';
 import { metrics } from './metrics';
 import { runtimes } from './runtimes';
@@ -7,10 +9,7 @@ import { verify, VerifyReport } from './verify';
 
 export async function benchmark(): Promise<{ trialReports: TrialReport[]; verifyReports: VerifyReport[] }> {
     const data = fixture();
-    const [metricBundles, verificationBundles] = await Promise.all([
-        Promise.all(metrics.map((metric) => metric(data))),
-        Promise.all(verifications.map((verification) => verification(data))),
-    ]);
+    const [metricBundles, verificationBundles] = await Promise.all([Promise.all(over(metrics)(data)), Promise.all(over(verifications)(data))]);
     const trialReports: TrialReport[] = [];
     const verifyReports: VerifyReport[] = [];
     for (const runtime of runtimes) {
