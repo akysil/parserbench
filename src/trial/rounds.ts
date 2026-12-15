@@ -1,6 +1,8 @@
-import { Runner, TrialOutcome } from './models';
+import { Failure, Runner } from '../models';
 
-type Tally = { error: string } | { values: number[] };
+import { TrialOutcome } from './models';
+
+type Tally = Failure | { values: number[] };
 
 export async function rounds({ count, packageNames, run }: { count: number; packageNames: readonly string[]; run: Runner<TrialOutcome>['run'] }): Promise<Tally[]> {
     const tallies: Tally[] = packageNames.map(() => ({ values: [] }));

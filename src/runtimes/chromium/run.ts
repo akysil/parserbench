@@ -2,14 +2,14 @@ import { setTimeout } from 'node:timers/promises';
 
 import { Browser } from 'playwright';
 
-import { Failure } from '../../trial';
+import { Failure } from '../../models';
 
 import { CONFIG } from './CONFIG';
 import { CONSTANTS } from './CONSTANTS';
 import { LABELS } from './LABELS';
 
 const { RUN_TIMEOUT_MS } = CONFIG;
-const { CRASH, HEADERS, ORIGIN, PAGE_HTML, PAGE_PATH, TIMEOUT } = CONSTANTS;
+const { HEADERS, ORIGIN, PAGE_HTML, PAGE_PATH } = CONSTANTS;
 const { NOT_ISOLATED } = LABELS;
 
 type Page = typeof globalThis & { entry: { run: (args: Record<string, unknown>) => unknown }; gc: () => void };
@@ -24,7 +24,7 @@ export async function run<R>({ args, browser, script }: { args: Record<string, u
         await page.goto(`${ORIGIN}/`);
         let crashed = false;
         page.once('crash', () => (crashed = true));
-        const timeout = setTimeout<Failure>(RUN_TIMEOUT_MS, { error: TIMEOUT }, { signal });
+        const timeout = setTimeout<Failure>(RUN_TIMEOUT_MS, { error: 'timeout' }, { signal });
         const result = page.evaluate(
             ({ notIsolated, taskArgs }) => {
                 const { crossOriginIsolated, entry, gc } = globalThis as Page;
@@ -35,7 +35,7 @@ export async function run<R>({ args, browser, script }: { args: Record<string, u
             { notIsolated: NOT_ISOLATED, taskArgs: args },
         );
         return await Promise.race([result, timeout]).catch((error: unknown): Failure => {
-            if (crashed) return { error: CRASH };
+            if (crashed) return { error: 'crash' };
             throw error;
         });
     } finally {

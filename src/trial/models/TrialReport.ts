@@ -1,9 +1,5 @@
+import { ReportKeys } from '../../models';
+
 import { TrialEntry } from './TrialEntry';
 
-export interface TrialReport {
-    codeSha: string;
-    entries: TrialEntry[];
-    fixtureSha: string;
-    runnerName: string;
-    taskName: string;
-}
+export type TrialReport = ReportKeys & { entries: TrialEntry[] };
