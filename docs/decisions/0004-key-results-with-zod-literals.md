@@ -21,7 +21,7 @@ Zod schema with these as `z.literal`s:
 
 - `packageName`: installed package
 - `fixtureSha`: SHA-256 of the generated CSV, 12 hex
-- `codeSha`: hash of every built chunk, harness and connectors ([ADR 0007](0007-harness.md))
+- `codeSha`: hash of the page script and the minified measurement harness (`src/trial`, `src/runtimes`), so rounds, order, median, timeout and launch flags reset results too ([ADR 0007](0007-harness.md))
 - `taskName`: what is measured or verified, e.g. `batchParseTime`
 - `runnerName`: the browser and version that runs the task, e.g. `Chromium 131.0.6778.33`
 
