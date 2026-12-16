@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted; error format superseded by [ADR 0010](0010-structure-failures.md)
 date: 2026-12-15
 ---
 

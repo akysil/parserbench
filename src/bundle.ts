@@ -1,9 +1,9 @@
 import { build } from 'esbuild';
 
+import { Bundle, Task } from './models';
 import { sha } from './sha';
-import { Bundle, Task } from './trial';
 
-export async function bundle({ entry, ...task }: Task): Promise<Bundle> {
+export async function bundle<R>({ entry, ...task }: Task<R>): Promise<Bundle<R>> {
     const {
         outputFiles: [{ text: script }],
     } = await build({ bundle: true, entryPoints: [entry], format: 'esm', write: false });

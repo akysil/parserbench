@@ -14,6 +14,6 @@ describe(time, () => {
         function connector(): never {
             throw new Error('bad CSV');
         }
-        expect(time({ connector, csv: 'csv' })).toEqual({ error: 'described Error: bad CSV' });
+        expect(time({ connector, csv: 'csv' })).toEqual({ detail: 'described Error: bad CSV', error: 'throws' });
     });
 });

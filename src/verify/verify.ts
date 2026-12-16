@@ -1,11 +1,16 @@
+import { pick } from 'lodash-es';
+
 import { configs } from '../configs';
+import { CONSTANTS } from '../CONSTANTS';
 import { Fixture } from '../fixture';
-import { Bundle, Runner } from '../trial';
+import { Bundle, Runner } from '../models';
 
 import { VerifyEntry, VerifyOutcome, VerifyReport } from './models';
 
-export async function verify({ codeSha, fixtureSha, run, runnerName, taskName }: Bundle & Fixture & Runner<VerifyOutcome>): Promise<VerifyReport> {
+const { REPORT_KEYS } = CONSTANTS;
+
+export async function verify({ run, ...keys }: Bundle<VerifyOutcome> & Fixture & Runner<VerifyOutcome>): Promise<VerifyReport> {
     const entries: VerifyEntry[] = [];
     for (const { packageName, version } of configs) entries.push({ ...(await run({ packageName })), packageName, version });
-    return { codeSha, entries, fixtureSha, runnerName, taskName };
+    return { ...pick(keys, REPORT_KEYS), entries };
 }

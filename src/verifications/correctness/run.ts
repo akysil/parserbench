@@ -3,21 +3,18 @@ import { findIndex, isEqual } from 'lodash-es';
 import { describeThrown, findConnector } from '../../configs';
 import { VerifyOutcome } from '../../verify';
 
-import { LABELS } from './LABELS';
-
-const { ROW } = LABELS;
-
 export function run({ csv, expectedRows, packageName }: { csv: string; expectedRows: readonly string[][]; packageName: string }): VerifyOutcome {
+    const connector = findConnector({ packageName });
     let rows: string[][];
     try {
-        rows = findConnector({ packageName })({ csv });
+        rows = connector({ csv });
     } catch (thrown) {
-        return { error: describeThrown({ thrown }) };
+        return { detail: describeThrown({ thrown }), error: 'throws' };
     }
     if (isEqual(rows, expectedRows)) {
         return { passed: true };
     }
     // No mismatch within the expected rows means an extra row.
     const index = findIndex(expectedRows, (row, rowIndex) => !isEqual(rows[rowIndex], row));
-    return { error: `${ROW} ${(index === -1 ? expectedRows.length : index) + 1}` };
+    return { error: 'mismatch', row: (index === -1 ? expectedRows.length : index) + 1 };
 }

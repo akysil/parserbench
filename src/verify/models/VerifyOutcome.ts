@@ -1,3 +1,3 @@
-import { Failure } from '../../trial';
+import { Failure } from '../../models';
 
-export type VerifyOutcome = Failure | { passed: true };
+export type VerifyOutcome = Failure | { error: 'mismatch'; row: number } | { passed: true };

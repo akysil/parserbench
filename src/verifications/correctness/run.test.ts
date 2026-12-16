@@ -2,7 +2,10 @@ import { run } from './run';
 
 vi.mock('../../configs', () => ({
     describeThrown: ({ thrown }: { thrown: unknown }): string => `described ${String(thrown)}`,
-    findConnector: (): (() => string[][]) => connector,
+    findConnector: ({ packageName }: { packageName: string }): (() => string[][]) => {
+        if (packageName !== 'a') throw new Error(`No package named ${packageName}`);
+        return connector;
+    },
 }));
 
 const csv = 'a,b\r\nc,d\r\n';
@@ -28,19 +31,23 @@ describe(run, () => {
                 ['a', 'b'],
                 ['c', 'x'],
             ],
-            'row 2',
+            2,
         ],
-        ['a missing row', [['a', 'b']], 'row 2'],
-        ['an extra row', [...rows, ['e', 'f']], 'row 3'],
-    ])('reports the first wrong row for %s', (_, actual, error) => {
+        ['a missing row', [['a', 'b']], 2],
+        ['an extra row', [...rows, ['e', 'f']], 3],
+    ])('reports the first wrong row for %s', (_, actual, row) => {
         connector = (): string[][] => actual;
-        expect(run({ csv, expectedRows: rows, packageName: 'a' })).toEqual({ error });
+        expect(run({ csv, expectedRows: rows, packageName: 'a' })).toEqual({ error: 'mismatch', row });
     });
 
     it('reports what the connector threw', () => {
         connector = (): never => {
             throw new Error('bad CSV');
         };
-        expect(run({ csv, expectedRows: rows, packageName: 'a' })).toEqual({ error: 'described Error: bad CSV' });
+        expect(run({ csv, expectedRows: rows, packageName: 'a' })).toEqual({ detail: 'described Error: bad CSV', error: 'throws' });
+    });
+
+    it('throws for an unknown package, a harness bug rather than a package failure', () => {
+        expect(() => run({ csv, expectedRows: rows, packageName: 'b' })).toThrow('No package named b');
     });
 });
