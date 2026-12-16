@@ -38,6 +38,7 @@ Dotted: schema or feedback. Dashed box: not built yet.
 - [Benchmark](benchmark.ts): every task in every runtime, as trial and verify reports.
 - [Bundle](bundle.ts): a task, a metric or a verification, as one script any runtime can load.
 - [Models](models/): what units share: task, bundle, runner, failure, report keys.
+- [Record](record.ts): writes aggregated trial results and the verify reports to `results.json`.
 - [Runtimes](runtimes/): where a trial measures it.
 - [Trial](trial/): runs a metric on every package in rounds, as a report.
 
