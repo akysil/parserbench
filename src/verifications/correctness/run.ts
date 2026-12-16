@@ -4,9 +4,10 @@ import { describeThrown, findConnector } from '../../configs';
 import { VerifyOutcome } from '../../verify';
 
 export function run({ csv, expectedRows, packageName }: { csv: string; expectedRows: readonly string[][]; packageName: string }): VerifyOutcome {
+    const connector = findConnector({ packageName });
     let rows: string[][];
     try {
-        rows = findConnector({ packageName })({ csv });
+        rows = connector({ csv });
     } catch (thrown) {
         return { detail: describeThrown({ thrown }), error: 'throws' };
     }

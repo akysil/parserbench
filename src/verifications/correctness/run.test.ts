@@ -2,7 +2,10 @@ import { run } from './run';
 
 vi.mock('../../configs', () => ({
     describeThrown: ({ thrown }: { thrown: unknown }): string => `described ${String(thrown)}`,
-    findConnector: (): (() => string[][]) => connector,
+    findConnector: ({ packageName }: { packageName: string }): (() => string[][]) => {
+        if (packageName !== 'a') throw new Error(`No package named ${packageName}`);
+        return connector;
+    },
 }));
 
 const csv = 'a,b\r\nc,d\r\n';
@@ -42,5 +45,9 @@ describe(run, () => {
             throw new Error('bad CSV');
         };
         expect(run({ csv, expectedRows: rows, packageName: 'a' })).toEqual({ detail: 'described Error: bad CSV', error: 'throws' });
+    });
+
+    it('throws for an unknown package, a harness bug rather than a package failure', () => {
+        expect(() => run({ csv, expectedRows: rows, packageName: 'b' })).toThrow('No package named b');
     });
 });
