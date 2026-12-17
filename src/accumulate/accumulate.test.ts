@@ -28,7 +28,7 @@ describe(accumulate, () => {
 
     it.each([
         ['no previous result matches', [{}]],
-        ['there are no previous results', undefined],
+        ['there are no previous results', []],
     ])('starts over when %s', (_, previous) => {
         expect(accumulate({ previous, trialReports: [report] })).toEqual([{ ...report, count: 1 }]);
     });

@@ -21,8 +21,8 @@ let written: string;
 describe(record, () => {
     it.each([
         ['previous trial results', JSON.stringify({ trialResults: ['previous'] }), ['previous']],
-        ['no results file', undefined, undefined],
-        ['a file without trial results', JSON.stringify([]), undefined],
+        ['no results file', undefined, []],
+        ['a file without trial results', JSON.stringify([]), []],
     ])('writes trial reports accumulated with %s, and verify reports', (_, contents, previous) => {
         file = contents;
         record({ trialReports, verifyReports });
