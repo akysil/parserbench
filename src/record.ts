@@ -2,7 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 import { z } from 'zod';
 
-import { aggregate } from './aggregate';
+import { accumulate } from './accumulate';
 import { TrialReport } from './trial';
 import { VerifyReport } from './verify';
 
@@ -11,5 +11,5 @@ const previousSchema = z.object({ trialResults: z.unknown() }).catch({ trialResu
 
 export function record({ trialReports, verifyReports }: { trialReports: TrialReport[]; verifyReports: VerifyReport[] }): void {
     const { trialResults: previous } = previousSchema.parse(existsSync(RESULTS) ? JSON.parse(readFileSync(RESULTS, 'utf8')) : undefined);
-    writeFileSync(RESULTS, `${JSON.stringify({ trialResults: aggregate({ previous, trialReports }), verifyReports }, null, 4)}\n`);
+    writeFileSync(RESULTS, `${JSON.stringify({ trialResults: accumulate({ previous, trialReports }), verifyReports }, null, 4)}\n`);
 }

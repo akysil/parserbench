@@ -8,7 +8,7 @@ import { TrialResult } from './models';
 
 const previousSchema = z.array(z.unknown()).catch([]);
 
-export function aggregate({ previous, trialReports }: { previous: unknown; trialReports: TrialReport[] }): TrialResult[] {
+export function accumulate({ previous, trialReports }: { previous: unknown; trialReports: TrialReport[] }): TrialResult[] {
     const previousResults = previousSchema.parse(previous);
     return trialReports.map((report): TrialResult => {
         const schema = resultSchema(report);

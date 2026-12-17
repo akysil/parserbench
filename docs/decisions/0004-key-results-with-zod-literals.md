@@ -27,7 +27,7 @@ Zod schema with these as `z.literal`s:
 
 `version` is displayed, not a key: `codeSha` already changes with the package's code.
 
-Hashes use `node:crypto`, not git blob ids. Previous parses: aggregate. Fails: start over.
+Hashes use `node:crypto`, not git blob ids. Previous parses: accumulate. Fails: start over.
 
 ## Consequences
 

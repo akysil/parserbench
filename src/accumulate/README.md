@@ -1,4 +1,4 @@
-# Aggregate
+# Accumulate
 
 ```mermaid
 flowchart TD

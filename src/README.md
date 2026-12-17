@@ -16,10 +16,10 @@ flowchart TD
     bundle -- "codeSha · taskName" --> trial
     fixture -- fixtureSha --> trial
     runtimes["Runtimes<br/>each one in turn"] -- runner --> trial["Trial<br/>report per metric and runtime"]
-    trial --> aggregate
-    verify --> aggregate["Aggregate<br/>results.json"]
-    previous[(Previous results)] --> aggregate
-    aggregate --> commit(("Commit<br/>queue: max"))
+    trial --> accumulate
+    verify --> accumulate["Accumulate<br/>results.json"]
+    previous[(Previous results)] --> accumulate
+    accumulate --> commit(("Commit<br/>queue: max"))
     commit -. next trial .-> previous
 
     class commit later
@@ -34,11 +34,11 @@ Dotted: schema or feedback. Dashed box: not built yet.
 - [Metrics](metrics/): what a trial measures.
 - [Verifications](verifications/): what is verified.
 - [Verify](verify/): runs a verification on every package, as a report.
-- [Aggregate](aggregate/): joins trial reports to compatible previous results.
+- [Accumulate](accumulate/): joins trial reports to compatible previous results.
 - [Benchmark](benchmark.ts): every task in every runtime, as trial and verify reports.
 - [Bundle](bundle.ts): a task, a metric or a verification, as one script any runtime can load.
 - [Models](models/): what units share: task, bundle, runner, failure, report keys.
-- [Record](record.ts): writes aggregated trial results and the verify reports to `results.json`.
+- [Record](record.ts): writes accumulated trial results and the verify reports to `results.json`.
 - [Runtimes](runtimes/): where a trial measures it.
 - [Trial](trial/): runs a metric on every package in rounds, as a report.
 

@@ -1,6 +1,6 @@
 import { TrialEntry, TrialReport } from '../trial';
 
-import { aggregate } from './aggregate';
+import { accumulate } from './accumulate';
 import { TrialResult } from './models';
 
 vi.mock('./helpers', () => ({
@@ -15,7 +15,7 @@ let joined: TrialEntry;
 let parsed: { data: TrialResult; success: true } | { success: false };
 let report: TrialReport;
 
-describe(aggregate, () => {
+describe(accumulate, () => {
     beforeEach(() => {
         joined = { packageName: 'a', value: 20, version: '1.0.0' };
         report = { codeSha: 'code', entries: [{ packageName: 'a', value: 30, version: '1.0.0' }], fixtureSha: 'fixture', runnerName: 'Chromium 1', taskName: 'task' };
@@ -23,13 +23,13 @@ describe(aggregate, () => {
     });
 
     it('joins each entry of the matching previous result and counts the trial', () => {
-        expect(aggregate({ previous: [{}, matching], trialReports: [report] })).toEqual([{ ...report, count: 3, entries: [joined] }]);
+        expect(accumulate({ previous: [{}, matching], trialReports: [report] })).toEqual([{ ...report, count: 3, entries: [joined] }]);
     });
 
     it.each([
         ['no previous result matches', [{}]],
         ['there are no previous results', undefined],
     ])('starts over when %s', (_, previous) => {
-        expect(aggregate({ previous, trialReports: [report] })).toEqual([{ ...report, count: 1 }]);
+        expect(accumulate({ previous, trialReports: [report] })).toEqual([{ ...report, count: 1 }]);
     });
 });

@@ -9,8 +9,8 @@ vi.mock('node:fs', () => ({
         written = text;
     },
 }));
-vi.mock('./aggregate', () => ({
-    aggregate: (input: unknown): unknown => ({ aggregated: input }),
+vi.mock('./accumulate', () => ({
+    accumulate: (input: unknown): unknown => ({ accumulated: input }),
 }));
 
 const trialReports = [{ taskName: 'metric' }] as TrialReport[];
@@ -23,9 +23,9 @@ describe(record, () => {
         ['previous trial results', JSON.stringify({ trialResults: ['previous'] }), ['previous']],
         ['no results file', undefined, undefined],
         ['a file without trial results', JSON.stringify([]), undefined],
-    ])('writes trial reports aggregated with %s, and verify reports', (_, contents, previous) => {
+    ])('writes trial reports accumulated with %s, and verify reports', (_, contents, previous) => {
         file = contents;
         record({ trialReports, verifyReports });
-        expect(JSON.parse(written)).toEqual({ trialResults: { aggregated: { previous, trialReports } }, verifyReports });
+        expect(JSON.parse(written)).toEqual({ trialResults: { accumulated: { previous, trialReports } }, verifyReports });
     });
 });
