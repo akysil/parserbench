@@ -3,7 +3,7 @@ status: accepted
 date: 2026-12-10
 ---
 
-# Equal keys join results; whole tuple resets
+# Zod literals key results; whole tuple resets
 
 ## Context
 
@@ -11,15 +11,16 @@ Trials accumulate in CI. A trial may join the previous result only if nothing af
 
 ## Options
 
-- Zod schema of the new report's literals; parse Previous with it
-- Static Zod schema validates `results.json`; equal keys join
+- Zod schema of literals; parse Previous with it
+- Static Zod schema validates `results.json`; literals from each previous result parse the new report
+- Hand-written field comparison
 - Per-package results
 
 ## Decision
 
 A static Zod schema is the single source of the shape of `results.json` and of the report types. A malformed or missing file reads as no results.
 
-A previous trial result joins when these keys equal the new report's:
+Each validated previous trial result yields a schema with these as `z.literal`s; the new report joins the first result whose schema it parses:
 
 - `packageName`, in order: installed packages
 - `fixtureSha`: SHA-256 of the generated CSV, 12 hex
@@ -29,7 +30,7 @@ A previous trial result joins when these keys equal the new report's:
 
 `version` is displayed, not a key: `codeSha` already changes with the package's code.
 
-Hashes use `node:crypto`, not git blob ids. No equal previous result: start over.
+Hashes use `node:crypto`, not git blob ids. No previous result parses: start over.
 
 ## Consequences
 

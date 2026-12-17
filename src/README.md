@@ -43,4 +43,4 @@ Dotted: schema or feedback. Dashed box: not built yet.
 - [Runtimes](runtimes/): where a trial measures it.
 - [Trial](trial/): runs a metric on every package in rounds, as a report.
 
-Why: [ADR 0004](../docs/decisions/0004-key-results-by-equal-keys.md) (equal keys, reset), [0005](../docs/decisions/0005-report-running-mean-of-trial-medians.md) (mean of medians), [0006](../docs/decisions/0006-serialize-result-commits.md) (commits).
+Why: [ADR 0004](../docs/decisions/0004-key-results-with-zod-literals.md) (Zod literals, reset), [0005](../docs/decisions/0005-report-running-mean-of-trial-medians.md) (mean of medians), [0006](../docs/decisions/0006-serialize-result-commits.md) (commits).
