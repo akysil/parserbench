@@ -1,9 +1,5 @@
 import { z } from 'zod';
 
-import { ReportKeys } from '../../models';
+import { schema } from '../../schema';
 
-import { TrialEntry } from './TrialEntry';
-
-export const TrialReport = ReportKeys.extend({ entries: z.array(TrialEntry) });
-
-export type TrialReport = z.infer<typeof TrialReport>;
+export type TrialReport = z.infer<typeof schema.TrialReport>;

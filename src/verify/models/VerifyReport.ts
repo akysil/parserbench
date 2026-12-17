@@ -1,9 +1,5 @@
 import { z } from 'zod';
 
-import { ReportKeys } from '../../models';
+import { schema } from '../../schema';
 
-import { VerifyEntry } from './VerifyEntry';
-
-export const VerifyReport = ReportKeys.extend({ entries: z.array(VerifyEntry) });
-
-export type VerifyReport = z.infer<typeof VerifyReport>;
+export type VerifyReport = z.infer<typeof schema.VerifyReport>;

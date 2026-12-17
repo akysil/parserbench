@@ -1,7 +1,5 @@
 import { z } from 'zod';
 
-import { TrialReport } from '../../trial';
+import { schema } from '../../schema';
 
-export const TrialResult = TrialReport.extend({ count: z.int().positive() });
-
-export type TrialResult = z.infer<typeof TrialResult>;
+export type TrialResult = z.infer<typeof schema.TrialResult>;

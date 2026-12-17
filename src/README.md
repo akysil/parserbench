@@ -37,7 +37,8 @@ Dotted: schema or feedback. Dashed box: not built yet.
 - [Accumulate](accumulate/): joins trial reports to compatible previous results.
 - [Benchmark](benchmark.ts): every task in every runtime, as trial and verify reports.
 - [Bundle](bundle.ts): a task, a metric or a verification, as one script any runtime can load.
-- [Models](models/): what units share: task, bundle, runner, and the Zod entities failure, package keys, report keys.
+- [Models](models/): what units share: task, bundle, runner, failure, report keys.
+- [Schema](schema.ts): Zod entities for every report and for `results.json`; model types derive from them.
 - [Record](record/): writes accumulated trial results and the verify reports to `results.json`.
 - [Runtimes](runtimes/): where a trial measures it.
 - [Trial](trial/): runs a metric on every package in rounds, as a report.

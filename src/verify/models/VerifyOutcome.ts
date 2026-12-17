@@ -1,7 +1,5 @@
 import { z } from 'zod';
 
-import { Failure } from '../../models';
+import { schema } from '../../schema';
 
-export const VerifyOutcome = z.union([Failure, z.object({ error: z.literal('mismatch'), row: z.int() }), z.object({ passed: z.literal(true) })]);
-
-export type VerifyOutcome = z.infer<typeof VerifyOutcome>;
+export type VerifyOutcome = z.infer<typeof schema.VerifyOutcome>;

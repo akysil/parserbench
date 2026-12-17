@@ -1,10 +1,10 @@
 # Record
 
-Reads `results.json` through the static `Results` schema, accumulates the new trial reports onto its trial results, and writes them with the new verify reports. A missing or malformed file reads as no results.
+Reads `results.json` through the static `schema.Results`, accumulates the new trial reports onto its trial results, and writes them with the new verify reports. A missing or malformed file reads as no results.
 
 ```mermaid
 flowchart TD
-    file[(results.json)] -- "Results.parse" --> previous["Previous trial results"]
+    file[(results.json)] -- "schema.Results.parse" --> previous["Previous trial results"]
     previous --> accumulate["Accumulate"]
     reports["Trial and verify reports"] --> accumulate
     accumulate -- "trialResults, verifyReports" --> file

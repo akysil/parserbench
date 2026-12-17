@@ -1,5 +1,5 @@
 import { z } from 'zod';
 
-export const ReportKeys = z.object({ codeSha: z.string(), fixtureSha: z.string(), runnerName: z.string(), taskName: z.string() });
+import { schema } from '../schema';
 
-export type ReportKeys = z.infer<typeof ReportKeys>;
+export type ReportKeys = z.infer<typeof schema.ReportKeys>;

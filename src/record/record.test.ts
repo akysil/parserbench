@@ -10,8 +10,7 @@ vi.mock('node:fs', () => ({
         written = text;
     },
 }));
-vi.mock('../accumulate', async (importOriginal) => ({
-    ...(await importOriginal<object>()),
+vi.mock('../accumulate', () => ({
     accumulate: (input: unknown): unknown => ({ accumulated: input }),
 }));
 

@@ -1,9 +1,5 @@
 import { z } from 'zod';
 
-import { PackageKeys } from '../../models';
+import { schema } from '../../schema';
 
-import { TrialOutcome } from './TrialOutcome';
-
-export const TrialEntry = z.intersection(TrialOutcome, PackageKeys);
-
-export type TrialEntry = z.infer<typeof TrialEntry>;
+export type TrialEntry = z.infer<typeof schema.TrialEntry>;

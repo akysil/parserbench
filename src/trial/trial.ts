@@ -3,7 +3,8 @@ import { map, zipWith } from 'lodash-es';
 
 import { configs } from '../configs';
 import { Fixture } from '../fixture';
-import { Bundle, ReportKeys, Runner } from '../models';
+import { Bundle, Runner } from '../models';
+import { schema } from '../schema';
 
 import { CONFIG } from './CONFIG';
 import { TrialEntry, TrialOutcome, TrialReport } from './models';
@@ -17,5 +18,5 @@ export async function trial({ run, ...keys }: Bundle<TrialOutcome> & Fixture & R
         // Rounds ≥ 1, so a tally without an error has values.
         'error' in tally ? { ...tally, packageName, version } : { packageName, value: median(tally.values)!, version },
     );
-    return { ...ReportKeys.parse(keys), entries };
+    return { ...schema.ReportKeys.parse(keys), entries };
 }
