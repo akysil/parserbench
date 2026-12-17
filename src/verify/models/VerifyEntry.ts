@@ -1,3 +1,9 @@
+import { z } from 'zod';
+
+import { PackageKeys } from '../../models';
+
 import { VerifyOutcome } from './VerifyOutcome';
 
-export type VerifyEntry = VerifyOutcome & { packageName: string; version: string };
+export const VerifyEntry = z.intersection(VerifyOutcome, PackageKeys);
+
+export type VerifyEntry = z.infer<typeof VerifyEntry>;

@@ -1,3 +1,7 @@
+import { z } from 'zod';
+
 import { Failure } from '../../models';
 
-export type TrialOutcome = Failure | { value: number };
+export const TrialOutcome = z.union([Failure, z.object({ value: z.number() })]);
+
+export type TrialOutcome = z.infer<typeof TrialOutcome>;

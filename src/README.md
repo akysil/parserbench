@@ -37,10 +37,9 @@ Dotted: schema or feedback. Dashed box: not built yet.
 - [Accumulate](accumulate/): joins trial reports to compatible previous results.
 - [Benchmark](benchmark.ts): every task in every runtime, as trial and verify reports.
 - [Bundle](bundle.ts): a task, a metric or a verification, as one script any runtime can load.
-- [Models](models/): what units share: task, bundle, runner, failure, report keys.
-- [Record](record.ts): writes accumulated trial results and the verify reports to `results.json`.
-- [Results schema](resultsSchema.ts): the shape of `results.json`; anything else reads as no results.
+- [Models](models/): what units share: task, bundle, runner, and the Zod entities failure, package keys, report keys.
+- [Record](record/): writes accumulated trial results and the verify reports to `results.json`.
 - [Runtimes](runtimes/): where a trial measures it.
 - [Trial](trial/): runs a metric on every package in rounds, as a report.
 
-Why: [ADR 0004](../docs/decisions/0004-key-results-with-zod-literals.md) (Zod key, reset), [0005](../docs/decisions/0005-report-running-mean-of-trial-medians.md) (mean of medians), [0006](../docs/decisions/0006-serialize-result-commits.md) (commits).
+Why: [ADR 0004](../docs/decisions/0004-key-results-by-equal-keys.md) (equal keys, reset), [0005](../docs/decisions/0005-report-running-mean-of-trial-medians.md) (mean of medians), [0006](../docs/decisions/0006-serialize-result-commits.md) (commits).

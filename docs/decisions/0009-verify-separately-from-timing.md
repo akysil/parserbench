@@ -22,7 +22,7 @@ Verify once per trial, separately; record timings regardless.
 
 - **Verifications**, such as correctness, run once per package per runtime, with the same isolation and timeout. Each yields a verify report, beside the trial reports, holding each package's `passed: true` or an `error` such as `row 12`, `throws: <message>`, `timeout`, or `crash`.
 - **Metrics** only measure. A run's `error` is what stopped the measurement (`throws`, `timeout`, `crash`), and the package's first error replaces its timings. The trial continues and commits.
-- A verify report is keyed like a result ([ADR 0004](0004-key-results-with-zod-literals.md)); it is replaced, not averaged.
+- A verify report is keyed like a result ([ADR 0004](0004-key-results-by-equal-keys.md)); it is replaced, not averaged.
 - Harness and browser failures are retried, logged as CI artifacts, and never committed; Previous stays untouched.
 
 ## Consequences

@@ -1,3 +1,7 @@
+import { z } from 'zod';
+
 import { TrialReport } from '../../trial';
 
-export type TrialResult = TrialReport & { count: number };
+export const TrialResult = TrialReport.extend({ count: z.int().positive() });
+
+export type TrialResult = z.infer<typeof TrialResult>;

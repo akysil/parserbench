@@ -8,7 +8,7 @@ import { sha } from './sha';
 // Code that shapes the numbers: rounds, order, median, timeout, launch flags.
 const harness = build({
     bundle: true,
-    external: ['playwright'],
+    external: ['playwright', 'zod'],
     format: 'esm',
     minify: true,
     platform: 'node',

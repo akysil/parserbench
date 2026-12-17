@@ -3,7 +3,7 @@ status: accepted
 date: 2026-12-10
 ---
 
-# Zod literals key results; whole tuple resets
+# Equal keys join results; whole tuple resets
 
 ## Context
 
@@ -11,15 +11,17 @@ Trials accumulate in CI. A trial may join the previous result only if nothing af
 
 ## Options
 
-- Zod schema of literals; parse Previous with it
-- Hand-written field comparison
+- Zod schema of the new report's literals; parse Previous with it
+- Static Zod schema validates `results.json`; equal keys join
 - Per-package results
 
 ## Decision
 
-Zod schema with these as `z.literal`s:
+A static Zod schema is the single source of the shape of `results.json` and of the report types. A malformed or missing file reads as no results.
 
-- `packageName`: installed package
+A previous trial result joins when these keys equal the new report's:
+
+- `packageName`, in order: installed packages
 - `fixtureSha`: SHA-256 of the generated CSV, 12 hex
 - `codeSha`: hash of the page script and the minified measurement harness (`src/trial`, `src/runtimes`), so rounds, order, median, timeout and launch flags reset results too ([ADR 0007](0007-harness.md))
 - `taskName`: what is measured or verified, e.g. `batchParseTime`
@@ -27,10 +29,10 @@ Zod schema with these as `z.literal`s:
 
 `version` is displayed, not a key: `codeSha` already changes with the package's code.
 
-Hashes use `node:crypto`, not git blob ids. Previous parses: accumulate. Fails: start over.
+Hashes use `node:crypto`, not git blob ids. No equal previous result: start over.
 
 ## Consequences
 
-- One schema both validates and defines comparability.
+- One static schema states the shape once; types derive from it.
 - All packages come from the same trials, so they stay comparable.
 - A single bump discards all accumulated trials; batch bumps, and make one trial publishable.

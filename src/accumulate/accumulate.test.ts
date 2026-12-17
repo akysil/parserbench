@@ -4,32 +4,31 @@ import { accumulate } from './accumulate';
 import { TrialResult } from './models';
 
 vi.mock('./helpers', () => ({
-    compatibleResult: (): { safeParse: (result: unknown) => typeof parsed } => ({
-        safeParse: (result: unknown): typeof parsed => (result === matching ? parsed : { success: false }),
-    }),
+    isCompatible: ({ result }: { result: TrialResult }): boolean => result === matching,
     join: (): TrialEntry => joined,
 }));
 
-const matching = { matching: true };
 let joined: TrialEntry;
-let parsed: { data: TrialResult; success: true } | { success: false };
+let matching: TrialResult;
+let other: TrialResult;
 let report: TrialReport;
 
 describe(accumulate, () => {
     beforeEach(() => {
         joined = { packageName: 'a', value: 20, version: '1.0.0' };
         report = { codeSha: 'code', entries: [{ packageName: 'a', value: 30, version: '1.0.0' }], fixtureSha: 'fixture', runnerName: 'Chromium 1', taskName: 'task' };
-        parsed = { data: { ...report, count: 2 }, success: true };
+        matching = { ...report, count: 2 };
+        other = { ...report, count: 5 };
     });
 
-    it('joins each entry of the matching previous result and counts the trial', () => {
-        expect(accumulate({ previous: [{}, matching], trialReports: [report] })).toEqual([{ ...report, count: 3, entries: [joined] }]);
+    it('joins each entry of the compatible previous result and counts the trial', () => {
+        expect(accumulate({ previous: [other, matching], trialReports: [report] })).toEqual([{ ...report, count: 3, entries: [joined] }]);
     });
 
     it.each([
-        ['no previous result matches', [{}]],
-        ['there are no previous results', []],
+        ['no previous result is compatible', (): TrialResult[] => [other]],
+        ['there are no previous results', (): TrialResult[] => []],
     ])('starts over when %s', (_, previous) => {
-        expect(accumulate({ previous, trialReports: [report] })).toEqual([{ ...report, count: 1 }]);
+        expect(accumulate({ previous: previous(), trialReports: [report] })).toEqual([{ ...report, count: 1 }]);
     });
 });

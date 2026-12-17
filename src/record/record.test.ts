@@ -1,6 +1,7 @@
+import { TrialReport } from '../trial';
+import { VerifyReport } from '../verify';
+
 import { record } from './record';
-import { TrialReport } from './trial';
-import { VerifyReport } from './verify';
 
 vi.mock('node:fs', () => ({
     existsSync: (): boolean => file !== undefined,
@@ -9,7 +10,8 @@ vi.mock('node:fs', () => ({
         written = text;
     },
 }));
-vi.mock('./accumulate', () => ({
+vi.mock('../accumulate', async (importOriginal) => ({
+    ...(await importOriginal<object>()),
     accumulate: (input: unknown): unknown => ({ accumulated: input }),
 }));
 
@@ -21,10 +23,9 @@ let written: string;
 
 describe(record, () => {
     it.each([
-        ['previous trial results', JSON.stringify({ trialResults: [result] }), [result]],
-        ['a malformed result', JSON.stringify({ trialResults: [{ ...result, count: 0 }] }), []],
+        ['previous trial results', JSON.stringify({ trialResults: [result], verifyReports: [] }), [result]],
         ['no results file', undefined, []],
-        ['a file without trial results', JSON.stringify([]), []],
+        ['a malformed results file', JSON.stringify({ trialResults: [{ ...result, count: 0 }], verifyReports: [] }), []],
     ])('writes trial reports accumulated with %s, and verify reports', (_, contents, previous) => {
         file = contents;
         record({ trialReports, verifyReports });
