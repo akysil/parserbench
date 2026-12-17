@@ -39,7 +39,7 @@ Dotted: schema or feedback. Dashed box: not built yet.
 - [Bundle](bundle.ts): a task, a metric or a verification, as one script any runtime can load.
 - [Models](models/): what units share: task, bundle, runner, failure, report keys.
 - [Record](record.ts): writes accumulated trial results and the verify reports to `results.json`.
-- [Results schema](resultsSchema.ts): the shape of `results.json` and of a trial result.
+- [Results schema](resultsSchema.ts): the shape of `results.json`; anything else reads as no results.
 - [Runtimes](runtimes/): where a trial measures it.
 - [Trial](trial/): runs a metric on every package in rounds, as a report.
 
