@@ -1,6 +1,6 @@
 import { TrialReport } from '../../trial';
 
-import { resultSchema } from './resultSchema';
+import { compatibleResult } from './compatibleResult';
 
 const report: TrialReport = {
     codeSha: 'code',
@@ -15,9 +15,9 @@ const report: TrialReport = {
 };
 const result = { ...report, count: 2 };
 
-describe(resultSchema, () => {
+describe(compatibleResult, () => {
     it('accepts a result of the same code, fixture, runner, task and packages', () => {
-        expect(resultSchema(report).safeParse(result).success).toBe(true);
+        expect(compatibleResult(report).safeParse(result).success).toBe(true);
     });
 
     it.each([
@@ -29,10 +29,10 @@ describe(resultSchema, () => {
         ['error shape', { entries: [report.entries[0], { error: 'timeout: 5 s', packageName: 'b', version: '1.0.0' }, report.entries[2]] }],
         ['result shape', { median: 1 }],
     ])('rejects a result with another %s', (_, change) => {
-        expect(resultSchema(report).safeParse({ ...result, ...change }).success).toBe(false);
+        expect(compatibleResult(report).safeParse({ ...result, ...change }).success).toBe(false);
     });
 
     it('accepts another package version, which codeSha already covers', () => {
-        expect(resultSchema(report).safeParse({ ...result, entries: [{ ...report.entries[0], version: '0.9.0' }, ...report.entries.slice(1)] }).success).toBe(true);
+        expect(compatibleResult(report).safeParse({ ...result, entries: [{ ...report.entries[0], version: '0.9.0' }, ...report.entries.slice(1)] }).success).toBe(true);
     });
 });

@@ -4,10 +4,10 @@ import { accumulate } from './accumulate';
 import { TrialResult } from './models';
 
 vi.mock('./helpers', () => ({
-    join: (): TrialEntry => joined,
-    resultSchema: (): { safeParse: (result: unknown) => typeof parsed } => ({
+    compatibleResult: (): { safeParse: (result: unknown) => typeof parsed } => ({
         safeParse: (result: unknown): typeof parsed => (result === matching ? parsed : { success: false }),
     }),
+    join: (): TrialEntry => joined,
 }));
 
 const matching = { matching: true };

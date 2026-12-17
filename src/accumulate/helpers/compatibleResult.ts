@@ -7,7 +7,7 @@ import { TrialResult } from '../models';
 const count = z.int().positive();
 const version = z.string();
 
-export function resultSchema({ entries, ...keys }: TrialReport): z.ZodType<TrialResult> {
+export function compatibleResult({ entries, ...keys }: TrialReport): z.ZodType<TrialResult> {
     const [first, ...rest] = entries.map(({ packageName }) => {
         const key = { packageName: z.literal(packageName), version };
         return z.union([
