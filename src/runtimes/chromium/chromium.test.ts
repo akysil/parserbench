@@ -1,6 +1,6 @@
 import { Browser, LaunchOptions } from 'playwright';
 
-import { TrialOutcome } from '../../trial';
+import { TrialOutcome } from '../../models';
 
 import { chromium } from './chromium';
 import { CONSTANTS } from './CONSTANTS';

@@ -36,7 +36,7 @@ Dotted: schema or feedback. Dashed box: not built yet.
 - [Verify](verify/): runs a verification on every package, as a report.
 - [Benchmark](benchmark.ts): every task in every runtime, as trial and verify reports.
 - [Bundle](bundle.ts): a task, a metric or a verification, as one script any runtime can load.
-- [Models](models/): what units share: task, bundle, runner, failure.
+- [Models](models/): what units share: task, bundle, runner, and the types derived from the schema.
 - [Schema](schema.ts): Zod entities for every report and for `results.json`; model types derive from them.
 - [Results](results/): reads, validates, accumulates and writes `results.json`.
 - [Runtimes](runtimes/): where a trial measures it.

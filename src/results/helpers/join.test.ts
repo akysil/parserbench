@@ -1,4 +1,4 @@
-import { TrialEntry } from '../../trial';
+import { TrialEntry } from '../../models';
 
 import { join } from './join';
 

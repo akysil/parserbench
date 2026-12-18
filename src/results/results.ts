@@ -1,8 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
+import { TrialReport, VerifyReport } from '../models';
 import { schema } from '../schema';
-import { TrialReport } from '../trial';
-import { VerifyReport } from '../verify';
 
 import { CONSTANTS } from './CONSTANTS';
 import { accumulate } from './helpers';

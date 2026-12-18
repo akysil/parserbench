@@ -1,6 +1,5 @@
-import { Failure, Runner } from '../models';
+import { Failure, Runner, VerifyOutcome } from '../models';
 
-import { VerifyOutcome } from './models';
 import { verify } from './verify';
 
 vi.mock('../configs', () => ({

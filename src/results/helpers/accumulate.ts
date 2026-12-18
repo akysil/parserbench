@@ -1,7 +1,6 @@
 import { find, zipWith } from 'lodash-es';
 
-import { TrialReport } from '../../trial';
-import { TrialResult } from '../models';
+import { TrialReport, TrialResult } from '../../models';
 
 import { join } from './join';
 

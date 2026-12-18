@@ -3,10 +3,9 @@ import { map, zipWith } from 'lodash-es';
 
 import { configs } from '../configs';
 import { Fixture } from '../fixture';
-import { Bundle, Runner } from '../models';
+import { Bundle, Runner, TrialEntry, TrialOutcome, TrialReport } from '../models';
 
 import { CONFIG } from './CONFIG';
-import { TrialEntry, TrialOutcome, TrialReport } from './models';
 import { rounds } from './rounds';
 
 const { ROUNDS } = CONFIG;

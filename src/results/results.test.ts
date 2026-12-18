@@ -1,5 +1,4 @@
-import { TrialReport } from '../trial';
-import { VerifyReport } from '../verify';
+import { TrialReport, VerifyReport } from '../models';
 
 import { results } from './results';
 

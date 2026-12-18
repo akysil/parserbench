@@ -1,5 +1,4 @@
-import { TrialEntry, TrialReport } from '../../trial';
-import { TrialResult } from '../models';
+import { TrialEntry, TrialReport, TrialResult } from '../../models';
 
 import { accumulate } from './accumulate';
 

@@ -1,4 +1,5 @@
-import { TrialOutcome } from './models';
+import { TrialOutcome } from '../models';
+
 import { rounds } from './rounds';
 
 describe(rounds, () => {
