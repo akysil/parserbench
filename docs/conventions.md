@@ -2,9 +2,9 @@
 
 ## Fundamentals
 
-These come first, in code and docs, and override everything below.
+These come first, in code and docs.
 
-- DRY: state each fact once and link to it.
+- DRY: state each fact once and link to it. Code that only looks alike isn't a fact.
 - Single source of truth: define each shape, type and value once and derive the rest from it, e.g. types from [src/schema.ts](../src/schema.ts).
 
 ## Units
