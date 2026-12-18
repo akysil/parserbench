@@ -27,4 +27,4 @@ A code in `error`, details in their own fields:
 ## Consequences
 
 - Failures group by `error` without parsing.
-- Changing the shape resets results ([ADR 0004](0004-key-results-by-task-and-runner.md)), so it lands before results are committed.
+- Changing the shape resets results ([ADR 0004](0004-key-results-by-task-runner-code-and-fixture.md)), so it lands before results are committed.

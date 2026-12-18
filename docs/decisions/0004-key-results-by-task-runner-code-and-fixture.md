@@ -11,8 +11,9 @@ Trials accumulate in CI. A trial may join the previous result only if nothing af
 
 ## Options
 
-- Zod schema of literals; parse Previous with it
-- A key of task, runner and every input affecting the numbers; a trial joins the result of its key
+- A Zod schema of the new report's literals; parse previous results with it
+- Key by task and runner; compare code and fixture separately, logging what changed
+- One key of task, runner, code and fixture; a trial joins the result of an equal key
 - Per-package results
 
 ## Decision

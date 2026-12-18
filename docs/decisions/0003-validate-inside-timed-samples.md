@@ -19,7 +19,7 @@ Timings only count for correct output. Validation first ran separately. uDSV han
 Validate in each sample, after the timer stops; stop at the first error.
 
 - A package's wrong output, parser error, timeout, or renderer crash is that package's `error`, in place of timings: a deterministic string such as `timeout`, `crash`, `throws: <message>`, or `row 12`, the first wrong row. The trial continues and commits.
-- An `error` sticks until the result resets ([ADR 0004](0004-key-results-by-task-and-runner.md)); later trials don't replace it.
+- An `error` sticks until the result resets ([ADR 0004](0004-key-results-by-task-runner-code-and-fixture.md)); later trials don't replace it.
 - Harness and browser failures are retried, logged as CI artifacts, and never committed; Previous stays untouched.
 
 ## Consequences

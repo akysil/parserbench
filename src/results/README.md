@@ -16,4 +16,4 @@ flowchart TD
     classDef branch fill:#ffe600,color:#111,stroke:#111
 ```
 
-Why: [ADR 0004](../../docs/decisions/0004-key-results-by-task-and-runner.md) (key, validation), [0005](../../docs/decisions/0005-report-running-mean-of-trial-medians.md) (mean of medians, sticky errors), [0009](../../docs/decisions/0009-verify-separately-from-timing.md) (verify reports replaced).
+Why: [ADR 0004](../../docs/decisions/0004-key-results-by-task-runner-code-and-fixture.md) (key, validation), [0005](../../docs/decisions/0005-report-running-mean-of-trial-medians.md) (mean of medians, sticky errors), [0009](../../docs/decisions/0009-verify-separately-from-timing.md) (verify reports replaced).
