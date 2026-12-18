@@ -6,10 +6,10 @@ export function join({ count }: { count: number }): (previous: ResultEntry, curr
     return (previous, current) => {
         if ('error' in previous) return previous;
         if ('error' in current) return current;
-        const { m2, value } = previous;
+        const { m2, mean: previousMean } = previous;
         const { value: median } = current;
-        const delta = median - value;
-        const mean = value + delta / (count + 1);
-        return { ...previous, m2: m2 + delta * (median - mean), value: mean };
+        const delta = median - previousMean;
+        const mean = previousMean + delta / (count + 1);
+        return { ...previous, m2: m2 + delta * (median - mean), mean };
     };
 }

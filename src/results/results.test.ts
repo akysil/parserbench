@@ -17,7 +17,7 @@ vi.mock('./helpers', () => ({
 
 const trialReports = [{ key: { taskName: 'metric' } }] as TrialReport[];
 const verifyReports = [{ key: { taskName: 'verification' } }] as VerifyReport[];
-const entry = { packageName: 'a', value: 1, version: '1.0.0' };
+const entry = { mean: 1, packageName: 'a', version: '1.0.0' };
 const result = {
     count: 2,
     entries: [{ ...entry, m2: 2 }],

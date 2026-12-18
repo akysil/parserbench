@@ -1,8 +1,8 @@
 # Results
 
-Owns `results.json`: reads and validates it with `schema.Results`, accumulates the new trial reports onto its trial results, and writes them with the new verify reports. A missing file, malformed data or a timing without `m2` resets all results.
+Owns `results.json`: reads and validates it with `schema.Results`, accumulates the new trial reports onto its trial results, and writes them with the new verify reports. A missing file, malformed data or a timing without `mean` or `m2` resets all results.
 
-For each package, Welford’s algorithm updates the mean (`value`) and sum of squared deviations (`m2`) with each trial’s median. Sample variance is `m2 / (count - 1)` for `count ≥ 2` and undefined otherwise.
+For each package, Welford’s algorithm updates `mean` and the sum of squared deviations (`m2`) with each trial’s median (`value`). Sample variance is `m2 / (count - 1)` for `count ≥ 2` and undefined otherwise.
 
 ```mermaid
 flowchart TD

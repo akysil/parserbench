@@ -8,13 +8,14 @@ vi.mock('./join', () => ({
         (previous: unknown, current: unknown): unknown => ({ count, current, previous }),
 }));
 
-const timing = { packageName: 'a', value: 30, version: '1.0.0' };
+const pkg = { packageName: 'a', version: '1.0.0' };
+const timing = { ...pkg, value: 30 };
 const error: TrialEntry = { error: 'crash', packageName: 'b', version: '1.0.0' };
 const key = { codeSha: 'code', fixtureSha: 'fixture', runnerName: 'Chromium 1', taskName: 'task' };
 const report: TrialReport = { entries: [timing, error], key };
-const previous = { ...timing, m2: 8, value: 15 };
+const previous = { ...pkg, m2: 8, mean: 15 };
 const result: TrialResult = { count: 2, entries: [previous, error], key };
-const first = { count: 1, entries: [{ ...timing, m2: 0 }, error], key };
+const first = { count: 1, entries: [{ ...pkg, m2: 0, mean: timing.value }, error], key };
 
 describe(accumulate, () => {
     it('initializes the first trial', () => {
