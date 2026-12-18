@@ -1,12 +1,16 @@
+import { range, shuffle } from 'd3-array';
+
 import { Failure, Runner, TrialOutcome } from '../models';
+
 type Tally = Failure | { values: number[] };
 
-export async function rounds({ count, packageNames, run }: { count: number; packageNames: readonly string[]; run: Runner<TrialOutcome>['run'] }): Promise<Tally[]> {
+export async function rounds({ packageNames, run }: { packageNames: readonly string[]; run: Runner<TrialOutcome>['run'] }): Promise<Tally[]> {
     const tallies: Tally[] = packageNames.map(() => ({ values: [] }));
     const { length } = packageNames;
-    for (let round = 0; round < count; round++) {
+    const order = shuffle(range(length));
+    for (let round = 0; round < length; round++) {
         for (let offset = 0; offset < length; offset++) {
-            const index = (round + offset) % length;
+            const index = order[(round + offset) % length];
             const tally = tallies[index];
             if ('values' in tally) {
                 const result = await run({ packageName: packageNames[index] });

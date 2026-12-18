@@ -4,12 +4,12 @@
 flowchart TD
     runner["Runner<br/>runnerName, run({ packageName })"] --> trial
     keys["codeSha, fixtureSha, taskName"] --> trial
-    subgraph trial["Trial: 5 rounds"]
-        subgraph round["Round: each package once, order rotated"]
+    subgraph trial["Trial: shuffle once, then N rounds for N packages"]
+        subgraph round["Round: run each package once, then rotate by one"]
             run["TrialOutcome<br/>value, or error"]
         end
     end
-    trial -- "median or first error, per package" --> out[("TrialReport<br/>key: taskName, runnerName, codeSha, fixtureSha<br/>an entry per package")]
+    trial -- "median or first error, per package" --> out[("TrialReport<br/>key: taskName, runnerName, codeSha, fixtureSha<br/>entries in configs order")]
 ```
 
 A package's first error ends its runs. A [runtime](../runtimes/) runs a [metric](../metrics/).
