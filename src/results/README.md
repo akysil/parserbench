@@ -4,7 +4,7 @@ Owns `results.json`: reads and validates it with `schema.Results`, accumulates t
 
 ```mermaid
 flowchart TD
-    file[(results.json)] -- "schema.Results.parse" --> previous["Previous trial results<br/>keyed by identity"]
+    file[(results.json)] -- "schema.Results.parse" --> previous["Previous trial results"]
     report["TrialReport<br/>identity, basis, entries by package"] --> lookup{"Previous result<br/>of its identity?"}:::branch
     previous --> lookup
     lookup -- yes --> decide{"Same basis<br/>and packages?"}:::branch

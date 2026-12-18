@@ -14,6 +14,6 @@ const VerifyOutcome = z.union([Failure, z.object({ error: z.literal('mismatch'),
 const VerifyEntry = z.intersection(VerifyOutcome, Version);
 const VerifyReport = z.object({ basis: Basis, entries: z.record(z.string(), VerifyEntry), identity: Identity });
 
-const Results = z.object({ trialResults: z.record(z.string(), TrialResult), verifyReports: z.array(VerifyReport) }).catch({ trialResults: {}, verifyReports: [] });
+const Results = z.object({ trialResults: z.array(TrialResult), verifyReports: z.array(VerifyReport) }).catch({ trialResults: [], verifyReports: [] });
 
 export const schema = { Failure, Results, TrialEntry, TrialOutcome, TrialReport, TrialResult, VerifyEntry, VerifyOutcome, VerifyReport };

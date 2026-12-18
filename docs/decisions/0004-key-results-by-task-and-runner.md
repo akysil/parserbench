@@ -12,14 +12,14 @@ Trials accumulate in CI. A trial may join the previous result only if nothing af
 ## Options
 
 - Zod schema of literals; parse Previous with it
-- Reports split into identity and basis; results keyed by identity; equal basis joins
+- Reports split into identity and basis; a trial joins the result of its identity if the basis is equal
 - Per-package results
 
 ## Decision
 
 A static Zod schema validates `results.json` once. A missing or malformed file reads as no results.
 
-A report holds its `identity`, its `basis`, and its `entries` keyed by `packageName`. Trial results are keyed by identity:
+A report holds its `identity`, its `basis`, and its `entries` keyed by `packageName`. Trial results and verify reports are arrays of that shape; a trial result adds `count`. Identity is:
 
 - `taskName`: what is measured or verified, e.g. `batchParseTime`
 - `runnerName`: the browser and version that runs the task, e.g. `Chromium 131.0.6778.33`
@@ -37,6 +37,6 @@ Hashes use `node:crypto`, not git blob ids.
 ## Consequences
 
 - Zod validates; plain equality compares, and says what changed.
-- An identity holds one result by construction; `trial` and `verify` build identity and basis, so no key lists exist.
+- Identity is stored once, as data; `trial` and `verify` build identity and basis, so no key lists exist.
 - All packages come from the same trials, so they stay comparable.
 - A single bump discards all accumulated trials; batch bumps, and make one trial publishable.

@@ -10,7 +10,6 @@ vi.mock('./join', () => ({
     join: (): TrialEntry => joined,
 }));
 
-const id = 'task Chromium 1';
 let joined: TrialEntry;
 let logged: string[];
 let report: TrialReport;
@@ -29,11 +28,11 @@ describe(accumulate, () => {
     });
 
     it('joins the previous result of the same identity and counts the trial', () => {
-        expect(accumulate({ previous: { [id]: result }, trialReports: [report] })).toEqual({ [id]: { ...report, count: 3, entries: { a: joined } } });
+        expect(accumulate({ previous: [result], trialReports: [report] })).toEqual([{ ...report, count: 3, entries: { a: joined } }]);
     });
 
     it('starts over without a previous result of the same identity', () => {
-        expect(accumulate({ previous: { 'task Chromium 2': result }, trialReports: [report] })).toEqual({ [id]: { ...report, count: 1 } });
+        expect(accumulate({ previous: [{ ...result, identity: { runnerName: 'Chromium 2', taskName: 'task' } }], trialReports: [report] })).toEqual([{ ...report, count: 1 }]);
     });
 
     it.each([
@@ -41,13 +40,13 @@ describe(accumulate, () => {
         ['fixtureSha', { basis: { codeSha: 'code', fixtureSha: 'other' } }],
         ['packageNames', { entries: { b: { value: 30, version: '1.0.0' } } }],
     ])('starts over, saying so, when %s changed', (key, change) => {
-        expect(accumulate({ previous: { [id]: { ...result, ...change } }, trialReports: [report] })).toEqual({ [id]: { ...report, count: 1 } });
-        expect(logged).toEqual([`${id}: ${key} changed, starting over\n`]);
+        expect(accumulate({ previous: [{ ...result, ...change }], trialReports: [report] })).toEqual([{ ...report, count: 1 }]);
+        expect(logged).toEqual([`task Chromium 1: ${key} changed, starting over\n`]);
     });
 
     it('joins across package versions, which codeSha already covers', () => {
-        expect(accumulate({ previous: { [id]: { ...result, entries: { a: { value: 30, version: '0.9.0' } } } }, trialReports: [report] })).toEqual({
-            [id]: { ...report, count: 3, entries: { a: joined } },
-        });
+        expect(accumulate({ previous: [{ ...result, entries: { a: { value: 30, version: '0.9.0' } } }], trialReports: [report] })).toEqual([
+            { ...report, count: 3, entries: { a: joined } },
+        ]);
     });
 });

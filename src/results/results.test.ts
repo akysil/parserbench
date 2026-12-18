@@ -27,9 +27,9 @@ let written: string;
 
 describe(results, () => {
     it.each([
-        ['previous trial results', JSON.stringify({ trialResults: { 'metric Chromium 1': result }, verifyReports: [] }), { 'metric Chromium 1': result }],
-        ['no results file', undefined, {}],
-        ['a malformed results file', JSON.stringify({ trialResults: { 'metric Chromium 1': { ...result, count: 0 } }, verifyReports: [] }), {}],
+        ['previous trial results', JSON.stringify({ trialResults: [result], verifyReports: [] }), [result]],
+        ['no results file', undefined, []],
+        ['a malformed results file', JSON.stringify({ trialResults: [{ ...result, count: 0 }], verifyReports: [] }), []],
     ])('writes trial reports accumulated with %s, and verify reports', (_, contents, previous) => {
         file = contents;
         results({ trialReports, verifyReports });
