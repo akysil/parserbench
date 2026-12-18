@@ -1,0 +1,42 @@
+name: Benchmark
+
+on:
+    schedule:
+        - cron: '17,47 * * * *'
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: benchmark
+    queue: max
+
+jobs:
+    benchmark:
+        if: github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        permissions:
+            contents: write
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+                  ref: main
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+            - run: npm ci
+            - uses: ./.github/actions/benchmark
+            - name: Commit results
+              run: |
+                  # A re-run must not count the same run twice.
+                  if git log --grep "^chore: record benchmark run $GITHUB_RUN_ID$" --format=%H | grep -q .; then exit 0; fi
+                  git config user.name 'github-actions[bot]'
+                  git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+                  git add results.json
+                  git commit --quiet --message "chore: record benchmark run $GITHUB_RUN_ID"
+                  git pull --quiet --rebase origin main
+                  git push --quiet origin HEAD:main
