@@ -28,16 +28,11 @@ describe(trial, () => {
         };
     });
 
-    it("reports each package's median or first error, keyed by task, code, runner and fixture", async () => {
+    it("reports each package's median or first error, with its identity and basis", async () => {
         expect(await trial({ ...bundled, ...data, ...runner })).toEqual({
-            codeSha: 'code',
-            entries: [
-                { packageName: 'a', value: 3, version: '1.0.0' },
-                { error: 'timeout', packageName: 'b', version: '2.0.0' },
-            ],
-            fixtureSha: 'fixture',
-            runnerName: 'Chromium 1',
-            taskName: 'task',
+            basis: { codeSha: 'code', fixtureSha: 'fixture' },
+            entries: { a: { value: 3, version: '1.0.0' }, b: { error: 'timeout', version: '2.0.0' } },
+            identity: { runnerName: 'Chromium 1', taskName: 'task' },
         });
     });
 });

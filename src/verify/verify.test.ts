@@ -23,16 +23,11 @@ describe(verify, () => {
         };
     });
 
-    it("reports each package's outcome, keyed by task, code, runner and fixture", async () => {
+    it("reports each package's outcome, with its identity and basis", async () => {
         expect(await verify({ ...bundled, ...data, ...runner })).toEqual({
-            codeSha: 'code',
-            entries: [
-                { error: 'mismatch', packageName: 'a', row: 2, version: '1.0.0' },
-                { packageName: 'b', passed: true, version: '2.0.0' },
-            ],
-            fixtureSha: 'fixture',
-            runnerName: 'Chromium 1',
-            taskName: 'task',
+            basis: { codeSha: 'code', fixtureSha: 'fixture' },
+            entries: { a: { error: 'mismatch', row: 2, version: '1.0.0' }, b: { passed: true, version: '2.0.0' } },
+            identity: { runnerName: 'Chromium 1', taskName: 'task' },
         });
     });
 });

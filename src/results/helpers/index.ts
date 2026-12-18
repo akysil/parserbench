@@ -1,2 +1,2 @@
 export * from './accumulate';
-export * from './models';
+export * from './join';
