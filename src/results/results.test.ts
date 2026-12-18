@@ -14,13 +14,12 @@ vi.mock('./helpers', () => ({
     accumulate: (input: unknown): unknown => ({ accumulated: input }),
 }));
 
-const trialReports = [{ identity: { taskName: 'metric' } }] as TrialReport[];
-const verifyReports = [{ identity: { taskName: 'verification' } }] as VerifyReport[];
+const trialReports = [{ key: { taskName: 'metric' } }] as TrialReport[];
+const verifyReports = [{ key: { taskName: 'verification' } }] as VerifyReport[];
 const result = {
-    basis: { codeSha: 'code', fixtureSha: 'fixture' },
     count: 1,
     entries: { a: { value: 1, version: '1.0.0' } },
-    identity: { runnerName: 'Chromium 1', taskName: 'metric' },
+    key: { codeSha: 'code', fixtureSha: 'fixture', runnerName: 'Chromium 1', taskName: 'metric' },
 };
 let file: string | undefined;
 let written: string;

@@ -3,43 +3,26 @@ import { TrialResult } from '../models';
 
 import { accumulate } from './accumulate';
 
-vi.mock('node:process', () => ({
-    stderr: { write: (text: string): boolean => logged.push(text) > 0 },
-}));
 vi.mock('./join', () => ({
     join: (): TrialEntry => joined,
 }));
 
 let joined: TrialEntry;
-let logged: string[];
 let report: TrialReport;
 let result: TrialResult;
 
 describe(accumulate, () => {
     beforeEach(() => {
         joined = { value: 20, version: '1.0.0' };
-        logged = [];
-        report = {
-            basis: { codeSha: 'code', fixtureSha: 'fixture' },
-            entries: { a: { value: 30, version: '1.0.0' } },
-            identity: { runnerName: 'Chromium 1', taskName: 'task' },
-        };
+        report = { entries: { a: { value: 30, version: '1.0.0' } }, key: { codeSha: 'code', fixtureSha: 'fixture', runnerName: 'Chromium 1', taskName: 'task' } };
         result = { ...report, count: 2 };
     });
 
-    it('joins the previous result of the same identity and counts the trial', () => {
+    it('joins the previous result of the same key and counts the trial', () => {
         expect(accumulate({ previous: [result], trialReports: [report] })).toEqual([{ ...report, count: 3, entries: { a: joined } }]);
     });
 
-    it('starts over without a previous result of the same identity', () => {
-        expect(accumulate({ previous: [{ ...result, identity: { runnerName: 'Chromium 2', taskName: 'task' } }], trialReports: [report] })).toEqual([{ ...report, count: 1 }]);
-    });
-
-    it.each([
-        ['codeSha', { basis: { codeSha: 'other', fixtureSha: 'fixture' } }],
-        ['fixtureSha', { basis: { codeSha: 'code', fixtureSha: 'other' } }],
-    ])('starts over, saying so, when %s changed', (key, change) => {
-        expect(accumulate({ previous: [{ ...result, ...change }], trialReports: [report] })).toEqual([{ ...report, count: 1 }]);
-        expect(logged).toEqual([`task Chromium 1: ${key} changed, starting over\n`]);
+    it.each(['codeSha', 'fixtureSha', 'runnerName', 'taskName'])('starts over when %s differs', (name) => {
+        expect(accumulate({ previous: [{ ...result, key: { ...result.key, [name]: 'other' } }], trialReports: [report] })).toEqual([{ ...report, count: 1 }]);
     });
 });

@@ -9,7 +9,7 @@ flowchart TD
             run["TrialOutcome<br/>value, or error"]
         end
     end
-    trial -- "median or first error, per package" --> out[("TrialReport<br/>identity: taskName, runnerName<br/>basis: codeSha, fixtureSha<br/>entries by package")]
+    trial -- "median or first error, per package" --> out[("TrialReport<br/>key: taskName, runnerName, codeSha, fixtureSha<br/>entries by package")]
 ```
 
 A package's first error ends its runs. A [runtime](../runtimes/) runs a [metric](../metrics/).

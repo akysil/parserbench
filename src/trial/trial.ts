@@ -18,5 +18,5 @@ export async function trial({ codeSha, fixtureSha, run, runnerName, taskName }: 
         // Rounds ≥ 1, so a tally without an error has values.
         'error' in tally ? { ...tally, version } : { value: median(tally.values)!, version },
     ]);
-    return { basis: { codeSha, fixtureSha }, entries: fromPairs(entries), identity: { runnerName, taskName } };
+    return { entries: fromPairs(entries), key: { codeSha, fixtureSha, runnerName, taskName } };
 }
