@@ -3,23 +3,23 @@
         {
             "entries": [
                 {
+                    "value": 71.76750000000175,
                     "packageName": "papaparse",
-                    "value": 63.58499999999185,
                     "version": "5.7.1"
                 },
                 {
+                    "value": 67.19999999999709,
                     "packageName": "d3-dsv",
-                    "value": 61.08999999999651,
                     "version": "3.0.2"
                 },
                 {
+                    "value": 691.1325000000215,
                     "packageName": "csv-parse",
-                    "value": 610.5400000000081,
                     "version": "7.0.3"
                 },
                 {
+                    "value": 64.0425000000032,
                     "packageName": "udsv",
-                    "value": 53.705000000001746,
                     "version": "0.7.3"
                 }
             ],
@@ -29,7 +29,7 @@
                 "runnerName": "Chromium 160.0.8195.19",
                 "taskName": "batchParseTime"
             },
-            "count": 1
+            "count": 2
         }
     ],
     "verifyReports": [
