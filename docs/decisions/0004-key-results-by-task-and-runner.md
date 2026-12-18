@@ -23,7 +23,6 @@ A report holds its `key` and its `entries` keyed by `packageName`. Trial results
 
 - `taskName`: what is measured or verified, e.g. `batchParseTime`
 - `runnerName`: the browser and version that runs the task, e.g. `Chromium 131.0.6778.33`
-
 - `codeSha`: hash of the page script and the minified measurement harness (`src/trial`, `src/runtimes`), so rounds, order, median, timeout and launch flags reset results too ([ADR 0007](0007-harness.md))
 - `fixtureSha`: SHA-256 of the generated CSV, 12 hex
 
