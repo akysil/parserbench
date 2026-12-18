@@ -1,6 +1,6 @@
 # Results
 
-`readResults` validates `results.json` with `schema.Results`. Read or validation errors fail the [site build](../../scripts/buildSite/). Only the benchmark starts over on error, accumulating the new trial reports from scratch and replacing the verify reports.
+`readResults` validates `results.json` with `schema.Results`. Read or validation errors fail the [site build](../../scripts/build/). Only the benchmark starts over on error, accumulating the new trial reports from scratch and replacing the verify reports.
 
 For each package, Welford’s algorithm updates `mean` and the sum of squared deviations (`m2`) with each trial’s median (`value`). Sample variance is `m2 / (count - 1)` for `count ≥ 2` and undefined otherwise.
 
