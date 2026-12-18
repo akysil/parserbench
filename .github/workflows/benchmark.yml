@@ -10,7 +10,6 @@ permissions:
 
 concurrency:
     group: benchmark
-    queue: max
 
 jobs:
     benchmark:
