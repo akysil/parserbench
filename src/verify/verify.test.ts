@@ -1,4 +1,5 @@
-import { Failure, Runner, VerifyOutcome } from '../models';
+import { Fixture } from '../fixture';
+import { Bundle, Failure, Runner, VerifyOutcome } from '../models';
 
 import { verify } from './verify';
 
@@ -9,12 +10,14 @@ vi.mock('../configs', () => ({
     ],
 }));
 
-const data = { csv: 'csv', expectedRows: [['csv']], fixtureSha: 'fixture' };
-const bundled = { args: { csv: 'csv' }, codeSha: 'code', script: 'script', taskName: 'task' };
+let data: Fixture;
+let bundled: Bundle<VerifyOutcome>;
 let runner: Runner<VerifyOutcome>;
 
 describe(verify, () => {
     beforeEach(() => {
+        data = { csv: 'csv', expectedRows: [['csv']], fixtureSha: 'fixture' };
+        bundled = { args: { csv: 'csv' }, codeSha: 'code', script: 'script', taskName: 'task' };
         runner = {
             run: ({ packageName }): Promise<Failure | VerifyOutcome> => Promise.resolve(packageName === 'a' ? { error: 'mismatch', row: 2 } : { passed: true }),
             runnerName: 'Chromium 1',

@@ -1,4 +1,5 @@
-import { Runner, TrialOutcome } from '../models';
+import { Fixture } from '../fixture';
+import { Bundle, Runner, TrialOutcome } from '../models';
 
 import { rounds } from './rounds';
 import { trial } from './trial';
@@ -14,13 +15,15 @@ vi.mock('./rounds', () => ({
     rounds: vi.fn(() => Promise.resolve(tallies)),
 }));
 
-const data = { csv: 'csv', expectedRows: [['csv']], fixtureSha: 'fixture' };
-const bundled = { args: { csv: 'csv' }, codeSha: 'code', script: 'script', taskName: 'task' };
+let data: Fixture;
+let bundled: Bundle<TrialOutcome>;
 let tallies: Awaited<ReturnType<typeof rounds>>;
 let runner: Runner<TrialOutcome>;
 
 describe(trial, () => {
     beforeEach(() => {
+        data = { csv: 'csv', expectedRows: [['csv']], fixtureSha: 'fixture' };
+        bundled = { args: { csv: 'csv' }, codeSha: 'code', script: 'script', taskName: 'task' };
         tallies = [{ values: [3, 1, 2] }, { values: [5, 9, 4] }, { values: [6, 7, 8] }];
         runner = { run: vi.fn(), runnerName: 'Chromium 1', [Symbol.asyncDispose]: vi.fn() };
     });
@@ -39,7 +42,6 @@ describe(trial, () => {
 
     it('reports an error in place of the median', async () => {
         tallies[0] = { error: 'timeout' };
-        const { entries } = await trial({ ...bundled, ...data, ...runner });
-        expect(entries[0]).toEqual({ error: 'timeout', packageName: 'a', version: '1.0.0' });
+        expect((await trial({ ...bundled, ...data, ...runner })).entries[0]).toEqual({ error: 'timeout', packageName: 'a', version: '1.0.0' });
     });
 });

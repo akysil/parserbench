@@ -11,7 +11,7 @@ vi.mock('node:timers/promises', () => ({
     },
 }));
 
-const { HEADERS, ORIGIN, PAGE_HTML, PAGE_PATH } = CONSTANTS;
+let page: Page;
 let closed: boolean;
 let crash: () => void;
 let entryRun: (args: Record<string, unknown>) => unknown;
@@ -32,7 +32,8 @@ describe(run, () => {
         vi.stubGlobal('crossOriginIsolated', true);
         vi.stubGlobal('entry', { run: (args: Record<string, unknown>): unknown => entryRun(args) });
         vi.stubGlobal('gc', () => (gcCalls += 1));
-        const page = {
+        crash = vi.fn();
+        page = {
             close: (): Promise<void> => {
                 closed = true;
                 return Promise.resolve();
@@ -65,8 +66,8 @@ describe(run, () => {
     it('serves the page and the script cross-origin isolated', async () => {
         await run({ args: {}, browser, script: 'script' });
         expect(fulfilled).toEqual([
-            { body: PAGE_HTML, headers: HEADERS, url: `${ORIGIN}/` },
-            { body: 'script', headers: HEADERS, url: `${ORIGIN}${PAGE_PATH}` },
+            { body: CONSTANTS.PAGE_HTML, headers: CONSTANTS.HEADERS, url: `${CONSTANTS.ORIGIN}/` },
+            { body: 'script', headers: CONSTANTS.HEADERS, url: `${CONSTANTS.ORIGIN}${CONSTANTS.PAGE_PATH}` },
         ]);
     });
 

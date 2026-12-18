@@ -19,12 +19,15 @@ vi.mock('./readResults', () => ({
 
 let stored: Results | undefined;
 let written: string;
-const trialReports = [{ key: { taskName: 'metric' } }] as TrialReport[];
-const verifyReports = [{ key: { taskName: 'verification' } }] as VerifyReport[];
-const trialResults = [{ count: 2 }] as TrialResult[];
+let trialReports: TrialReport[];
+let verifyReports: VerifyReport[];
+let trialResults: TrialResult[];
 
 describe(results, () => {
     beforeEach(() => {
+        trialReports = [{ key: { taskName: 'metric' } }] as TrialReport[];
+        verifyReports = [{ key: { taskName: 'verification' } }] as VerifyReport[];
+        trialResults = [{ count: 2 }] as TrialResult[];
         stored = { trialResults, verifyReports: [] };
         written = '';
     });

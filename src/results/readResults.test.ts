@@ -1,3 +1,5 @@
+import { ResultEntry, Results, TrialResult } from '../models';
+
 import { readResults } from './readResults';
 
 vi.mock('node:fs', () => ({
@@ -8,16 +10,19 @@ vi.mock('node:fs', () => ({
 }));
 
 let file: string | undefined;
-const pkg = { packageName: 'a', version: '1.0.0' };
-const trial = {
-    count: 2,
-    entries: [{ ...pkg, m2: 2, mean: 1 }],
-    key: { codeSha: 'code', fixtureSha: 'fixture', runnerName: 'Chromium 1', taskName: 'metric' },
-};
-const stored = { trialResults: [trial], verifyReports: [] };
+let pkg: Pick<ResultEntry, 'packageName' | 'version'>;
+let trial: TrialResult;
+let stored: Results;
 
 describe(readResults, () => {
     beforeEach(() => {
+        pkg = { packageName: 'a', version: '1.0.0' };
+        trial = {
+            count: 2,
+            entries: [{ ...pkg, m2: 2, mean: 1 }],
+            key: { codeSha: 'code', fixtureSha: 'fixture', runnerName: 'Chromium 1', taskName: 'metric' },
+        };
+        stored = { trialResults: [trial], verifyReports: [] };
         file = JSON.stringify(stored);
     });
 
@@ -28,11 +33,22 @@ describe(readResults, () => {
     it.each([
         ['missing file', undefined],
         ['truncated JSON', '{'],
-        ['legacy timings', JSON.stringify({ ...stored, trialResults: [{ ...trial, entries: [{ ...pkg, value: 1 }] }] })],
-        ['missing m2', JSON.stringify({ ...stored, trialResults: [{ ...trial, entries: [{ ...pkg, mean: 1 }] }] })],
-        ['invalid count', JSON.stringify({ ...stored, trialResults: [{ ...trial, count: 0 }] })],
     ])('throws for %s', (_, contents) => {
         file = contents;
+        expect(readResults).toThrow();
+    });
+
+    it.each([
+        ['legacy timings', { value: 1 }],
+        ['missing m2', { mean: 1 }],
+    ])('throws for %s', (_, timing) => {
+        file = JSON.stringify({ ...stored, trialResults: [{ ...trial, entries: [{ ...pkg, ...timing }] }] });
+        expect(readResults).toThrow();
+    });
+
+    it('throws for an invalid count', () => {
+        trial.count = 0;
+        file = JSON.stringify(stored);
         expect(readResults).toThrow();
     });
 });

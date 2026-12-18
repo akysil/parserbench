@@ -1,11 +1,12 @@
 import { benchmark } from './benchmark';
+import { Fixture } from './fixture';
 import { Bundle, Runner, Task } from './models';
 
 vi.mock('./fixture', () => ({
-    fixture: (): typeof data => data,
+    fixture: (): Fixture => data,
 }));
 vi.mock('./bundle', () => ({
-    bundle: ({ taskName }: Task): Promise<Bundle> => Promise.resolve({ ...bundled, taskName }),
+    bundle: ({ taskName }: Task): Promise<Bundle> => Promise.resolve({ args: {}, codeSha: 'code', script: 'script', taskName }),
 }));
 vi.mock('./metrics', () => ({
     metrics: [(): Partial<Task> => ({ taskName: 'metric' })],
@@ -35,13 +36,13 @@ vi.mock('./verify', () => ({
     verify: ({ taskName }: Bundle): Promise<unknown> => Promise.resolve({ verified: taskName }),
 }));
 
-const bundled = { args: {}, codeSha: 'code', script: 'script' };
-const data = { csv: 'csv', expectedRows: [], fixtureSha: 'fixture' };
+let data: Fixture;
 let events: string[];
 let failing: boolean;
 
 describe(benchmark, () => {
     beforeEach(() => {
+        data = { csv: 'csv', expectedRows: [], fixtureSha: 'fixture' };
         events = [];
         failing = false;
     });
