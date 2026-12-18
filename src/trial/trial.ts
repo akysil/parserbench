@@ -1,5 +1,5 @@
 import { median } from 'd3-array';
-import { map, zipWith } from 'lodash-es';
+import { map, pick, zipWith } from 'lodash-es';
 
 import { configs } from '../configs';
 import { Fixture } from '../fixture';
@@ -11,6 +11,7 @@ import { TrialEntry, TrialOutcome, TrialReport } from './models';
 import { rounds } from './rounds';
 
 const { ROUNDS } = CONFIG;
+const reportKeys = schema.ReportKeys.keyof().options;
 
 export async function trial({ run, ...keys }: Bundle<TrialOutcome> & Fixture & Runner<TrialOutcome>): Promise<TrialReport> {
     const tallies = await rounds({ count: ROUNDS, packageNames: map(configs, 'packageName'), run });
@@ -18,5 +19,5 @@ export async function trial({ run, ...keys }: Bundle<TrialOutcome> & Fixture & R
         // Rounds ≥ 1, so a tally without an error has values.
         'error' in tally ? { ...tally, packageName, version } : { packageName, value: median(tally.values)!, version },
     );
-    return { ...schema.ReportKeys.parse(keys), entries };
+    return { ...pick(keys, reportKeys), entries };
 }
