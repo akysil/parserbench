@@ -1,13 +1,8 @@
-import { shuffle } from 'd3-array';
-
 import { Runner, TrialOutcome } from '../models';
 
+import { rounds } from './rounds';
 import { trial } from './trial';
 
-vi.mock('d3-array', async (importOriginal) => ({
-    ...(await importOriginal<typeof import('d3-array')>()),
-    shuffle: vi.fn((order: number[]) => order.reverse()),
-}));
 vi.mock('../configs', () => ({
     configs: [
         { packageName: 'a', version: '1.0.0' },
@@ -15,39 +10,22 @@ vi.mock('../configs', () => ({
         { packageName: 'c', version: '3.0.0' },
     ],
 }));
+vi.mock('./rounds', () => ({
+    rounds: vi.fn(() => Promise.resolve(tallies)),
+}));
 
 const data = { csv: 'csv', expectedRows: [['csv']], fixtureSha: 'fixture' };
 const bundled = { args: { csv: 'csv' }, codeSha: 'code', script: 'script', taskName: 'task' };
-let calls: string[];
-let outcomes: Record<string, TrialOutcome[]>;
+let tallies: Awaited<ReturnType<typeof rounds>>;
 let runner: Runner<TrialOutcome>;
 
 describe(trial, () => {
     beforeEach(() => {
-        vi.mocked(shuffle).mockClear();
-        calls = [];
-        outcomes = {
-            a: [{ value: 3 }, { value: 1 }, { value: 2 }],
-            b: [{ value: 5 }, { value: 9 }, { value: 4 }],
-            c: [{ value: 6 }, { value: 7 }, { value: 8 }],
-        };
-        runner = {
-            run: ({ packageName }): Promise<TrialOutcome> => {
-                calls.push(packageName);
-                return Promise.resolve(outcomes[packageName].shift()!);
-            },
-            runnerName: 'Chromium 1',
-            [Symbol.asyncDispose]: vi.fn(),
-        };
+        tallies = [{ values: [3, 1, 2] }, { values: [5, 9, 4] }, { values: [6, 7, 8] }];
+        runner = { run: vi.fn(), runnerName: 'Chromium 1', [Symbol.asyncDispose]: vi.fn() };
     });
 
-    it('shuffles once and rotates each package through every position', async () => {
-        await trial({ ...bundled, ...data, ...runner });
-        expect(shuffle).toHaveBeenCalledOnce();
-        expect(calls).toEqual(['c', 'b', 'a', 'b', 'a', 'c', 'a', 'c', 'b']);
-    });
-
-    it("reports each package's median in config order after shuffling", async () => {
+    it("reports each package's median in config order", async () => {
         expect(await trial({ ...bundled, ...data, ...runner })).toEqual({
             entries: [
                 { packageName: 'a', value: 2, version: '1.0.0' },
@@ -56,10 +34,11 @@ describe(trial, () => {
             ],
             key: { codeSha: 'code', fixtureSha: 'fixture', runnerName: 'Chromium 1', taskName: 'task' },
         });
+        expect(rounds).toHaveBeenCalledWith({ packageNames: ['a', 'b', 'c'], run: runner.run });
     });
 
     it('reports an error in place of the median', async () => {
-        outcomes['a'] = [{ value: 3 }, { error: 'timeout' }];
+        tallies[0] = { error: 'timeout' };
         const { entries } = await trial({ ...bundled, ...data, ...runner });
         expect(entries[0]).toEqual({ error: 'timeout', packageName: 'a', version: '1.0.0' });
     });
