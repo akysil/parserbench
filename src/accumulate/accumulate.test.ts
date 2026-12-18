@@ -3,34 +3,40 @@ import { TrialEntry, TrialReport } from '../trial';
 import { accumulate } from './accumulate';
 import { TrialResult } from './models';
 
+vi.mock('node:process', () => ({
+    stderr: { write: (text: string): boolean => logged.push(text) > 0 },
+}));
 vi.mock('./helpers', () => ({
-    compatibleResult: (): { safeParse: (result: TrialResult) => { success: boolean } } => ({
-        safeParse: (result: TrialResult): { success: boolean } => ({ success: result === matching }),
-    }),
+    changedKey: (): string | undefined => changed,
     join: (): TrialEntry => joined,
 }));
 
+let changed: string | undefined;
 let joined: TrialEntry;
-let matching: TrialResult;
-let other: TrialResult;
+let logged: string[];
 let report: TrialReport;
+let result: TrialResult;
 
 describe(accumulate, () => {
     beforeEach(() => {
+        changed = undefined;
         joined = { packageName: 'a', value: 20, version: '1.0.0' };
+        logged = [];
         report = { codeSha: 'code', entries: [{ packageName: 'a', value: 30, version: '1.0.0' }], fixtureSha: 'fixture', runnerName: 'Chromium 1', taskName: 'task' };
-        matching = { ...report, count: 2 };
-        other = { ...report, count: 5 };
+        result = { ...report, count: 2 };
     });
 
-    it('joins each entry of the compatible previous result and counts the trial', () => {
-        expect(accumulate({ previous: [other, matching], trialReports: [report] })).toEqual([{ ...report, count: 3, entries: [joined] }]);
+    it('joins the previous result of the same task and runner, keyed by both, and counts the trial', () => {
+        expect(accumulate({ previous: { 'task Chromium 1': result }, trialReports: [report] })).toEqual({ 'task Chromium 1': { ...report, count: 3, entries: [joined] } });
     });
 
-    it.each([
-        ['no previous result is compatible', (): TrialResult[] => [other]],
-        ['there are no previous results', (): TrialResult[] => []],
-    ])('starts over when %s', (_, previous) => {
-        expect(accumulate({ previous: previous(), trialReports: [report] })).toEqual([{ ...report, count: 1 }]);
+    it('starts over when there is no previous result of the same task and runner', () => {
+        expect(accumulate({ previous: { 'task Chromium 2': result }, trialReports: [report] })).toEqual({ 'task Chromium 1': { ...report, count: 1 } });
+    });
+
+    it('starts over, saying why, when a compared key changed', () => {
+        changed = 'codeSha';
+        expect(accumulate({ previous: { 'task Chromium 1': result }, trialReports: [report] })).toEqual({ 'task Chromium 1': { ...report, count: 1 } });
+        expect(logged).toEqual(['task Chromium 1: codeSha changed, starting over\n']);
     });
 });

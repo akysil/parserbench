@@ -10,4 +10,4 @@ flowchart TD
     accumulate -- "trialResults, verifyReports" --> file
 ```
 
-Why: [ADR 0004](../../docs/decisions/0004-key-results-with-zod-literals.md) (static schema, Zod literals), [0009](../../docs/decisions/0009-verify-separately-from-timing.md) (verify reports replaced).
+Why: [ADR 0004](../../docs/decisions/0004-key-results-by-task-and-runner.md) (validation, keys), [0009](../../docs/decisions/0009-verify-separately-from-timing.md) (verify reports replaced).

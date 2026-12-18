@@ -34,7 +34,7 @@ Dotted: schema or feedback. Dashed box: not built yet.
 - [Metrics](metrics/): what a trial measures.
 - [Verifications](verifications/): what is verified.
 - [Verify](verify/): runs a verification on every package, as a report.
-- [Accumulate](accumulate/): joins trial reports to compatible previous results.
+- [Accumulate](accumulate/): joins each trial report to the previous result of its task and runner, unless its inputs changed.
 - [Benchmark](benchmark.ts): every task in every runtime, as trial and verify reports.
 - [Bundle](bundle.ts): a task, a metric or a verification, as one script any runtime can load.
 - [Models](models/): what units share: task, bundle, runner, failure, report keys.
@@ -43,4 +43,4 @@ Dotted: schema or feedback. Dashed box: not built yet.
 - [Runtimes](runtimes/): where a trial measures it.
 - [Trial](trial/): runs a metric on every package in rounds, as a report.
 
-Why: [ADR 0004](../docs/decisions/0004-key-results-with-zod-literals.md) (Zod literals, reset), [0005](../docs/decisions/0005-report-running-mean-of-trial-medians.md) (mean of medians), [0006](../docs/decisions/0006-serialize-result-commits.md) (commits).
+Why: [ADR 0004](../docs/decisions/0004-key-results-by-task-and-runner.md) (keys, reset), [0005](../docs/decisions/0005-report-running-mean-of-trial-medians.md) (mean of medians), [0006](../docs/decisions/0006-serialize-result-commits.md) (commits).
