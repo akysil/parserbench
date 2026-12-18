@@ -11,8 +11,8 @@ Trials accumulate in CI. A trial may join the previous result only if nothing af
 
 ## Options
 
-- Zod schema of literals; parse Previous with it
-- Static Zod schema validates `results.json`; literals from each previous result parse the new report
+- Zod schema of the new report's literals; parse Previous with it
+- Zod schema of each previous result's literals; parse the new report with it
 - Hand-written field comparison
 - Per-package results
 
@@ -20,7 +20,7 @@ Trials accumulate in CI. A trial may join the previous result only if nothing af
 
 A static Zod schema is the single source of the shape of `results.json` and of the report types. A malformed or missing file reads as no results.
 
-Each validated previous trial result yields a schema with these as `z.literal`s; the new report joins the first result whose schema it parses:
+Each new trial report yields a schema with these as `z.literal`s; it joins the first previous result that parses with it:
 
 - `packageName`, in order: installed packages
 - `fixtureSha`: SHA-256 of the generated CSV, 12 hex
@@ -30,7 +30,7 @@ Each validated previous trial result yields a schema with these as `z.literal`s;
 
 `version` is displayed, not a key: `codeSha` already changes with the package's code.
 
-Hashes use `node:crypto`, not git blob ids. No previous result parses: start over.
+Hashes use `node:crypto`, not git blob ids. None parses: start over.
 
 ## Consequences
 

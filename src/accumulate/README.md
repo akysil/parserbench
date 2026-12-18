@@ -2,7 +2,8 @@
 
 ```mermaid
 flowchart TD
-    report["TrialReport<br/>an entry per package: value, or error"] -- "codeSha, fixtureSha, runnerName, taskName, packageName" --> decide{"isCompatible: does the report parse<br/>with a previous result's literals?"}:::branch
+    report["TrialReport<br/>an entry per package: value, or error"] -- "codeSha, fixtureSha, runnerName, taskName, packageName" --> schema["compatibleResult<br/>every key a z.literal"]
+    schema --> decide{"Does a previous result<br/>parse with it?"}:::branch
     previous[(Previous results)] --> decide
     decide -- yes --> join(["join<br/>running mean of trial medians, an error sticks"])
     decide -- no --> reset(["Start over"])

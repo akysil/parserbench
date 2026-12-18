@@ -4,7 +4,9 @@ import { accumulate } from './accumulate';
 import { TrialResult } from './models';
 
 vi.mock('./helpers', () => ({
-    isCompatible: ({ result }: { result: TrialResult }): boolean => result === matching,
+    compatibleResult: (): { safeParse: (result: TrialResult) => { success: boolean } } => ({
+        safeParse: (result: TrialResult): { success: boolean } => ({ success: result === matching }),
+    }),
     join: (): TrialEntry => joined,
 }));
 

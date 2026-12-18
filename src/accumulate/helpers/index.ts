@@ -1,2 +1,2 @@
-export * from './isCompatible';
+export * from './compatibleResult';
 export * from './join';
