@@ -12,4 +12,4 @@ Benchmarks npm CSV parsers in Chromium: speed and correctness on the same CSV.
 - **Correctness:** verified once per runtime, apart from timing: rows, fields, and exact strings must match the expected output ([ADR 0009](docs/decisions/0009-verify-separately-from-timing.md)).
 - **Harness failures:** retried, logged, never committed ([ADR 0009](docs/decisions/0009-verify-separately-from-timing.md)).
 - **Schedule:** twice an hour on a GitHub-hosted Linux runner; each run commits `results.json` to `main`, one at a time ([ADR 0006](docs/decisions/0006-serialize-result-commits.md)).
-- **Published value:** running mean of per-trial medians ([ADR 0005](docs/decisions/0005-report-running-mean-of-trial-medians.md)).
+- **Published values:** `mean` and `m2` of per-trial medians ([Results](src/results/), [ADR 0005](docs/decisions/0005-report-running-mean-of-trial-medians.md)).

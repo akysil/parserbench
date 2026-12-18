@@ -1,17 +1,31 @@
-import { TrialEntry } from '../../models';
+import { mean, sumBy } from 'lodash-es';
+
+import { ResultEntry, TrialEntry } from '../../models';
 
 import { join } from './join';
 
-const value = { packageName: 'a', value: 30, version: '1.0.0' };
-const error: TrialEntry = { error: 'crash', packageName: 'a', version: '1.0.0' };
+const pkg = { packageName: 'a', version: '1.0.0' };
+const error: TrialEntry = { ...pkg, error: 'crash' };
 
 describe(join, () => {
-    it('adds a value to the running mean', () => {
-        expect(join({ count: 2 })({ ...value, value: 15 }, value)).toEqual({ ...value, value: 20 });
+    it.for([
+        [15, 30, 10, 19],
+        [30, 30, 30],
+    ])('matches the mean and sample variance of %j', (medians) => {
+        const [first, ...rest] = medians;
+        let result: ResultEntry = { ...pkg, m2: 0, mean: first };
+        for (const [index, median] of rest.entries()) {
+            result = join({ count: index + 1 })(result, { ...pkg, value: median });
+        }
+        assert('mean' in result);
+        const average = mean(medians);
+        const variance = sumBy(medians, (median) => (median - average) ** 2) / (medians.length - 1);
+        expect(result.mean).toBeCloseTo(average, 10);
+        expect(result.m2 / (medians.length - 1)).toBeCloseTo(variance, 10);
     });
 
     it('keeps the first error', () => {
-        expect(join({ count: 2 })(error, value)).toBe(error);
-        expect(join({ count: 2 })(value, error)).toBe(error);
+        expect(join({ count: 2 })(error, { ...pkg, value: 30 })).toBe(error);
+        expect(join({ count: 2 })({ ...pkg, m2: 0, mean: 30 }, error)).toBe(error);
     });
 });

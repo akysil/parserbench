@@ -17,9 +17,10 @@ vi.mock('./helpers', () => ({
 
 const trialReports = [{ key: { taskName: 'metric' } }] as TrialReport[];
 const verifyReports = [{ key: { taskName: 'verification' } }] as VerifyReport[];
+const entry = { mean: 1, packageName: 'a', version: '1.0.0' };
 const result = {
-    count: 1,
-    entries: [{ packageName: 'a', value: 1, version: '1.0.0' }],
+    count: 2,
+    entries: [{ ...entry, m2: 2 }],
     key: { codeSha: 'code', fixtureSha: 'fixture', runnerName: 'Chromium 1', taskName: 'metric' },
 };
 let file: string | undefined;
@@ -28,6 +29,7 @@ let written: string;
 describe(results, () => {
     it.each([
         ['previous trial results', JSON.stringify({ trialResults: [result], verifyReports: [] }), [result]],
+        ['results without m2', JSON.stringify({ trialResults: [{ ...result, entries: [entry] }], verifyReports: [] }), []],
         ['no results file', undefined, []],
         ['truncated JSON', '{', []],
         ['a malformed results file', JSON.stringify({ trialResults: [{ ...result, count: 0 }], verifyReports: [] }), []],
