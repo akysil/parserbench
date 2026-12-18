@@ -4,7 +4,7 @@ import { TrialResult } from '../models';
 import { accumulate } from './accumulate';
 
 vi.mock('./join', () => ({
-    join: (): TrialEntry => joined,
+    join: (): (() => TrialEntry) => () => joined,
 }));
 
 let joined: TrialEntry;

@@ -11,10 +11,6 @@ export function accumulate({ previous, trialReports }: { previous: TrialResult[]
         const previousResult = find(previous, { key });
         if (!previousResult) return { ...current, count: 1 };
         const { count, entries: previousEntries } = previousResult;
-        return {
-            ...current,
-            count: count + 1,
-            entries: zipWith(previousEntries, entries, (previousEntry, entry) => join({ count, current: entry, previous: previousEntry })),
-        };
+        return { ...current, count: count + 1, entries: zipWith(previousEntries, entries, join({ count })) };
     });
 }
