@@ -30,5 +30,5 @@ describe(unit, () => {
 ```
 
 - Mock modules with a `vi.mock` factory that reads module-level variables.
-- Declare all test variables with `let` below the mocks. Initialize them in `beforeEach`.
+- Declare all test variables with `let` below the mocks. Initialize them in `beforeEach`. This takes precedence over the [hoisting convention](conventions.md#hoisting).
 - Name the `describe` block after the unit: `describe(unit, …)`, so it follows renames.
