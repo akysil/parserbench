@@ -1,12 +1,13 @@
 # Results
 
-Owns `results.json`: reads and validates it with `schema.Results`, accumulates the new trial reports onto its trial results, and writes them with the new verify reports. A missing or malformed file reads as no results.
+`readResults` validates `results.json` with `schema.Results`. Read or validation errors fail the [site build](../../scripts/buildSite/). Only the benchmark starts over on error, accumulating the new trial reports from scratch and replacing the verify reports.
 
 For each package, Welford’s algorithm updates `mean` and the sum of squared deviations (`m2`) with each trial’s median (`value`). Sample variance is `m2 / (count - 1)` for `count ≥ 2` and undefined otherwise.
 
 ```mermaid
 flowchart TD
-    file[(results.json)] -- "schema.Results.parse" --> previous["Previous trial results"]
+    file[(results.json)] --> readResults
+    readResults -- "trialResults or [] on error" --> previous["Previous trial results"]
     report["TrialReport<br/>key, an entry per package"] --> lookup{"Previous result<br/>of the same key?"}:::branch
     previous --> lookup
     lookup -- yes --> join(["join entries by position<br/>update mean and m2, an error sticks<br/>count: n + 1"])

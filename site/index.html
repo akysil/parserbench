@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="description" content="Compare npm CSV parsers by throughput, parse time, memory, and output correctness." />
+        <meta name="description" content="Compare batch parse times and correctness for npm CSV parsers in Chromium." />
         <title>ParserBench | CSV parser benchmarks</title>
         <style>
             @import url('./styles.css');
@@ -20,112 +20,19 @@
         </header>
 
         <main class="container" id="main">
-            <h1 id="title">CSV parser benchmarks</h1>
-            <p class="intro">Compare npm libraries on the same CSV workload.</p>
+            <h1>CSV parser benchmarks</h1>
+            <p class="intro">Each library parses the same CSV into rows on the browser’s main thread.</p>
 
-            <section class="comparison" aria-labelledby="title">
-                <div class="benchmark-context">
-                    <dl class="workload">
-                        <div>
-                            <dt>Runtime</dt>
-                            <dd>Node.js 22</dd>
-                        </div>
-                        <div>
-                            <dt>Workload</dt>
-                            <dd><a href="#sample">Quoted fields</a></dd>
-                        </div>
-                        <div>
-                            <dt>Input size</dt>
-                            <dd>10 MB</dd>
-                        </div>
-                    </dl>
-                    <p class="status" id="mock-data">Mock results</p>
-                </div>
-
-                <div class="table-scroll" role="region" aria-label="Library comparison" tabindex="0">
-                    <table aria-label="CSV parser comparison" aria-describedby="mock-data">
-                        <thead>
-                            <tr>
-                                <th scope="col">Library</th>
-                                <th scope="col">Throughput <span>MB/s</span></th>
-                                <th scope="col">Parse time <span>ms</span></th>
-                                <th scope="col">Peak memory <span>MB</span></th>
-                                <th scope="col">Correctness</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <th scope="row"><a href="https://www.npmjs.com/package/papaparse">papaparse</a></th>
-                                <td>
-                                    <div class="throughput">250 <span class="bar" style="--value: 100%" aria-hidden="true"></span></div>
-                                </td>
-                                <td>40.0</td>
-                                <td>34</td>
-                                <td>Pass</td>
-                            </tr>
-                            <tr>
-                                <th scope="row"><a href="https://www.npmjs.com/package/csv-parse">csv-parse</a></th>
-                                <td>
-                                    <div class="throughput">200 <span class="bar" style="--value: 80%" aria-hidden="true"></span></div>
-                                </td>
-                                <td>50.0</td>
-                                <td>29</td>
-                                <td>Pass</td>
-                            </tr>
-                            <tr>
-                                <th scope="row"><a href="https://www.npmjs.com/package/csv-parser">csv-parser</a></th>
-                                <td>
-                                    <div class="throughput">160 <span class="bar" style="--value: 64%" aria-hidden="true"></span></div>
-                                </td>
-                                <td>62.5</td>
-                                <td>22</td>
-                                <td>Pass</td>
-                            </tr>
-                            <tr>
-                                <th scope="row"><a href="https://www.npmjs.com/package/@fast-csv/parse">@fast-csv/parse</a></th>
-                                <td>
-                                    <div class="throughput">125 <span class="bar" style="--value: 50%" aria-hidden="true"></span></div>
-                                </td>
-                                <td>80.0</td>
-                                <td>26</td>
-                                <td>Pass</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <p class="scroll-hint">Scroll horizontally to see all metrics.</p>
-            </section>
+            <!-- results -->
 
             <div class="details">
-                <section id="sample" aria-labelledby="sample-title">
-                    <h2 id="sample-title">Sample CSV</h2>
-                    <p>Excerpt with a quoted comma, Unicode, and an embedded line break.</p>
-                    <pre><code>id,name,note
-01,"Acme, Inc.","New customer"
-02,"Café Nord","First line
-Second line"</code></pre>
+                <section>
+                    <h2>Batch parse time</h2>
+                    <p>Mean of the trial medians in milliseconds. Lower is faster. A timing error replaces the mean until the results reset.</p>
                 </section>
-
-                <section aria-labelledby="metrics-title">
-                    <h2 id="metrics-title">Metric definitions</h2>
-                    <dl class="metrics">
-                        <div>
-                            <dt>Parse time</dt>
-                            <dd>Median time to parse the input into rows.</dd>
-                        </div>
-                        <div>
-                            <dt>Throughput</dt>
-                            <dd>Input size divided by the median parse time.</dd>
-                        </div>
-                        <div>
-                            <dt>Peak memory</dt>
-                            <dd>Maximum increase in process resident memory during parsing.</dd>
-                        </div>
-                        <div>
-                            <dt>Correctness</dt>
-                            <dd>Whether parsed rows and field values match the expected output.</dd>
-                        </div>
-                    </dl>
+                <section>
+                    <h2>Correctness</h2>
+                    <p>A separate check compares every row and field with the expected output. The first mismatched row is shown, counting the header as row 1.</p>
                 </section>
             </div>
         </main>
