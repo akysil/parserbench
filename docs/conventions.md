@@ -1,5 +1,14 @@
 # Conventions
 
+## Fundamentals
+
+These come first, in code and docs.
+
+- DRY: state each fact once and link to it. Similarity alone isn't duplication.
+- Single source of truth: derive dependent definitions from their authoritative source, e.g. types from [src/schema.ts](../src/schema.ts).
+
+## Units
+
 A unit is an entry file and its supporting files. Units may nest. Tests sit beside what they test.
 
 | Role      | What it is                                                     | Where          | Example        |
