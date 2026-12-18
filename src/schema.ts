@@ -4,10 +4,12 @@ const Failure = z.union([z.object({ detail: z.string(), error: z.literal('throws
 const Key = z.object({ codeSha: z.string(), fixtureSha: z.string(), runnerName: z.string(), taskName: z.string() });
 const Package = z.object({ packageName: z.string(), version: z.string() });
 
-const TrialOutcome = z.union([Failure, z.object({ value: z.number() })]);
+const Value = z.object({ value: z.number() });
+const TrialOutcome = z.union([Failure, Value]);
 const TrialEntry = z.intersection(TrialOutcome, Package);
 const TrialReport = z.object({ entries: z.array(TrialEntry), key: Key });
-const TrialResult = TrialReport.extend({ count: z.int().positive() });
+const ResultEntry = z.intersection(z.union([Failure, Value.extend({ m2: z.number().nonnegative() })]), Package);
+const TrialResult = TrialReport.extend({ count: z.int().positive(), entries: z.array(ResultEntry) });
 
 const VerifyOutcome = z.union([Failure, z.object({ error: z.literal('mismatch'), row: z.int() }), z.object({ passed: z.literal(true) })]);
 const VerifyEntry = z.intersection(VerifyOutcome, Package);

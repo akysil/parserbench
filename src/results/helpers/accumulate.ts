@@ -5,11 +5,10 @@ import { TrialReport, TrialResult } from '../../models';
 import { join } from './join';
 
 export function accumulate({ previous, trialReports }: { previous: TrialResult[]; trialReports: TrialReport[] }): TrialResult[] {
-    return trialReports.map((current) => {
-        const { entries, key } = current;
+    return trialReports.map(({ entries, key }) => {
         const previousResult = find(previous, { key });
-        if (!previousResult) return { ...current, count: 1 };
+        if (!previousResult) return { count: 1, entries: entries.map((entry) => ('error' in entry ? entry : { ...entry, m2: 0 })), key };
         const { count, entries: previousEntries } = previousResult;
-        return { ...current, count: count + 1, entries: zipWith(previousEntries, entries, join({ count })) };
+        return { count: count + 1, entries: zipWith(previousEntries, entries, join({ count })), key };
     });
 }
