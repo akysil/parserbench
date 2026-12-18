@@ -8,15 +8,17 @@ vi.mock('../../configs', () => ({
     },
 }));
 
-const csv = 'a,b\r\nc,d\r\n';
-const rows = [
-    ['a', 'b'],
-    ['c', 'd'],
-];
+let csv: string;
+let rows: string[][];
 let connector: () => string[][];
 
 describe(run, () => {
     beforeEach(() => {
+        csv = 'a,b\r\nc,d\r\n';
+        rows = [
+            ['a', 'b'],
+            ['c', 'd'],
+        ];
         connector = (): string[][] => rows;
     });
 
@@ -24,20 +26,19 @@ describe(run, () => {
         expect(run({ csv, expectedRows: rows, packageName: 'a' })).toEqual({ passed: true });
     });
 
-    it.each([
-        [
-            'a wrong field',
-            [
-                ['a', 'b'],
-                ['c', 'x'],
-            ],
-            2,
-        ],
-        ['a missing row', [['a', 'b']], 2],
-        ['an extra row', [...rows, ['e', 'f']], 3],
-    ])('reports the first wrong row for %s', (_, actual, row) => {
-        connector = (): string[][] => actual;
-        expect(run({ csv, expectedRows: rows, packageName: 'a' })).toEqual({ error: 'mismatch', row });
+    it('reports the first wrong field’s row', () => {
+        connector = (): string[][] => [rows[0], ['c', 'x']];
+        expect(run({ csv, expectedRows: rows, packageName: 'a' })).toEqual({ error: 'mismatch', row: 2 });
+    });
+
+    it('reports the first missing row', () => {
+        connector = (): string[][] => rows.slice(0, 1);
+        expect(run({ csv, expectedRows: rows, packageName: 'a' })).toEqual({ error: 'mismatch', row: 2 });
+    });
+
+    it('reports the first extra row', () => {
+        connector = (): string[][] => [...rows, ['e', 'f']];
+        expect(run({ csv, expectedRows: rows, packageName: 'a' })).toEqual({ error: 'mismatch', row: 3 });
     });
 
     it('reports what the connector threw', () => {

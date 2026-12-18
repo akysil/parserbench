@@ -46,7 +46,7 @@
     "private": true,
     "scripts": {
         "benchmark": "jiti scripts/benchmark.ts",
-        "build": "jiti scripts/buildSite",
+        "build": "jiti scripts/build",
         "check": "npm run typecheck && npm run lint && npm test",
         "lint": "eslint .",
         "test": "vitest run",

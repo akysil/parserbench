@@ -1,6 +1,7 @@
 export * from './Bundle';
 export * from './Failure';
 export * from './ResultEntry';
+export * from './Results';
 export * from './Runner';
 export * from './Task';
 export * from './TrialEntry';

@@ -12,6 +12,7 @@ vi.mock('node:timers/promises', () => ({
 }));
 
 const { HEADERS, ORIGIN, PAGE_HTML, PAGE_PATH } = CONSTANTS;
+let page: Page;
 let closed: boolean;
 let crash: () => void;
 let entryRun: (args: Record<string, unknown>) => unknown;
@@ -32,7 +33,8 @@ describe(run, () => {
         vi.stubGlobal('crossOriginIsolated', true);
         vi.stubGlobal('entry', { run: (args: Record<string, unknown>): unknown => entryRun(args) });
         vi.stubGlobal('gc', () => (gcCalls += 1));
-        const page = {
+        crash = vi.fn();
+        page = {
             close: (): Promise<void> => {
                 closed = true;
                 return Promise.resolve();

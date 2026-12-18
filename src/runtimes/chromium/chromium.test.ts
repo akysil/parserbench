@@ -1,6 +1,6 @@
 import { Browser, LaunchOptions } from 'playwright';
 
-import { TrialOutcome } from '../../models';
+import { Bundle, TrialOutcome } from '../../models';
 
 import { chromium } from './chromium';
 import { CONSTANTS } from './CONSTANTS';
@@ -20,7 +20,7 @@ vi.mock('./run', () => ({
     },
 }));
 
-const bundled = { args: { csv: 'csv' }, codeSha: 'code', script: 'script', taskName: 'metric' };
+let bundled: Bundle;
 let browser: Browser;
 let calls: unknown[];
 let closed: boolean;
@@ -28,6 +28,7 @@ let launches: LaunchOptions[];
 
 describe(chromium, () => {
     beforeEach(() => {
+        bundled = { args: { csv: 'csv' }, codeSha: 'code', script: 'script', taskName: 'metric' };
         browser = {
             close: (): Promise<void> => {
                 closed = true;
@@ -56,7 +57,8 @@ describe(chromium, () => {
     });
 
     it('closes the browser', async () => {
-        await (await chromium(bundled))[Symbol.asyncDispose]();
+        const runner = await chromium(bundled);
+        await runner[Symbol.asyncDispose]();
         expect(closed).toBe(true);
     });
 });

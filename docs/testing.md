@@ -14,19 +14,22 @@ vi.mock('dependency', () => ({
     call: (): Result => result,
 }));
 
+let input: Input;
 let result: Result;
 
 describe(unit, () => {
     beforeEach(() => {
-        result = fresh();
+        input = freshInput();
+        result = freshResult();
     });
 
     it('returns the result', () => {
-        expect(unit(input)).toBe(result);
+        const actual = unit(input);
+        expect(actual).toBe(result);
     });
 });
 ```
 
 - Mock modules with a `vi.mock` factory that reads module-level variables.
-- Declare those variables with `let` below the mocks; assign them in `beforeEach`.
+- Declare test inputs, fixtures and mock state with `let` below the mocks. Initialize them in `beforeEach`. Keep intermediate results local to `it`. This takes precedence over the [hoisting convention](conventions.md#hoisting).
 - Name the `describe` block after the unit: `describe(unit, …)`, so it follows renames.

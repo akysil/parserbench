@@ -1,13 +1,18 @@
 import { mean, sumBy } from 'lodash-es';
 
-import { ResultEntry, TrialEntry } from '../../models';
+import { Failure, ResultEntry, TrialEntry } from '../../models';
 
 import { join } from './join';
 
-const pkg = { packageName: 'a', version: '1.0.0' };
-const error: TrialEntry = { ...pkg, error: 'crash' };
+let pkg: Pick<TrialEntry, 'packageName' | 'version'>;
+let error: Extract<TrialEntry, Failure>;
 
 describe(join, () => {
+    beforeEach(() => {
+        pkg = { packageName: 'a', version: '1.0.0' };
+        error = { ...pkg, error: 'crash' };
+    });
+
     it.for([
         [15, 30, 10, 19],
         [30, 30, 30],

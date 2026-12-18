@@ -10,12 +10,13 @@ vi.mock('d3-array', async (importOriginal) => ({
     shuffle: vi.fn((order: number[]) => order.reverse()),
 }));
 
-const packageNames = ['a', 'b', 'c'];
+let packageNames: string[];
 let calls: string[];
 
 describe(rounds, () => {
     beforeEach(() => {
         vi.mocked(shuffle).mockClear();
+        packageNames = ['a', 'b', 'c'];
         calls = [];
     });
 

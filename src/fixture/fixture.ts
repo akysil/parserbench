@@ -35,5 +35,5 @@ export function fixture({ count = ROW_COUNT }: { count?: number } = {}): Fixture
         csv += encodeRow({ quote, row });
     }
 
-    return { csv, expectedRows, fixtureSha: sha({ value: csv }) };
+    return { csv, expectedRows, fixtureSha: sha({ value: csv }), rowCount: count };
 }
