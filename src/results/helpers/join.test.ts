@@ -6,9 +6,6 @@ import { join } from './join';
 
 let pkg: Pick<TrialEntry, 'packageName' | 'version'>;
 let error: Extract<TrialEntry, Failure>;
-let result: ResultEntry;
-let average: number;
-let variance: number;
 
 describe(join, () => {
     beforeEach(() => {
@@ -16,24 +13,20 @@ describe(join, () => {
         error = { ...pkg, error: 'crash' };
     });
 
-    describe.for([
+    it.for([
         [15, 30, 10, 19],
         [30, 30, 30],
-    ])('medians %j', (medians) => {
-        beforeEach(() => {
-            result = { ...pkg, m2: 0, mean: medians[0] };
-            average = mean(medians);
-            variance = sumBy(medians, (median) => (median - average) ** 2) / (medians.length - 1);
-        });
-
-        it('matches the mean and sample variance', () => {
-            medians.slice(1).forEach((value, index) => {
-                result = join({ count: index + 1 })(result, { ...pkg, value });
-            });
-            assert('mean' in result);
-            expect(result.mean).toBeCloseTo(average, 10);
-            expect(result.m2 / (medians.length - 1)).toBeCloseTo(variance, 10);
-        });
+    ])('matches the mean and sample variance of %j', (medians) => {
+        const [first, ...rest] = medians;
+        let result: ResultEntry = { ...pkg, m2: 0, mean: first };
+        for (const [index, median] of rest.entries()) {
+            result = join({ count: index + 1 })(result, { ...pkg, value: median });
+        }
+        assert('mean' in result);
+        const average = mean(medians);
+        const variance = sumBy(medians, (median) => (median - average) ** 2) / (medians.length - 1);
+        expect(result.mean).toBeCloseTo(average, 10);
+        expect(result.m2 / (medians.length - 1)).toBeCloseTo(variance, 10);
     });
 
     it('keeps the first error', () => {

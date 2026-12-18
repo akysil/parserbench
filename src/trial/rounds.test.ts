@@ -28,22 +28,21 @@ describe(rounds, () => {
                 return Promise.resolve({ value: 1 });
             },
         });
+        const schedule = chunk(calls, packageNames.length);
         expect(shuffle).toHaveBeenCalledOnce();
-        expect(calls.slice(0, packageNames.length)).toEqual([...packageNames].reverse());
-        chunk(calls, packageNames.length).forEach((round) => expect(round.sort()).toEqual(packageNames));
-        unzip(chunk(calls, packageNames.length)).forEach((position) => expect(position.sort()).toEqual(packageNames));
+        expect(schedule[0]).toEqual([...packageNames].reverse());
+        for (const group of [...schedule, ...unzip(schedule)]) expect(group.sort()).toEqual(packageNames);
     });
 
     it("keeps a package's first error and stops sampling it", async () => {
-        expect(
-            await rounds({
-                packageNames: ['a', 'b'],
-                run: ({ packageName }): Promise<TrialOutcome> => {
-                    calls.push(packageName);
-                    return Promise.resolve(packageName === 'a' ? { error: 'timeout' } : { value: 1 });
-                },
-            }),
-        ).toEqual([{ error: 'timeout' }, { values: [1, 1] }]);
+        const tallies = await rounds({
+            packageNames: ['a', 'b'],
+            run: ({ packageName }): Promise<TrialOutcome> => {
+                calls.push(packageName);
+                return Promise.resolve(packageName === 'a' ? { error: 'timeout' } : { value: 1 });
+            },
+        });
         expect(calls).toEqual(['b', 'a', 'b']);
+        expect(tallies).toEqual([{ error: 'timeout' }, { values: [1, 1] }]);
     });
 });

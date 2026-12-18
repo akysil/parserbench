@@ -51,12 +51,14 @@ describe(chromium, () => {
     });
 
     it('runs a package with the bundled script', async () => {
-        expect(await (await chromium(bundled)).run({ packageName: 'a' })).toEqual({ value: 1 });
+        const { run } = await chromium(bundled);
+        expect(await run({ packageName: 'a' })).toEqual({ value: 1 });
         expect(calls).toEqual([{ args: { csv: 'csv', packageName: 'a' }, browser, script: 'script' }]);
     });
 
     it('closes the browser', async () => {
-        await (await chromium(bundled))[Symbol.asyncDispose]();
+        const runner = await chromium(bundled);
+        await runner[Symbol.asyncDispose]();
         expect(closed).toBe(true);
     });
 });

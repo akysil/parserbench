@@ -24,11 +24,12 @@ describe(unit, () => {
     });
 
     it('returns the result', () => {
-        expect(unit(input)).toBe(result);
+        const actual = unit(input);
+        expect(actual).toBe(result);
     });
 });
 ```
 
 - Mock modules with a `vi.mock` factory that reads module-level variables.
-- Declare all test variables with `let` below the mocks. Initialize them in `beforeEach`. This takes precedence over the [hoisting convention](conventions.md#hoisting).
+- Declare test inputs, fixtures and mock state with `let` below the mocks. Initialize them in `beforeEach`. Keep intermediate results local to `it`. This takes precedence over the [hoisting convention](conventions.md#hoisting).
 - Name the `describe` block after the unit: `describe(unit, …)`, so it follows renames.

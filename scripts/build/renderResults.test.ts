@@ -19,12 +19,17 @@ describe(renderResults, () => {
         input = { fixture: { bytes: 1_000_000, fixtureSha: trial.key.fixtureSha, rows: 123 }, trialResults: [trial], verifyReports: [report] };
     });
 
-    it.each(['https://www.npmjs.com/package/csv/v/1.0.0', '12.35', 'Pass', 'Chromium 1', 'fixture', '123', '1.0 MB', 'Trials</dt><dd>3'])(
-        'includes %s in the comparison',
-        (text) => {
-            expect(renderResults(input)).toContain(text);
-        },
-    );
+    it('shows the package, mean, verification and test conditions together', () => {
+        const html = renderResults(input);
+        expect(html).toContain('https://www.npmjs.com/package/csv/v/1.0.0');
+        expect(html).toContain('12.35');
+        expect(html).toContain('Pass');
+        expect(html).toContain(trial.key.runnerName);
+        expect(html).toContain(trial.key.fixtureSha);
+        expect(html).toContain('123');
+        expect(html).toContain('1.0 MB');
+        expect(html).toContain('Trials</dt><dd>3');
+    });
 
     it('keeps the timing beside a mismatch for the measured version', () => {
         report.entries = [
@@ -47,8 +52,9 @@ describe(renderResults, () => {
 
     it('shows each batch workload with only its own fixture details', () => {
         input.trialResults.push({ ...trial, key: { ...trial.key, fixtureSha: 'other', runnerName: 'Chromium 2' } });
-        expect(renderResults(input)).toMatch(/Chromium 1.*Pass.*Chromium 2.*Not verified/s);
-        expect(renderResults(input).match(/Data rows/g)).toHaveLength(1);
+        const html = renderResults(input);
+        expect(html).toMatch(/Chromium 1.*Pass.*Chromium 2.*Not verified/s);
+        expect(html.match(/Data rows/g)).toHaveLength(1);
     });
 
     it('rejects results with no batch timings', () => {

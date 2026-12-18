@@ -42,6 +42,7 @@ describe(trial, () => {
 
     it('reports an error in place of the median', async () => {
         tallies[0] = { error: 'timeout' };
-        expect((await trial({ ...bundled, ...data, ...runner })).entries[0]).toEqual({ error: 'timeout', packageName: 'a', version: '1.0.0' });
+        const { entries } = await trial({ ...bundled, ...data, ...runner });
+        expect(entries[0]).toEqual({ error: 'timeout', packageName: 'a', version: '1.0.0' });
     });
 });
