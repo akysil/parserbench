@@ -19,15 +19,13 @@ flowchart TD
     trial --> results
     verify --> results["Results<br/>results.json"]
     previous[(Previous results)] --> results
-    results --> commit(("Commit<br/>queue: max"))
+    results --> commit(("Commit<br/>one at a time"))
     commit -. next trial .-> previous
 
-    class commit later
-    classDef later stroke-dasharray: 5 5
     classDef branch fill:#ffe600,color:#111,stroke:#111
 ```
 
-Dotted: schema or feedback. Dashed box: not built yet.
+Dotted: schema or feedback.
 
 - [Configs](configs/): a connector, name, and version per package.
 - [Fixture](fixture/): the CSV and its expected rows.
@@ -42,4 +40,4 @@ Dotted: schema or feedback. Dashed box: not built yet.
 - [Runtimes](runtimes/): where a trial measures it.
 - [Trial](trial/): runs a metric on every package in rounds, as a report.
 
-Why: [ADR 0004](../docs/decisions/0004-key-results-by-task-runner-code-and-fixture.md) (keys, reset), [0005](../docs/decisions/0005-report-running-mean-of-trial-medians.md) (mean of medians), [0006](../docs/decisions/0006-serialize-result-commits.md) (commits).
+Why: [ADR 0004](../docs/decisions/0004-key-results-by-task-runner-code-and-fixture.md) (keys, reset), [0005](../docs/decisions/0005-report-running-mean-of-trial-medians.md) (mean of medians), [0011](../docs/decisions/0011-serialize-result-commits-without-a-queue.md) (commits).
