@@ -25,7 +25,10 @@ describe(verify, () => {
 
     it("reports each package's outcome, with its key", async () => {
         expect(await verify({ ...bundled, ...data, ...runner })).toEqual({
-            entries: { a: { error: 'mismatch', row: 2, version: '1.0.0' }, b: { passed: true, version: '2.0.0' } },
+            entries: [
+                { error: 'mismatch', packageName: 'a', row: 2, version: '1.0.0' },
+                { packageName: 'b', passed: true, version: '2.0.0' },
+            ],
             key: { codeSha: 'code', fixtureSha: 'fixture', runnerName: 'Chromium 1', taskName: 'task' },
         });
     });

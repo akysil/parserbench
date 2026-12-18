@@ -5,9 +5,9 @@ Owns `results.json`: reads and validates it with `schema.Results`, accumulates t
 ```mermaid
 flowchart TD
     file[(results.json)] -- "schema.Results.parse" --> previous["Previous trial results"]
-    report["TrialReport<br/>key, entries by package"] --> lookup{"Previous result<br/>of the same key?"}:::branch
+    report["TrialReport<br/>key, an entry per package"] --> lookup{"Previous result<br/>of the same key?"}:::branch
     previous --> lookup
-    lookup -- yes --> join(["join<br/>running mean of trial medians, an error sticks<br/>count: n + 1"])
+    lookup -- yes --> join(["join entries by position<br/>running mean of trial medians, an error sticks<br/>count: n + 1"])
     lookup -- no --> reset(["Start over<br/>count: 1"])
     join --> out["trialResults, verifyReports"]
     reset --> out

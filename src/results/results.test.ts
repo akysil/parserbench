@@ -18,7 +18,7 @@ const trialReports = [{ key: { taskName: 'metric' } }] as TrialReport[];
 const verifyReports = [{ key: { taskName: 'verification' } }] as VerifyReport[];
 const result = {
     count: 1,
-    entries: { a: { value: 1, version: '1.0.0' } },
+    entries: [{ packageName: 'a', value: 1, version: '1.0.0' }],
     key: { codeSha: 'code', fixtureSha: 'fixture', runnerName: 'Chromium 1', taskName: 'metric' },
 };
 let file: string | undefined;

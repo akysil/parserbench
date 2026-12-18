@@ -2,8 +2,8 @@ import { TrialEntry } from '../../trial';
 
 import { join } from './join';
 
-const value = { value: 30, version: '1.0.0' };
-const error: TrialEntry = { error: 'crash', version: '1.0.0' };
+const value = { packageName: 'a', value: 30, version: '1.0.0' };
+const error: TrialEntry = { error: 'crash', packageName: 'a', version: '1.0.0' };
 
 describe(join, () => {
     it('adds a value to the running mean', () => {

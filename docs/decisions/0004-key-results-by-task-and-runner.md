@@ -19,7 +19,7 @@ Trials accumulate in CI. A trial may join the previous result only if nothing af
 
 A static Zod schema validates `results.json` once. A missing or malformed file reads as no results.
 
-A report holds its `key` and its `entries` keyed by `packageName`. Trial results and verify reports are arrays of that shape; a trial result adds `count`. A trial joins the previous result of an equal key; otherwise it starts over. The key is:
+A report holds its `key` and its `entries`, one per package in `configs` order. Trial results and verify reports are arrays of that shape; a trial result adds `count`. A trial joins the previous result of an equal key; otherwise it starts over. The key is:
 
 - `taskName`: what is measured or verified, e.g. `batchParseTime`
 - `runnerName`: the browser and version that runs the task, e.g. `Chromium 131.0.6778.33`

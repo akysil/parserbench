@@ -30,7 +30,10 @@ describe(trial, () => {
 
     it("reports each package's median or first error, with its key", async () => {
         expect(await trial({ ...bundled, ...data, ...runner })).toEqual({
-            entries: { a: { value: 3, version: '1.0.0' }, b: { error: 'timeout', version: '2.0.0' } },
+            entries: [
+                { packageName: 'a', value: 3, version: '1.0.0' },
+                { error: 'timeout', packageName: 'b', version: '2.0.0' },
+            ],
             key: { codeSha: 'code', fixtureSha: 'fixture', runnerName: 'Chromium 1', taskName: 'task' },
         });
     });
