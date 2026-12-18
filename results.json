@@ -1,0 +1,68 @@
+{
+    "trialResults": [
+        {
+            "entries": [
+                {
+                    "packageName": "papaparse",
+                    "value": 63.58499999999185,
+                    "version": "5.7.1"
+                },
+                {
+                    "packageName": "d3-dsv",
+                    "value": 61.08999999999651,
+                    "version": "3.0.2"
+                },
+                {
+                    "packageName": "csv-parse",
+                    "value": 610.5400000000081,
+                    "version": "7.0.3"
+                },
+                {
+                    "packageName": "udsv",
+                    "value": 53.705000000001746,
+                    "version": "0.7.3"
+                }
+            ],
+            "key": {
+                "codeSha": "0ee3ebe87270",
+                "fixtureSha": "66deabb51924",
+                "runnerName": "Chromium 160.0.8195.19",
+                "taskName": "batchParseTime"
+            },
+            "count": 1
+        }
+    ],
+    "verifyReports": [
+        {
+            "entries": [
+                {
+                    "error": "mismatch",
+                    "row": 100002,
+                    "packageName": "papaparse",
+                    "version": "5.7.1"
+                },
+                {
+                    "passed": true,
+                    "packageName": "d3-dsv",
+                    "version": "3.0.2"
+                },
+                {
+                    "passed": true,
+                    "packageName": "csv-parse",
+                    "version": "7.0.3"
+                },
+                {
+                    "passed": true,
+                    "packageName": "udsv",
+                    "version": "0.7.3"
+                }
+            ],
+            "key": {
+                "codeSha": "1c4b722e7f21",
+                "fixtureSha": "66deabb51924",
+                "runnerName": "Chromium 160.0.8195.19",
+                "taskName": "correctness"
+            }
+        }
+    ]
+}
