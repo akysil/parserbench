@@ -4,8 +4,8 @@
 
 These come first, in code and docs.
 
-- DRY: state each fact once and link to it. Code that only looks alike isn't a fact.
-- Single source of truth: define each shape, type and value once and derive the rest from it, e.g. types from [src/schema.ts](../src/schema.ts).
+- DRY: state each fact once and link to it. Similarity alone isn't duplication.
+- Single source of truth: derive dependent definitions from their authoritative source, e.g. types from [src/schema.ts](../src/schema.ts).
 
 ## Units
 
