@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: superseded by [ADR 0011](0011-serialize-result-commits-without-a-queue.md)
 date: 2026-12-10
 ---
 
