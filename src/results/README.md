@@ -1,0 +1,19 @@
+# Results
+
+Owns `results.json`: reads and validates it with `schema.Results`, accumulates the new trial reports onto its trial results, and writes them with the new verify reports. A missing or malformed file reads as no results.
+
+```mermaid
+flowchart TD
+    file[(results.json)] -- "schema.Results.parse" --> previous["Previous trial results"]
+    report["TrialReport<br/>key, an entry per package"] --> lookup{"Previous result<br/>of the same key?"}:::branch
+    previous --> lookup
+    lookup -- yes --> join(["join entries by position<br/>running mean of trial medians, an error sticks<br/>count: n + 1"])
+    lookup -- no --> reset(["Start over<br/>count: 1"])
+    join --> out["trialResults, verifyReports"]
+    reset --> out
+    out --> file
+
+    classDef branch fill:#ffe600,color:#111,stroke:#111
+```
+
+Why: [ADR 0004](../../docs/decisions/0004-key-results-by-task-runner-code-and-fixture.md) (key, validation), [0005](../../docs/decisions/0005-report-running-mean-of-trial-medians.md) (mean of medians, sticky errors), [0009](../../docs/decisions/0009-verify-separately-from-timing.md) (verify reports replaced).

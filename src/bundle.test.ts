@@ -1,7 +1,9 @@
+import { BuildOptions } from 'esbuild';
+
 import { bundle } from './bundle';
 
 vi.mock('esbuild', () => ({
-    build: (): Promise<{ outputFiles: { text: string }[] }> => Promise.resolve({ outputFiles: [{ text: script }] }),
+    build: ({ stdin }: BuildOptions): Promise<{ outputFiles: { text: string }[] }> => Promise.resolve({ outputFiles: [{ text: stdin ? 'harness' : script }] }),
 }));
 vi.mock('./sha', () => ({
     sha: ({ value }: { value: string }): string => `sha of ${value}`,
@@ -14,10 +16,10 @@ describe(bundle, () => {
         script = 'script';
     });
 
-    it("replaces the task's entry with its script, and the script's hash", async () => {
+    it("replaces the task's entry with its script, hashed with the measurement harness", async () => {
         expect(await bundle({ args: { csv: 'csv' }, entry: 'src/run.ts', taskName: 'metric' })).toEqual({
             args: { csv: 'csv' },
-            codeSha: 'sha of script',
+            codeSha: 'sha of scriptharness',
             script,
             taskName: 'metric',
         });

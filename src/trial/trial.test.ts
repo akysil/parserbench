@@ -1,6 +1,5 @@
-import { Failure, Runner } from '../models';
+import { Failure, Runner, TrialOutcome } from '../models';
 
-import { TrialOutcome } from './models';
 import { trial } from './trial';
 
 vi.mock('../configs', () => ({
@@ -28,16 +27,13 @@ describe(trial, () => {
         };
     });
 
-    it("reports each package's median or first error, keyed by task, code, runner and fixture", async () => {
+    it("reports each package's median or first error, with its key", async () => {
         expect(await trial({ ...bundled, ...data, ...runner })).toEqual({
-            codeSha: 'code',
             entries: [
                 { packageName: 'a', value: 3, version: '1.0.0' },
                 { error: 'timeout', packageName: 'b', version: '2.0.0' },
             ],
-            fixtureSha: 'fixture',
-            runnerName: 'Chromium 1',
-            taskName: 'task',
+            key: { codeSha: 'code', fixtureSha: 'fixture', runnerName: 'Chromium 1', taskName: 'task' },
         });
     });
 });

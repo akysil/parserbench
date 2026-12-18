@@ -1,5 +1,5 @@
 import { Config, describeThrown } from '../../configs';
-import { TrialOutcome } from '../../trial';
+import { TrialOutcome } from '../../models';
 
 export function time({ connector, csv }: { connector: Config['connector']; csv: string }): TrialOutcome {
     try {

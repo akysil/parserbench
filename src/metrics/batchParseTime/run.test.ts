@@ -1,4 +1,4 @@
-import { TrialOutcome } from '../../trial';
+import { TrialOutcome } from '../../models';
 
 import { run } from './run';
 

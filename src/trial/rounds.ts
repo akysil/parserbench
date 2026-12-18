@@ -1,7 +1,4 @@
-import { Failure, Runner } from '../models';
-
-import { TrialOutcome } from './models';
-
+import { Failure, Runner, TrialOutcome } from '../models';
 type Tally = Failure | { values: number[] };
 
 export async function rounds({ count, packageNames, run }: { count: number; packageNames: readonly string[]; run: Runner<TrialOutcome>['run'] }): Promise<Tally[]> {

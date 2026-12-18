@@ -6,7 +6,7 @@ Runs one verification once per package in a runtime, like a trial without rounds
 flowchart TD
     runner["Runner<br/>runnerName, run({ packageName })"] --> verify
     keys["codeSha, fixtureSha, taskName"] --> verify
-    verify["Verify: each package once"] -- "passed or error, per package" --> out[("VerifyReport<br/>entries + codeSha, fixtureSha, runnerName, taskName")]
+    verify["Verify: each package once"] -- "passed or error, per package" --> out[("VerifyReport<br/>key: taskName, runnerName, codeSha, fixtureSha<br/>an entry per package")]
 ```
 
 Why: [ADR 0009](../../docs/decisions/0009-verify-separately-from-timing.md).

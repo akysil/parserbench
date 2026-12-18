@@ -16,7 +16,7 @@ Each trial reduces its samples to a median. Samples aren't kept across trials.
 
 ## Decision
 
-Update from Previous and `count`. Never label it a median.
+Update from Previous and `count`. Never label it a median. A package's error sticks until the result resets ([ADR 0004](0004-key-results-by-task-runner-code-and-fixture.md)).
 
 ## Consequences
 

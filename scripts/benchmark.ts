@@ -1,5 +1,4 @@
-import { stdout } from 'node:process';
-
 import { benchmark } from '../src/benchmark';
+import { results } from '../src/results';
 
-stdout.write(`${JSON.stringify(await benchmark(), null, 4)}\n`);
+results(await benchmark());

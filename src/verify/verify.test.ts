@@ -1,6 +1,5 @@
-import { Failure, Runner } from '../models';
+import { Failure, Runner, VerifyOutcome } from '../models';
 
-import { VerifyOutcome } from './models';
 import { verify } from './verify';
 
 vi.mock('../configs', () => ({
@@ -23,16 +22,13 @@ describe(verify, () => {
         };
     });
 
-    it("reports each package's outcome, keyed by task, code, runner and fixture", async () => {
+    it("reports each package's outcome, with its key", async () => {
         expect(await verify({ ...bundled, ...data, ...runner })).toEqual({
-            codeSha: 'code',
             entries: [
                 { error: 'mismatch', packageName: 'a', row: 2, version: '1.0.0' },
                 { packageName: 'b', passed: true, version: '2.0.0' },
             ],
-            fixtureSha: 'fixture',
-            runnerName: 'Chromium 1',
-            taskName: 'task',
+            key: { codeSha: 'code', fixtureSha: 'fixture', runnerName: 'Chromium 1', taskName: 'task' },
         });
     });
 });

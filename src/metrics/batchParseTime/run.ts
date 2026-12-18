@@ -1,5 +1,5 @@
 import { findConnector } from '../../configs';
-import { TrialOutcome } from '../../trial';
+import { TrialOutcome } from '../../models';
 
 import { time } from './time';
 

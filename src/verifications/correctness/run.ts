@@ -1,7 +1,7 @@
 import { findIndex, isEqual } from 'lodash-es';
 
 import { describeThrown, findConnector } from '../../configs';
-import { VerifyOutcome } from '../../verify';
+import { VerifyOutcome } from '../../models';
 
 export function run({ csv, expectedRows, packageName }: { csv: string; expectedRows: readonly string[][]; packageName: string }): VerifyOutcome {
     const connector = findConnector({ packageName });

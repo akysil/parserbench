@@ -3,10 +3,11 @@ import { over } from 'lodash-es';
 import { bundle } from './bundle';
 import { fixture } from './fixture';
 import { metrics } from './metrics';
+import { TrialReport, VerifyReport } from './models';
 import { runtimes } from './runtimes';
-import { trial, TrialReport } from './trial';
+import { trial } from './trial';
 import { verifications } from './verifications';
-import { verify, VerifyReport } from './verify';
+import { verify } from './verify';
 
 export async function benchmark(): Promise<{ trialReports: TrialReport[]; verifyReports: VerifyReport[] }> {
     const data = fixture();

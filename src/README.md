@@ -16,17 +16,13 @@ flowchart TD
     bundle -- "codeSha · taskName" --> trial
     fixture -- fixtureSha --> trial
     runtimes["Runtimes<br/>each one in turn"] -- runner --> trial["Trial<br/>report per metric and runtime"]
-    trial --> zod["Zod schema<br/>every fixed value is a z.literal"]
-    zod --> decide{"Does Previous parse<br/>with the new schema?"}:::branch
-    previous[(Previous)] --> decide
-    decide -- yes --> aggregate(["Aggregate<br/>running mean of trial medians"])
-    decide -- no --> reset(["Start a new result<br/>whole tuple resets"])
-    aggregate -- "count: n + 1" --> commit(("Commit<br/>queue: max"))
-    reset -- "count: 1" --> commit
-    zod -. schema .-> commit
+    trial --> results
+    verify --> results["Results<br/>results.json"]
+    previous[(Previous results)] --> results
+    results --> commit(("Commit<br/>queue: max"))
     commit -. next trial .-> previous
 
-    class zod,decide,previous,aggregate,reset,commit later
+    class commit later
     classDef later stroke-dasharray: 5 5
     classDef branch fill:#ffe600,color:#111,stroke:#111
 ```
@@ -40,8 +36,10 @@ Dotted: schema or feedback. Dashed box: not built yet.
 - [Verify](verify/): runs a verification on every package, as a report.
 - [Benchmark](benchmark.ts): every task in every runtime, as trial and verify reports.
 - [Bundle](bundle.ts): a task, a metric or a verification, as one script any runtime can load.
-- [Models](models/): what units share: task, bundle, runner, failure, report keys.
+- [Models](models/): what units share: task, bundle, runner, and the types derived from the schema.
+- [Schema](schema.ts): Zod entities for every report and for `results.json`.
+- [Results](results/): reads, validates, accumulates and writes `results.json`.
 - [Runtimes](runtimes/): where a trial measures it.
 - [Trial](trial/): runs a metric on every package in rounds, as a report.
 
-Why: [ADR 0004](../docs/decisions/0004-key-results-with-zod-literals.md) (Zod key, reset), [0005](../docs/decisions/0005-report-running-mean-of-trial-medians.md) (mean of medians), [0006](../docs/decisions/0006-serialize-result-commits.md) (commits).
+Why: [ADR 0004](../docs/decisions/0004-key-results-by-task-runner-code-and-fixture.md) (keys, reset), [0005](../docs/decisions/0005-report-running-mean-of-trial-medians.md) (mean of medians), [0006](../docs/decisions/0006-serialize-result-commits.md) (commits).
