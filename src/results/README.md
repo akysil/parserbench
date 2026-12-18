@@ -7,7 +7,7 @@ flowchart TD
     file[(results.json)] -- "schema.Results.parse" --> previous["Previous trial results"]
     report["TrialReport<br/>identity, basis, entries by package"] --> lookup{"Previous result<br/>of its identity?"}:::branch
     previous --> lookup
-    lookup -- yes --> decide{"Same basis<br/>and packages?"}:::branch
+    lookup -- yes --> decide{"Same basis?"}:::branch
     lookup -- no --> reset(["Start over<br/>count: 1"])
     decide -- yes --> join(["join<br/>running mean of trial medians, an error sticks<br/>count: n + 1"])
     decide -- "no: log what changed" --> reset

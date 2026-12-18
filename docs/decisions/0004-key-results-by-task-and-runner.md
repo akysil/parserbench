@@ -24,13 +24,12 @@ A report holds its `identity`, its `basis`, and its `entries` keyed by `packageN
 - `taskName`: what is measured or verified, e.g. `batchParseTime`
 - `runnerName`: the browser and version that runs the task, e.g. `Chromium 131.0.6778.33`
 
-A trial joins the previous result of its identity if its basis and package names are equal; otherwise it starts over and logs the first that changed:
+A trial joins the previous result of its identity if its basis is equal; otherwise it starts over and logs the first that changed:
 
 - `codeSha`: hash of the page script and the minified measurement harness (`src/trial`, `src/runtimes`), so rounds, order, median, timeout and launch flags reset results too ([ADR 0007](0007-harness.md))
 - `fixtureSha`: SHA-256 of the generated CSV, 12 hex
-- `packageNames`: the entries' keys, in order
 
-`version` is displayed, not compared: `codeSha` already changes with the package's code.
+Packages are not compared: the page script bundles every connector and the package list, so `codeSha` already changes when a package is added, removed, reordered or bumped.
 
 Hashes use `node:crypto`, not git blob ids.
 
