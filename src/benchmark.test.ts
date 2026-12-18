@@ -42,7 +42,7 @@ let failing: boolean;
 
 describe(benchmark, () => {
     beforeEach(() => {
-        data = { csv: 'csv', expectedRows: [], fixtureSha: 'fixture' };
+        data = { csv: 'csv', expectedRows: [], fixtureSha: 'fixture', rowCount: 0 };
         events = [];
         failing = false;
     });

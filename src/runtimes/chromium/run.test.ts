@@ -11,6 +11,7 @@ vi.mock('node:timers/promises', () => ({
     },
 }));
 
+const { HEADERS, ORIGIN, PAGE_HTML, PAGE_PATH } = CONSTANTS;
 let page: Page;
 let closed: boolean;
 let crash: () => void;
@@ -66,8 +67,8 @@ describe(run, () => {
     it('serves the page and the script cross-origin isolated', async () => {
         await run({ args: {}, browser, script: 'script' });
         expect(fulfilled).toEqual([
-            { body: CONSTANTS.PAGE_HTML, headers: CONSTANTS.HEADERS, url: `${CONSTANTS.ORIGIN}/` },
-            { body: 'script', headers: CONSTANTS.HEADERS, url: `${CONSTANTS.ORIGIN}${CONSTANTS.PAGE_PATH}` },
+            { body: PAGE_HTML, headers: HEADERS, url: `${ORIGIN}/` },
+            { body: 'script', headers: HEADERS, url: `${ORIGIN}${PAGE_PATH}` },
         ]);
     });
 

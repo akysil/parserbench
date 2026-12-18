@@ -4,11 +4,8 @@
 
 ```mermaid
 flowchart LR
-    readResults -- "validated results" --> renderResults
-    fixture -- "hash, data rows, bytes" --> renderResults
+    build -- "results, fixture hash, data rows, bytes" --> renderResults
     renderResults -- HTML --> build
-    site["index.html, styles.css"] --> build
-    build --> page["dist/site/index.html"]
 ```
 
 Invalid [results](../../src/results/) or missing batch timings fail the build before it replaces the previous page.

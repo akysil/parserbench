@@ -19,8 +19,8 @@ for (const slot of [STYLESHEET_IMPORT, RESULTS]) {
 }
 
 const stored = readResults();
-const { csv, expectedRows, fixtureSha } = fixture();
-const results = renderResults({ ...stored, fixture: { bytes: Buffer.byteLength(csv), fixtureSha, rows: expectedRows.length - 1 } });
+const { csv, fixtureSha, rowCount } = fixture();
+const results = renderResults({ ...stored, fixture: { bytes: Buffer.byteLength(csv), fixtureSha, rowCount } });
 const standalonePage = page.replace(STYLESHEET_IMPORT, () => stylesheet.trimEnd()).replace(RESULTS, () => results);
 
 rmSync(output, { force: true, recursive: true });

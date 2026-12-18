@@ -22,7 +22,7 @@ let runner: Runner<TrialOutcome>;
 
 describe(trial, () => {
     beforeEach(() => {
-        data = { csv: 'csv', expectedRows: [['csv']], fixtureSha: 'fixture' };
+        data = { csv: 'csv', expectedRows: [['csv']], fixtureSha: 'fixture', rowCount: 0 };
         bundled = { args: { csv: 'csv' }, codeSha: 'code', script: 'script', taskName: 'task' };
         tallies = [{ values: [3, 1, 2] }, { values: [5, 9, 4] }, { values: [6, 7, 8] }];
         runner = { run: vi.fn(), runnerName: 'Chromium 1', [Symbol.asyncDispose]: vi.fn() };

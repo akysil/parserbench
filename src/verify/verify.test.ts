@@ -16,7 +16,7 @@ let runner: Runner<VerifyOutcome>;
 
 describe(verify, () => {
     beforeEach(() => {
-        data = { csv: 'csv', expectedRows: [['csv']], fixtureSha: 'fixture' };
+        data = { csv: 'csv', expectedRows: [['csv']], fixtureSha: 'fixture', rowCount: 0 };
         bundled = { args: { csv: 'csv' }, codeSha: 'code', script: 'script', taskName: 'task' };
         runner = {
             run: ({ packageName }): Promise<Failure | VerifyOutcome> => Promise.resolve(packageName === 'a' ? { error: 'mismatch', row: 2 } : { passed: true }),
