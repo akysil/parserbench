@@ -24,6 +24,7 @@ jobs:
               with:
                   fetch-depth: 0
                   ref: main
+                  ssh-key: ${{ secrets.BENCHMARK_DEPLOY_KEY }}
             - uses: actions/setup-node@v7
               with:
                   node-version-file: .nvmrc
