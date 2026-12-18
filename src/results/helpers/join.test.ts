@@ -1,6 +1,6 @@
 import { mean, sumBy } from 'lodash-es';
 
-import { TrialEntry, TrialResult } from '../../models';
+import { ResultEntry, TrialEntry } from '../../models';
 
 import { join } from './join';
 
@@ -13,7 +13,7 @@ describe(join, () => {
         [30, 30, 30],
     ])('matches the mean and sample variance of %j', (medians) => {
         const [first, ...rest] = medians;
-        let result: TrialResult['entries'][number] = { ...pkg, m2: 0, mean: first };
+        let result: ResultEntry = { ...pkg, m2: 0, mean: first };
         for (const [index, median] of rest.entries()) {
             result = join({ count: index + 1 })(result, { ...pkg, value: median });
         }

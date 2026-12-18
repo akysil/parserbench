@@ -16,4 +16,4 @@ const VerifyReport = z.object({ entries: z.array(VerifyEntry), key: Key });
 
 const Results = z.object({ trialResults: z.array(TrialResult), verifyReports: z.array(VerifyReport) }).catch({ trialResults: [], verifyReports: [] });
 
-export const schema = { Failure, Results, TrialEntry, TrialOutcome, TrialReport, TrialResult, VerifyEntry, VerifyOutcome, VerifyReport };
+export const schema = { Failure, ResultEntry, Results, TrialEntry, TrialOutcome, TrialReport, TrialResult, VerifyEntry, VerifyOutcome, VerifyReport };

@@ -1,6 +1,4 @@
-import { TrialEntry, TrialResult } from '../../models';
-
-type ResultEntry = TrialResult['entries'][number];
+import { ResultEntry, TrialEntry } from '../../models';
 
 export function join({ count }: { count: number }): (previous: ResultEntry, current: TrialEntry) => ResultEntry {
     return (previous, current) => {
