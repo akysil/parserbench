@@ -40,11 +40,3 @@ jobs:
                   git commit --quiet --message "chore: record benchmark run $GITHUB_RUN_ID"
                   git pull --quiet --rebase origin main
                   git push --quiet origin HEAD:main
-
-    pages:
-        needs: benchmark
-        permissions:
-            contents: read
-            id-token: write
-            pages: write
-        uses: ./.github/workflows/pages.yml
