@@ -1,18 +1,8 @@
 {
     "compilerOptions": {
-        "jsx": "preserve",
         "lib": ["DOM", "ES2022", "esnext.disposable"],
-        "module": "Preserve",
-        "moduleResolution": "Bundler",
-        "noEmit": true,
-        "noFallthroughCasesInSwitch": true,
-        "noImplicitOverride": true,
-        "noImplicitReturns": true,
-        "noPropertyAccessFromIndexSignature": true,
-        "skipLibCheck": true,
-        "strict": true,
-        "target": "ES2022",
         "types": ["node", "vitest/globals"]
     },
-    "include": ["src", "scripts", "viteConfig", "eslintConfig", "types", "*.ts", "*.tsx"]
+    "extends": "axym/tsconfig.json",
+    "include": ["src", "scripts", "types", "*.ts"]
 }

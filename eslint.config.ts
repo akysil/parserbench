@@ -1,13 +1,3 @@
-import { defineConfig, globalIgnores } from 'eslint/config';
+import { eslintConfig } from 'axym/eslint';
 
-import { cssConfig, htmlConfig, jsonConfig, markdownConfig, typescriptConfig, ymlConfig } from './eslintConfig';
-
-export default defineConfig([
-    globalIgnores(['coverage', 'dist', 'package-lock.json', 'results.json']),
-    typescriptConfig,
-    jsonConfig,
-    markdownConfig,
-    cssConfig,
-    ymlConfig,
-    htmlConfig,
-]);
+export default eslintConfig({ ignores: ['results.json'] });
