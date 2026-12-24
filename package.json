@@ -13,7 +13,7 @@
         "@types/node": "^24.19.5",
         "@types/papaparse": "^5.5.2",
         "@vitest/coverage-v8": "^5.1.2",
-        "axym": "^0.2.1",
+        "axym": "^1.0.0",
         "d3-array": "^3.2.5",
         "esbuild": "^0.28.2",
         "eslint": "^10.16.0",
