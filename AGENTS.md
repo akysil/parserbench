@@ -1,6 +1,6 @@
 # Contributing
 
-Follow the [installed Axym standard](node_modules/axym/docs/) for conventions, testing and contributing. If unavailable, read `packages["node_modules/axym"].version` from `package-lock.json` as VERSION and use `https://github.com/akysil/axym/tree/v<VERSION>/docs`. If the version or its docs are unavailable, report the problem. Never substitute a moving branch.
+Follow the [installed Axym standard](node_modules/axym/docs/) for conventions, testing and contributing.
 
 ## Local rules
 
