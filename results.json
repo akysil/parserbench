@@ -1,35 +1,43 @@
 {
     "trialResults": [
         {
-            "count": 55,
+            "count": 1,
             "entries": [
                 {
-                    "m2": 7497.462918636533,
-                    "mean": 69.44754545454529,
+                    "options": {
+                        "skipEmptyLines": "true"
+                    },
                     "packageName": "papaparse",
-                    "version": "5.7.1"
+                    "version": "5.7.1",
+                    "m2": 0,
+                    "mean": 71.38999999999942
                 },
                 {
-                    "m2": 5895.443658639206,
-                    "mean": 62.76895454545467,
+                    "options": {},
                     "packageName": "d3-dsv",
-                    "version": "3.0.2"
+                    "version": "3.0.2",
+                    "m2": 0,
+                    "mean": 60.68250000000262
                 },
                 {
-                    "m2": 553726.746153421,
-                    "mean": 654.8172727272708,
+                    "options": {},
                     "packageName": "csv-parse",
-                    "version": "7.0.3"
+                    "version": "7.0.3",
+                    "m2": 0,
+                    "mean": 613.7074999999968
                 },
                 {
-                    "m2": 5459.256352725873,
-                    "mean": 59.26663636363652,
+                    "options": {
+                        "header": "() => []"
+                    },
                     "packageName": "udsv",
-                    "version": "0.7.3"
+                    "version": "0.7.3",
+                    "m2": 0,
+                    "mean": 54.10500000001048
                 }
             ],
             "key": {
-                "codeSha": "e3b095ac2bbc",
+                "codeSha": "0e93df0fbe63",
                 "fixtureSha": "66deabb51924",
                 "runnerName": "Chromium 160.0.8195.19",
                 "taskName": "batchParseTime"
@@ -40,29 +48,36 @@
         {
             "entries": [
                 {
-                    "error": "mismatch",
-                    "row": 100002,
+                    "passed": true,
+                    "options": {
+                        "skipEmptyLines": "true"
+                    },
                     "packageName": "papaparse",
                     "version": "5.7.1"
                 },
                 {
                     "passed": true,
+                    "options": {},
                     "packageName": "d3-dsv",
                     "version": "3.0.2"
                 },
                 {
                     "passed": true,
+                    "options": {},
                     "packageName": "csv-parse",
                     "version": "7.0.3"
                 },
                 {
                     "passed": true,
+                    "options": {
+                        "header": "() => []"
+                    },
                     "packageName": "udsv",
                     "version": "0.7.3"
                 }
             ],
             "key": {
-                "codeSha": "b023e99d0a87",
+                "codeSha": "29023d418825",
                 "fixtureSha": "66deabb51924",
                 "runnerName": "Chromium 160.0.8195.19",
                 "taskName": "correctness"
