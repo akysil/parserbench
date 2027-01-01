@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 const Failure = z.union([z.object({ detail: z.string(), error: z.literal('throws') }), z.object({ error: z.enum(['crash', 'timeout']) })]);
 const Key = z.object({ codeSha: z.string(), fixtureSha: z.string(), runnerName: z.string(), taskName: z.string() });
-const Package = z.object({ packageName: z.string(), version: z.string() });
+const Package = z.object({ options: z.record(z.string(), z.string()).optional(), packageName: z.string(), version: z.string() });
 
 const TrialOutcome = z.union([Failure, z.object({ value: z.number() })]);
 const TrialEntry = z.intersection(TrialOutcome, Package);

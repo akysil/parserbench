@@ -6,6 +6,7 @@ const { name: packageName, version } = packageJson;
 
 export const csvParse = {
     connector,
+    options: {},
     packageName,
     version,
 };

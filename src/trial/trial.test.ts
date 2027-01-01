@@ -6,10 +6,11 @@ import { trial } from './trial';
 
 vi.mock('../configs', () => ({
     configs: [
-        { packageName: 'a', version: '1.0.0' },
-        { packageName: 'b', version: '2.0.0' },
-        { packageName: 'c', version: '3.0.0' },
+        { options: { o: 'a' }, packageName: 'a', version: '1.0.0' },
+        { options: { o: 'b' }, packageName: 'b', version: '2.0.0' },
+        { options: { o: 'c' }, packageName: 'c', version: '3.0.0' },
     ],
+    describeOptions: ({ options }: { options: Record<string, string> }): Record<string, string> => options,
 }));
 vi.mock('./rounds', () => ({
     rounds: vi.fn(() => Promise.resolve(tallies)),
@@ -31,9 +32,9 @@ describe(trial, () => {
     it("reports each package's median in config order", async () => {
         expect(await trial({ ...bundled, ...data, ...runner })).toEqual({
             entries: [
-                { packageName: 'a', value: 2, version: '1.0.0' },
-                { packageName: 'b', value: 5, version: '2.0.0' },
-                { packageName: 'c', value: 7, version: '3.0.0' },
+                { options: { o: 'a' }, packageName: 'a', value: 2, version: '1.0.0' },
+                { options: { o: 'b' }, packageName: 'b', value: 5, version: '2.0.0' },
+                { options: { o: 'c' }, packageName: 'c', value: 7, version: '3.0.0' },
             ],
             key: { codeSha: 'code', fixtureSha: 'fixture', runnerName: 'Chromium 1', taskName: 'task' },
         });
@@ -43,6 +44,6 @@ describe(trial, () => {
     it('reports an error in place of the median', async () => {
         tallies[0] = { error: 'timeout' };
         const { entries } = await trial({ ...bundled, ...data, ...runner });
-        expect(entries[0]).toEqual({ error: 'timeout', packageName: 'a', version: '1.0.0' });
+        expect(entries[0]).toEqual({ error: 'timeout', options: { o: 'a' }, packageName: 'a', version: '1.0.0' });
     });
 });

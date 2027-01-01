@@ -1,17 +1,17 @@
 import { connector } from './connector';
 
 vi.mock('papaparse', () => ({
-    parse: (): { data: string[][] } => ({ data: rows }),
+    parse: (_: string, { skipEmptyLines }: { skipEmptyLines?: boolean } = {}): { data: string[][] } => ({ data: skipEmptyLines ? rows : [...rows, ['']] }),
 }));
 
 let rows: string[][];
 
 describe(connector, () => {
     beforeEach(() => {
-        rows = [];
+        rows = [['a'], ['1']];
     });
 
-    it('returns rows', () => {
-        expect(connector({ csv: 'csv' })).toBe(rows);
+    it('returns rows without the empty one after the final line break', () => {
+        expect(connector({ csv: 'csv' })).toEqual(rows);
     });
 });
