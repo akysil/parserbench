@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: superseded by [ADR 0012](0012-publish-parser-options.md)
 date: 2026-12-10
 ---
 

@@ -1,5 +1,6 @@
 export const LABELS = {
     BATCH_PARSE_TIME: 'Batch parse time',
+    CLOSE: 'Close',
     CORRECTNESS: 'Correctness',
     CSV_PARSERS_IN: 'CSV parsers in',
     DATA_ROWS: 'Data rows',
@@ -11,9 +12,12 @@ export const LABELS = {
     MISSING_RESULTS: 'No batch parse times in results.json',
     MISSING_SLOT: 'Missing placeholder in site/index.html',
     MS: 'ms',
+    NOT_RECORDED: 'Not recorded',
     NOT_VERIFIED: 'Not verified',
+    OPTIONS: 'Options',
     PASS: 'Pass',
     ROW: 'at row',
     RUNTIME: 'Runtime',
+    SHOW: 'Show',
     TRIALS: 'Trials',
 } as const;

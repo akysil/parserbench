@@ -5,7 +5,7 @@ flowchart TD
     packages --> configs
     connectors --> configs
     configs["Configs<br/>one per package"] --> metrics
-    configs -- "packageName · version" --> trial
+    configs -- "options · packageName · version" --> trial
     fixture["Fixture<br/>generated CSV"] -- csv --> metrics
     fixture -- "csv, expected rows" --> verifications["Verifications<br/>each one in turn"]
     configs --> verifications
@@ -27,7 +27,7 @@ flowchart TD
 
 Dotted: schema or feedback.
 
-- [Configs](configs/): a connector, name, and version per package.
+- [Configs](configs/): a connector, options, name, and version per package.
 - [Fixture](fixture/): the CSV and its expected rows.
 - [Metrics](metrics/): what a trial measures.
 - [Verifications](verifications/): what is verified.

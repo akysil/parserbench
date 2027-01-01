@@ -1,9 +1,11 @@
-import { configs } from '../configs';
+import { configs, describeOptions } from '../configs';
 import { Fixture } from '../fixture';
 import { Bundle, Runner, VerifyEntry, VerifyOutcome, VerifyReport } from '../models';
 
 export async function verify({ codeSha, fixtureSha, run, runnerName, taskName }: Bundle<VerifyOutcome> & Fixture & Runner<VerifyOutcome>): Promise<VerifyReport> {
     const entries: VerifyEntry[] = [];
-    for (const { packageName, version } of configs) entries.push({ ...(await run({ packageName })), packageName, version });
+    for (const { options, packageName, version } of configs) {
+        entries.push({ ...(await run({ packageName })), options: describeOptions({ options }), packageName, version });
+    }
     return { entries, key: { codeSha, fixtureSha, runnerName, taskName } };
 }

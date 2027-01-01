@@ -1,14 +1,17 @@
-import { escape, find } from 'lodash-es';
+import { escape, find, isEmpty, map } from 'lodash-es';
 
 import { CONSTANTS } from '../../src/CONSTANTS';
 import { Fixture } from '../../src/fixture';
-import { Results, VerifyOutcome } from '../../src/models';
+import { ResultEntry, Results, VerifyOutcome } from '../../src/models';
 
+import { CONSTANTS as BUILD_CONSTANTS } from './CONSTANTS';
 import { LABELS } from './LABELS';
 
 const { BATCH_PARSE_TIME: timingTask, CORRECTNESS: verificationTask } = CONSTANTS;
+const { CODE_ICON } = BUILD_CONSTANTS;
 const {
     BATCH_PARSE_TIME,
+    CLOSE,
     CORRECTNESS,
     CSV_PARSERS_IN,
     DATA_ROWS,
@@ -19,10 +22,13 @@ const {
     MB,
     MISSING_RESULTS,
     MS,
+    NOT_RECORDED,
     NOT_VERIFIED,
+    OPTIONS,
     PASS,
     ROW,
     RUNTIME,
+    SHOW,
     TRIALS,
 } = LABELS;
 const number = new Intl.NumberFormat('en-US');
@@ -36,6 +42,18 @@ function outcome({ result }: { result?: VerifyOutcome }): string {
     return error;
 }
 
+function settings({ id, options, packageName }: Pick<ResultEntry, 'options' | 'packageName'> & { id: string }): string {
+    if (!options) return NOT_RECORDED;
+    const title = `${escape(packageName)} ${OPTIONS.toLowerCase()}`;
+    const code = isEmpty(options) ? '{}' : `{\n${map(options, (value, name) => `    ${name}: ${value},\n`).join('')}}`;
+    return `<button class="icon-button" type="button" aria-label="${SHOW} ${title}" command="show-modal" commandfor="${id}">${CODE_ICON}</button>
+        <dialog id="${id}" aria-labelledby="${id}-title" closedby="any">
+            <h2 id="${id}-title">${title}</h2>
+            <pre><code>${escape(code)}</code></pre>
+            <button type="button" command="close" commandfor="${id}">${CLOSE}</button>
+        </dialog>`;
+}
+
 type Input = Results & { fixture: Pick<Fixture, 'fixtureSha' | 'rowCount'> & { bytes: number } };
 
 export function renderResults({ fixture: { bytes, fixtureSha: current, rowCount }, trialResults, verifyReports }: Input): string {
@@ -44,17 +62,18 @@ export function renderResults({ fixture: { bytes, fixtureSha: current, rowCount 
     const size = `<div><dt>${DATA_ROWS}</dt><dd>${number.format(rowCount)}</dd></div>
         <div><dt>${INPUT}</dt><dd>${(bytes / 1e6).toFixed(1)} ${MB}</dd></div>`;
     return trials
-        .map(({ count, entries, key: { fixtureSha, runnerName } }) => {
+        .map(({ count, entries, key: { fixtureSha, runnerName } }, trialIndex) => {
             const runtime = escape(runnerName);
             const report = find(verifyReports, { key: { fixtureSha, runnerName, taskName: verificationTask } });
-            const rows = entries.map((entry) => {
-                const { packageName, version } = entry;
+            const rows = entries.map((entry, entryIndex) => {
+                const { options, packageName, version } = entry;
                 const name = escape(packageName);
                 const release = escape(version);
                 const verification = find(report?.entries, { packageName, version });
                 const time = 'mean' in entry ? `<td class="time">${entry.mean.toFixed(2)}</td>` : `<td>${outcome({ result: entry })}</td>`;
                 return `<tr>
                     <th scope="row"><a href="https://www.npmjs.com/package/${name}/v/${release}">${name}</a> <span>${release}</span></th>
+                    <td>${settings({ id: `options-${trialIndex}-${entryIndex}`, options, packageName })}</td>
                     ${time}
                     <td>${outcome({ result: verification })}</td>
                 </tr>`;
@@ -70,6 +89,7 @@ export function renderResults({ fixture: { bytes, fixtureSha: current, rowCount 
                     <table aria-label="${CSV_PARSERS_IN} ${runtime}">
                         <thead><tr>
                             <th scope="col">${LIBRARY}</th>
+                            <th scope="col">${OPTIONS}</th>
                             <th scope="col">${BATCH_PARSE_TIME} <span>${MS}</span></th>
                             <th scope="col">${CORRECTNESS}</th>
                         </tr></thead>

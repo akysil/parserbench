@@ -6,6 +6,7 @@ const { name: packageName, version } = packageJson;
 
 export const d3Dsv = {
     connector,
+    options: {},
     packageName,
     version,
 };

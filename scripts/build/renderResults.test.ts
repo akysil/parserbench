@@ -3,12 +3,12 @@ import { ResultEntry, TrialResult, VerifyReport } from '../../src/models';
 import { LABELS } from './LABELS';
 import { renderResults } from './renderResults';
 
-const { DATA_ROWS, FIXTURE, INPUT, MB, MISSING_RESULTS, NOT_VERIFIED, PASS, RUNTIME, TRIALS } = LABELS;
+const { DATA_ROWS, FIXTURE, INPUT, MB, MISSING_RESULTS, NOT_RECORDED, NOT_VERIFIED, PASS, RUNTIME, TRIALS } = LABELS;
 
 let input: Parameters<typeof renderResults>[0];
 let trial: TrialResult;
 let report: VerifyReport;
-let pkg: Pick<ResultEntry, 'packageName' | 'version'>;
+let pkg: Pick<ResultEntry, 'options' | 'packageName' | 'version'>;
 
 function textContent({ html }: { html: string }): string {
     return html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
@@ -16,7 +16,7 @@ function textContent({ html }: { html: string }): string {
 
 describe(renderResults, () => {
     beforeEach(() => {
-        pkg = { packageName: 'csv', version: '1.0.0' };
+        pkg = { options: { skipEmptyLines: 'true' }, packageName: 'csv', version: '1.0.0' };
         trial = {
             count: 3,
             entries: [{ ...pkg, m2: 2, mean: 12.345 }],
@@ -34,9 +34,35 @@ describe(renderResults, () => {
         expect(text).toContain(`${DATA_ROWS} 123`);
         expect(text).toContain(`${INPUT} 1.0 ${MB}`);
         expect(text).toContain(`${TRIALS} ${trial.count}`);
-        expect(text).toContain(`csv 1.0.0 12.35 ${PASS}`);
+        expect(text).toMatch(new RegExp(`csv 1\\.0\\.0 .*12\\.35 ${PASS}`));
         expect(html).toContain('href="https://www.npmjs.com/package/csv/v/1.0.0"');
         expect(html).toContain('class="time"');
+    });
+
+    it.each([
+        ['options', { header: '() => []', skipEmptyLines: 'true' }, '{\n    header: () =&gt; [],\n    skipEmptyLines: true,\n}'],
+        ['defaults', {}, '{}'],
+    ])('opens a modal with the code of %s', (_, options, code) => {
+        trial.entries = [{ ...pkg, m2: 2, mean: 12.345, options }];
+        const html = renderResults(input);
+        const [, target] = /command="show-modal" commandfor="([^"]+)"/.exec(html)!;
+        expect(html).toContain(`<dialog id="${target}"`);
+        expect(html).toContain(`<pre><code>${code}</code></pre>`);
+    });
+
+    it('gives each row its own modal', () => {
+        trial.entries.push(trial.entries[0]);
+        input.trialResults.push(trial);
+        const ids = Array.from(renderResults(input).matchAll(/<dialog id="([^"]+)"/g), ([, id]) => id);
+        expect(new Set(ids).size).toBe(4);
+    });
+
+    it('marks results without recorded options', () => {
+        delete pkg.options;
+        trial.entries = [{ ...pkg, m2: 2, mean: 12.345 }];
+        const html = renderResults(input);
+        expect(html).toContain(NOT_RECORDED);
+        expect(html).not.toContain('<dialog');
     });
 
     it('keeps the timing beside a mismatch for the measured version', () => {
