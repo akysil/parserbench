@@ -1,10 +1,8 @@
 import { parse } from 'papaparse';
 
-import { CONFIG } from './CONFIG';
-
-const { OPTIONS } = CONFIG;
+import { options } from './options';
 
 export function connector({ csv }: { csv: string }): string[][] {
-    const { data } = parse<string[]>(csv, OPTIONS);
+    const { data } = parse<string[]>(csv, options);
     return data;
 }

@@ -22,7 +22,7 @@ ADR 0002 kept defaults even where one option fixes the output: Papa Parse failed
 Required options, recorded with each result.
 
 - Connectors use defaults plus the options needed to return the expected rows as `string[][]`. No tuning for speed, no post-processing. Output that is still wrong is a recorded failure.
-- A parser's `CONFIG.OPTIONS` is the only definition: the connector passes it and reports record it.
+- A parser's `options.ts` is the only definition: the connector passes it and reports record it.
 - Reports hold each option's value as source text, because an option can be a function (uDSV's `header`).
 - The site shows a result's recorded options in a native `<dialog>` opened by `command="show-modal"`, so the page still has no JavaScript ([ADR 0008](0008-static-site.md)).
 
