@@ -65,6 +65,16 @@ describe(renderResults, () => {
         expect(html).not.toContain('<dialog');
     });
 
+    it('sorts by parse time, with timing errors last', () => {
+        trial.entries = [
+            { ...pkg, error: 'timeout', packageName: 'failed' },
+            { ...pkg, m2: 0, mean: 20, packageName: 'slow' },
+            { ...pkg, m2: 0, mean: 3, packageName: 'fast' },
+        ];
+        const names = Array.from(renderResults(input).matchAll(/<th scope="row"><a[^>]*>([^<]+)/g), ([, name]) => name);
+        expect(names).toEqual(['fast', 'slow', 'failed']);
+    });
+
     it('keeps the timing beside a mismatch for the measured version', () => {
         report.entries = [
             { ...pkg, passed: true, version: '2' },
