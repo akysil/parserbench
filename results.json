@@ -1,39 +1,39 @@
 {
     "trialResults": [
         {
-            "count": 1,
+            "count": 2,
             "entries": [
                 {
+                    "m2": 13.689528124990863,
+                    "mean": 68.77375000000029,
                     "options": {
                         "skipEmptyLines": "true"
                     },
                     "packageName": "papaparse",
-                    "version": "5.7.1",
-                    "m2": 0,
-                    "mean": 71.38999999999942
+                    "version": "5.7.1"
                 },
                 {
+                    "m2": 1.065800000019971,
+                    "mean": 59.95249999999578,
                     "options": {},
                     "packageName": "d3-dsv",
-                    "version": "3.0.2",
-                    "m2": 0,
-                    "mean": 60.68250000000262
+                    "version": "3.0.2"
                 },
                 {
+                    "m2": 26.956153125044874,
+                    "mean": 610.0362499999937,
                     "options": {},
                     "packageName": "csv-parse",
-                    "version": "7.0.3",
-                    "m2": 0,
-                    "mean": 613.7074999999968
+                    "version": "7.0.3"
                 },
                 {
+                    "m2": 2.0250781249648573,
+                    "mean": 55.111250000001746,
                     "options": {
                         "header": "() => []"
                     },
                     "packageName": "udsv",
-                    "version": "0.7.3",
-                    "m2": 0,
-                    "mean": 54.10500000001048
+                    "version": "0.7.3"
                 }
             ],
             "key": {
