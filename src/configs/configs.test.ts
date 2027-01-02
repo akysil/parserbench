@@ -15,6 +15,7 @@ describe('configs', () => {
             'jquery-csv',
             'csv-pipe',
             'supacsv',
+            'csvtojson',
         ]);
     });
 });
