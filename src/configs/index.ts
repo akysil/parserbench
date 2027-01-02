@@ -1,3 +1,3 @@
 export * from './configs';
-export * from './helpers';
-export * from './models';
+export { describeOptions, describeThrown, findConnector } from './helpers';
+export type { Config } from './models';

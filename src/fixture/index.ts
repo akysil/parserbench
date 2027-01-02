@@ -1,2 +1,2 @@
 export * from './fixture';
-export * from './models';
+export type { Fixture } from './models';
