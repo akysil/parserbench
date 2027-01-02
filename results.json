@@ -1,43 +1,100 @@
 {
     "trialResults": [
         {
-            "count": 4,
+            "count": 1,
             "entries": [
                 {
-                    "m2": 226.15066718756754,
-                    "mean": 73.0681249999925,
                     "options": {
                         "skipEmptyLines": "true"
                     },
                     "packageName": "papaparse",
-                    "version": "5.7.1"
+                    "version": "5.7.1",
+                    "m2": 0,
+                    "mean": 82.68499999999767
                 },
                 {
-                    "m2": 152.83416875030034,
-                    "mean": 63.47874999999658,
                     "options": {},
                     "packageName": "d3-dsv",
-                    "version": "3.0.2"
+                    "version": "3.0.2",
+                    "m2": 0,
+                    "mean": 75.65000000002328
                 },
                 {
-                    "m2": 18188.840679690722,
-                    "mean": 651.4943749999857,
                     "options": {},
                     "packageName": "csv-parse",
-                    "version": "7.0.3"
+                    "version": "7.0.3",
+                    "m2": 0,
+                    "mean": 751.9899999999907
                 },
                 {
-                    "m2": 232.60056718748794,
-                    "mean": 59.28687499999978,
                     "options": {
                         "header": "() => []"
                     },
                     "packageName": "udsv",
-                    "version": "0.7.3"
+                    "version": "0.7.3",
+                    "m2": 0,
+                    "mean": 67.48499999998603
+                },
+                {
+                    "options": {},
+                    "packageName": "hucre",
+                    "version": "1.4.0",
+                    "m2": 0,
+                    "mean": 264.0249999999942
+                },
+                {
+                    "options": {},
+                    "packageName": "@portable/csv",
+                    "version": "0.1.0",
+                    "m2": 0,
+                    "mean": 73.53999999997905
+                },
+                {
+                    "options": {},
+                    "packageName": "@vanillaes/csv",
+                    "version": "4.1.3",
+                    "m2": 0,
+                    "mean": 159.17999999999302
+                },
+                {
+                    "options": {},
+                    "packageName": "jquery-csv",
+                    "version": "1.0.40",
+                    "m2": 0,
+                    "mean": 505.375
+                },
+                {
+                    "options": {
+                        "header": "false"
+                    },
+                    "packageName": "csv-pipe",
+                    "version": "2.1.0",
+                    "m2": 0,
+                    "mean": 73.11000000004424
+                },
+                {
+                    "options": {
+                        "cast": "false",
+                        "header": "false"
+                    },
+                    "packageName": "supacsv",
+                    "version": "0.1.3",
+                    "m2": 0,
+                    "mean": 76.44000000000233
+                },
+                {
+                    "options": {
+                        "noheader": "true",
+                        "output": "\"csv\""
+                    },
+                    "packageName": "csvtojson",
+                    "version": "2.0.14",
+                    "m2": 0,
+                    "mean": 548.5449999999837
                 }
             ],
             "key": {
-                "codeSha": "0e93df0fbe63",
+                "codeSha": "85ae96b4a174",
                 "fixtureSha": "66deabb51924",
                 "runnerName": "Chromium 160.0.8195.19",
                 "taskName": "batchParseTime"
@@ -74,10 +131,60 @@
                     },
                     "packageName": "udsv",
                     "version": "0.7.3"
+                },
+                {
+                    "passed": true,
+                    "options": {},
+                    "packageName": "hucre",
+                    "version": "1.4.0"
+                },
+                {
+                    "passed": true,
+                    "options": {},
+                    "packageName": "@portable/csv",
+                    "version": "0.1.0"
+                },
+                {
+                    "passed": true,
+                    "options": {},
+                    "packageName": "@vanillaes/csv",
+                    "version": "4.1.3"
+                },
+                {
+                    "passed": true,
+                    "options": {},
+                    "packageName": "jquery-csv",
+                    "version": "1.0.40"
+                },
+                {
+                    "passed": true,
+                    "options": {
+                        "header": "false"
+                    },
+                    "packageName": "csv-pipe",
+                    "version": "2.1.0"
+                },
+                {
+                    "passed": true,
+                    "options": {
+                        "cast": "false",
+                        "header": "false"
+                    },
+                    "packageName": "supacsv",
+                    "version": "0.1.3"
+                },
+                {
+                    "passed": true,
+                    "options": {
+                        "noheader": "true",
+                        "output": "\"csv\""
+                    },
+                    "packageName": "csvtojson",
+                    "version": "2.0.14"
                 }
             ],
             "key": {
-                "codeSha": "29023d418825",
+                "codeSha": "2a5c26b6bca3",
                 "fixtureSha": "66deabb51924",
                 "runnerName": "Chromium 160.0.8195.19",
                 "taskName": "correctness"
