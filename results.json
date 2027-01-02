@@ -1,96 +1,96 @@
 {
     "trialResults": [
         {
-            "count": 1,
+            "count": 2,
             "entries": [
                 {
+                    "m2": 9.073800000039673,
+                    "mean": 84.81500000000233,
                     "options": {
                         "skipEmptyLines": "true"
                     },
                     "packageName": "papaparse",
-                    "version": "5.7.1",
-                    "m2": 0,
-                    "mean": 82.68499999999767
+                    "version": "5.7.1"
                 },
                 {
+                    "m2": 0.004049999999685678,
+                    "mean": 75.69500000002154,
                     "options": {},
                     "packageName": "d3-dsv",
-                    "version": "3.0.2",
-                    "m2": 0,
-                    "mean": 75.65000000002328
+                    "version": "3.0.2"
                 },
                 {
+                    "m2": 194.83379999981616,
+                    "mean": 761.859999999986,
                     "options": {},
                     "packageName": "csv-parse",
-                    "version": "7.0.3",
-                    "m2": 0,
-                    "mean": 751.9899999999907
+                    "version": "7.0.3"
                 },
                 {
+                    "m2": 5.3464500000609085,
+                    "mean": 69.11999999999534,
                     "options": {
                         "header": "() => []"
                     },
                     "packageName": "udsv",
-                    "version": "0.7.3",
-                    "m2": 0,
-                    "mean": 67.48499999998603
+                    "version": "0.7.3"
                 },
                 {
+                    "m2": 80.01124999992636,
+                    "mean": 270.34999999999127,
                     "options": {},
                     "packageName": "hucre",
-                    "version": "1.4.0",
-                    "m2": 0,
-                    "mean": 264.0249999999942
+                    "version": "1.4.0"
                 },
                 {
+                    "m2": 15.235200000102818,
+                    "mean": 76.29999999998836,
                     "options": {},
                     "packageName": "@portable/csv",
-                    "version": "0.1.0",
-                    "m2": 0,
-                    "mean": 73.53999999997905
+                    "version": "0.1.0"
                 },
                 {
+                    "m2": 79.12820000020503,
+                    "mean": 165.47000000000116,
                     "options": {},
                     "packageName": "@vanillaes/csv",
-                    "version": "4.1.3",
-                    "m2": 0,
-                    "mean": 159.17999999999302
+                    "version": "4.1.3"
                 },
                 {
+                    "m2": 71.58061250030644,
+                    "mean": 511.3575000000128,
                     "options": {},
                     "packageName": "jquery-csv",
-                    "version": "1.0.40",
-                    "m2": 0,
-                    "mean": 505.375
+                    "version": "1.0.40"
                 },
                 {
+                    "m2": 0.3528000000459608,
+                    "mean": 72.69000000001688,
                     "options": {
                         "header": "false"
                     },
                     "packageName": "csv-pipe",
-                    "version": "2.1.0",
-                    "m2": 0,
-                    "mean": 73.11000000004424
+                    "version": "2.1.0"
                 },
                 {
+                    "m2": 0.1081125000119093,
+                    "mean": 76.67250000001513,
                     "options": {
                         "cast": "false",
                         "header": "false"
                     },
                     "packageName": "supacsv",
-                    "version": "0.1.3",
-                    "m2": 0,
-                    "mean": 76.44000000000233
+                    "version": "0.1.3"
                 },
                 {
+                    "m2": 28.50125000013184,
+                    "mean": 552.3199999999924,
                     "options": {
                         "noheader": "true",
                         "output": "\"csv\""
                     },
                     "packageName": "csvtojson",
-                    "version": "2.0.14",
-                    "m2": 0,
-                    "mean": 548.5449999999837
+                    "version": "2.0.14"
                 }
             ],
             "key": {
