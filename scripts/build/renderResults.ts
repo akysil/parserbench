@@ -1,7 +1,7 @@
 import { escape, find, isEmpty, map, sortBy } from 'lodash-es';
 
 import { CONSTANTS } from '../../src/CONSTANTS';
-import { Fixture } from '../../src/fixture';
+import { Fixture } from '../../src/generateFixture';
 import { ResultEntry, Results, VerifyOutcome } from '../../src/models';
 
 import { CONSTANTS as BUILD_CONSTANTS } from './CONSTANTS';
@@ -33,7 +33,7 @@ const {
 } = LABELS;
 const number = new Intl.NumberFormat('en-US');
 
-function outcome({ result }: { result?: VerifyOutcome }): string {
+function formatOutcome({ result }: { result?: VerifyOutcome }): string {
     if (!result) return NOT_VERIFIED;
     if ('passed' in result) return PASS;
     const { error } = result;
@@ -42,7 +42,7 @@ function outcome({ result }: { result?: VerifyOutcome }): string {
     return error;
 }
 
-function settings({ id, options, packageName }: Pick<ResultEntry, 'options' | 'packageName'> & { id: string }): string {
+function renderOptions({ id, options, packageName }: Pick<ResultEntry, 'options' | 'packageName'> & { id: string }): string {
     if (!options) return NOT_RECORDED;
     const title = `${escape(packageName)} ${OPTIONS.toLowerCase()}`;
     const code = isEmpty(options) ? '{}' : `{\n${map(options, (value, name) => `    ${name}: ${value},\n`).join('')}}`;
@@ -70,12 +70,12 @@ export function renderResults({ fixture: { bytes, fixtureSha: current, rowCount 
                 const name = escape(packageName);
                 const release = escape(version);
                 const verification = find(report?.entries, { packageName, version });
-                const time = 'mean' in entry ? `<td class="time">${entry.mean.toFixed(2)}</td>` : `<td>${outcome({ result: entry })}</td>`;
+                const time = 'mean' in entry ? `<td class="time">${entry.mean.toFixed(2)}</td>` : `<td>${formatOutcome({ result: entry })}</td>`;
                 return `<tr>
                     <th scope="row"><a href="https://www.npmjs.com/package/${name}/v/${release}">${name}</a> <span>${release}</span></th>
                     ${time}
-                    <td>${outcome({ result: verification })}</td>
-                    <td>${settings({ id: `options-${trialIndex}-${entryIndex}`, options, packageName })}</td>
+                    <td>${formatOutcome({ result: verification })}</td>
+                    <td>${renderOptions({ id: `options-${trialIndex}-${entryIndex}`, options, packageName })}</td>
                 </tr>`;
             });
             return `<div class="comparison">

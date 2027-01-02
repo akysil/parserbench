@@ -1,12 +1,12 @@
 import packageJson from '../../../node_modules/papaparse/package.json' with { type: 'json' };
 
-import { connector } from './connector';
 import { options } from './options';
+import { parseCsv } from './parseCsv';
 
 const { name: packageName, version } = packageJson;
 
 export const papaparse = {
-    connector,
+    connector: parseCsv,
     options,
     packageName,
     version,

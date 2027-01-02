@@ -28,7 +28,7 @@ flowchart TD
 Dotted: schema or feedback.
 
 - [Configs](configs/): a connector, options, name, and version per package.
-- [Fixture](fixture/): the CSV and its expected rows.
+- [Fixture](generateFixture/): the CSV and its expected rows.
 - [Metrics](metrics/): what a trial measures.
 - [Verifications](verifications/): what is verified.
 - [Verify](verify/): runs a verification on every package, as a report.
@@ -36,7 +36,7 @@ Dotted: schema or feedback.
 - [Bundle](bundle.ts): a task, a metric or a verification, as one script any runtime can load.
 - [Models](models/): what units share: task, bundle, runner, and the types derived from the schema.
 - [Schema](schema.ts): Zod entities for every report and for `results.json`.
-- [Results](results/): reads, validates, accumulates and writes `results.json`.
+- [Results](updateResults/): reads, validates, accumulates and writes `results.json`.
 - [Runtimes](runtimes/): where a trial measures it.
 - [Trial](trial/): runs a metric on every package in rounds, as a report.
 

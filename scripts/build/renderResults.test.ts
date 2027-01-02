@@ -10,7 +10,7 @@ let trial: TrialResult;
 let report: VerifyReport;
 let pkg: Pick<ResultEntry, 'options' | 'packageName' | 'version'>;
 
-function textContent({ html }: { html: string }): string {
+function getText({ html }: { html: string }): string {
     return html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 }
 
@@ -28,7 +28,7 @@ describe(renderResults, () => {
 
     it('shows the package, mean, verification and test conditions together', () => {
         const html = renderResults(input);
-        const text = textContent({ html });
+        const text = getText({ html });
         expect(text).toContain(`${RUNTIME} ${trial.key.runnerName}`);
         expect(text).toContain(`${FIXTURE} ${trial.key.fixtureSha}`);
         expect(text).toContain(`${DATA_ROWS} 123`);
@@ -99,7 +99,7 @@ describe(renderResults, () => {
     it('shows each batch workload with only its own fixture details', () => {
         input.trialResults.push({ ...trial, key: { ...trial.key, fixtureSha: 'other', runnerName: 'Chromium 2' } });
         const html = renderResults(input);
-        const [current, other] = textContent({ html }).split(`${RUNTIME} Chromium 2`);
+        const [current, other] = getText({ html }).split(`${RUNTIME} Chromium 2`);
         expect(current).toContain(PASS);
         expect(current).toContain(DATA_ROWS);
         expect(current).toContain(INPUT);

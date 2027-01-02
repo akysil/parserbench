@@ -1,4 +1,4 @@
-import { Fixture } from '../fixture';
+import { Fixture } from '../generateFixture';
 import { Bundle, Failure, Runner, VerifyOutcome } from '../models';
 
 import { verify } from './verify';

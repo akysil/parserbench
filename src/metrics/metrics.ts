@@ -1,3 +1,3 @@
-import { batchParseTime } from './batchParseTime';
+import { defineBatchParseTime } from './defineBatchParseTime';
 
-export const metrics = [batchParseTime] as const;
+export const metrics = [defineBatchParseTime] as const;

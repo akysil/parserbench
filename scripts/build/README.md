@@ -8,4 +8,4 @@ flowchart LR
     renderResults -- HTML --> build
 ```
 
-Invalid [results](../../src/results/) or missing batch timings fail the build before it replaces the previous page.
+Invalid [results](../../src/updateResults/) or missing batch timings fail the build before it replaces the previous page.

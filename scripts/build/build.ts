@@ -1,7 +1,7 @@
 import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
-import { fixture } from '../../src/fixture';
-import { readResults } from '../../src/results';
+import { generateFixture } from '../../src/generateFixture';
+import { readResults } from '../../src/updateResults';
 
 import { CONSTANTS } from './CONSTANTS';
 import { LABELS } from './LABELS';
@@ -19,7 +19,7 @@ for (const slot of [STYLESHEET_IMPORT, RESULTS]) {
 }
 
 const stored = readResults();
-const { csv, fixtureSha, rowCount } = fixture();
+const { csv, fixtureSha, rowCount } = generateFixture();
 const results = renderResults({ ...stored, fixture: { bytes: Buffer.byteLength(csv), fixtureSha, rowCount } });
 const standalonePage = page.replace(STYLESHEET_IMPORT, () => stylesheet.trimEnd()).replace(RESULTS, () => results);
 

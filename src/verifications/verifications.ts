@@ -1,3 +1,3 @@
-import { correctness } from './correctness';
+import { defineCorrectness } from './defineCorrectness';
 
-export const verifications = [correctness] as const;
+export const verifications = [defineCorrectness] as const;

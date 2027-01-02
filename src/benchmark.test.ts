@@ -1,9 +1,9 @@
 import { benchmark } from './benchmark';
-import { Fixture } from './fixture';
+import { Fixture } from './generateFixture';
 import { Bundle, Runner, Task } from './models';
 
-vi.mock('./fixture', () => ({
-    fixture: (): Fixture => data,
+vi.mock('./generateFixture', () => ({
+    generateFixture: (): Fixture => data,
 }));
 vi.mock('./bundle', () => ({
     bundle: ({ taskName }: Task): Promise<Bundle> => Promise.resolve({ args: {}, codeSha: 'code', script: 'script', taskName }),

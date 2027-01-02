@@ -1,3 +1,3 @@
-import { chromium } from './chromium';
+import { launchChromium } from './launchChromium';
 
-export const runtimes = [chromium] as const;
+export const runtimes = [launchChromium] as const;

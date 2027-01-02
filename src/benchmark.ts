@@ -1,7 +1,7 @@
 import { over } from 'lodash-es';
 
 import { bundle } from './bundle';
-import { fixture } from './fixture';
+import { generateFixture } from './generateFixture';
 import { metrics } from './metrics';
 import { TrialReport, VerifyReport } from './models';
 import { runtimes } from './runtimes';
@@ -10,7 +10,7 @@ import { verifications } from './verifications';
 import { verify } from './verify';
 
 export async function benchmark(): Promise<{ trialReports: TrialReport[]; verifyReports: VerifyReport[] }> {
-    const data = fixture();
+    const data = generateFixture();
     const metricBundles = await Promise.all(over(metrics)(data).map(bundle));
     const verificationBundles = await Promise.all(over(verifications)(data).map(bundle));
     const trialReports: TrialReport[] = [];
