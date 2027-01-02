@@ -3,7 +3,7 @@ import { ResultEntry, TrialResult, VerifyReport } from '../../src/models';
 import { LABELS } from './LABELS';
 import { renderResults } from './renderResults';
 
-const { DATA_ROWS, FIXTURE, INPUT, MB, MISSING_RESULTS, NOT_RECORDED, NOT_VERIFIED, PASS, RUNTIME, TRIALS } = LABELS;
+const { CORRECTNESS, DATA_ROWS, FIXTURE, INPUT, MB, MISSING_RESULTS, NOT_RECORDED, NOT_VERIFIED, OPTIONS, PASS, RUNTIME, TRIALS } = LABELS;
 
 let input: Parameters<typeof renderResults>[0];
 let trial: TrialResult;
@@ -34,7 +34,7 @@ describe(renderResults, () => {
         expect(text).toContain(`${DATA_ROWS} 123`);
         expect(text).toContain(`${INPUT} 1.0 ${MB}`);
         expect(text).toContain(`${TRIALS} ${trial.count}`);
-        expect(text).toMatch(new RegExp(`csv 1\\.0\\.0 .*12\\.35 ${PASS}`));
+        expect(text).toContain(`${CORRECTNESS} ${OPTIONS} csv 1.0.0 12.35 ${PASS} `);
         expect(html).toContain('href="https://www.npmjs.com/package/csv/v/1.0.0"');
         expect(html).toContain('class="time"');
     });
@@ -63,6 +63,16 @@ describe(renderResults, () => {
         const html = renderResults(input);
         expect(html).toContain(NOT_RECORDED);
         expect(html).not.toContain('<dialog');
+    });
+
+    it('sorts by parse time, with timing errors last', () => {
+        trial.entries = [
+            { ...pkg, error: 'timeout', packageName: 'failed' },
+            { ...pkg, m2: 0, mean: 20, packageName: 'slow' },
+            { ...pkg, m2: 0, mean: 3, packageName: 'fast' },
+        ];
+        const names = Array.from(renderResults(input).matchAll(/<th scope="row"><a[^>]*>([^<]+)/g), ([, name]) => name);
+        expect(names).toEqual(['fast', 'slow', 'failed']);
     });
 
     it('keeps the timing beside a mismatch for the measured version', () => {

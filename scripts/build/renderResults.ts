@@ -1,4 +1,4 @@
-import { escape, find, isEmpty, map } from 'lodash-es';
+import { escape, find, isEmpty, map, sortBy } from 'lodash-es';
 
 import { CONSTANTS } from '../../src/CONSTANTS';
 import { Fixture } from '../../src/fixture';
@@ -65,7 +65,7 @@ export function renderResults({ fixture: { bytes, fixtureSha: current, rowCount 
         .map(({ count, entries, key: { fixtureSha, runnerName } }, trialIndex) => {
             const runtime = escape(runnerName);
             const report = find(verifyReports, { key: { fixtureSha, runnerName, taskName: verificationTask } });
-            const rows = entries.map((entry, entryIndex) => {
+            const rows = sortBy(entries, 'mean').map((entry, entryIndex) => {
                 const { options, packageName, version } = entry;
                 const name = escape(packageName);
                 const release = escape(version);
@@ -73,9 +73,9 @@ export function renderResults({ fixture: { bytes, fixtureSha: current, rowCount 
                 const time = 'mean' in entry ? `<td class="time">${entry.mean.toFixed(2)}</td>` : `<td>${outcome({ result: entry })}</td>`;
                 return `<tr>
                     <th scope="row"><a href="https://www.npmjs.com/package/${name}/v/${release}">${name}</a> <span>${release}</span></th>
-                    <td>${settings({ id: `options-${trialIndex}-${entryIndex}`, options, packageName })}</td>
                     ${time}
                     <td>${outcome({ result: verification })}</td>
+                    <td>${settings({ id: `options-${trialIndex}-${entryIndex}`, options, packageName })}</td>
                 </tr>`;
             });
             return `<div class="comparison">
@@ -89,9 +89,9 @@ export function renderResults({ fixture: { bytes, fixtureSha: current, rowCount 
                     <table aria-label="${CSV_PARSERS_IN} ${runtime}">
                         <thead><tr>
                             <th scope="col">${LIBRARY}</th>
-                            <th scope="col">${OPTIONS}</th>
                             <th scope="col">${BATCH_PARSE_TIME} <span>${MS}</span></th>
                             <th scope="col">${CORRECTNESS}</th>
+                            <th scope="col">${OPTIONS}</th>
                         </tr></thead>
                         <tbody>${rows.join('')}</tbody>
                     </table>
