@@ -11,7 +11,7 @@ describe(parseCsv, () => {
         rows = [['a'], ['1']];
     });
 
-    it('returns rows as arrays of strings', () => {
-        expect(parseCsv({ csv: 'csv' })).toBe(rows);
+    it('returns rows as arrays of strings', async () => {
+        expect(await parseCsv({ csv: 'csv' })).toBe(rows);
     });
 });

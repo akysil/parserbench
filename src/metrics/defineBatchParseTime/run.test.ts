@@ -6,9 +6,9 @@ vi.mock('../../configs', () => ({
     findConnector: ({ packageName }: { packageName: string }): string => `connector of ${packageName}`,
 }));
 vi.mock('./time', () => ({
-    time: (input: unknown): TrialOutcome => {
+    time: (input: unknown): Promise<TrialOutcome> => {
         calls.push(input);
-        return { value: 1 };
+        return Promise.resolve({ value: 1 });
     },
 }));
 
@@ -19,8 +19,8 @@ describe(run, () => {
         calls = [];
     });
 
-    it("times the named package's connector", () => {
-        expect(run({ csv: 'csv', packageName: 'a' })).toEqual({ value: 1 });
+    it("times the named package's connector", async () => {
+        expect(await run({ csv: 'csv', packageName: 'a' })).toEqual({ value: 1 });
         expect(calls).toEqual([{ connector: 'connector of a', csv: 'csv' }]);
     });
 });
