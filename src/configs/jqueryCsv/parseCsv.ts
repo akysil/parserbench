@@ -1,5 +1,5 @@
 import { toArrays } from 'jquery-csv';
 
-export function parseCsv({ csv }: { csv: string }): string[][] {
+export async function parseCsv({ csv }: { csv: string }): Promise<string[][]> {
     return toArrays(csv);
 }

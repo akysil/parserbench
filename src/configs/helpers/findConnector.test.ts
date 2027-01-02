@@ -12,7 +12,7 @@ let configs: Config[];
 
 describe(findConnector, () => {
     beforeEach(() => {
-        configs = [{ connector: (): string[][] => [], options: {}, packageName: 'a', version: '1.0.0' }];
+        configs = [{ connector: (): Promise<string[][]> => Promise.resolve([]), options: {}, packageName: 'a', version: '1.0.0' }];
     });
 
     it("returns the named package's connector", () => {

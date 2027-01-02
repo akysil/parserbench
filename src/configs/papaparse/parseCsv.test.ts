@@ -11,7 +11,7 @@ describe(parseCsv, () => {
         rows = [['a'], ['1']];
     });
 
-    it('returns rows without the empty one after the final line break', () => {
-        expect(parseCsv({ csv: 'csv' })).toEqual(rows);
+    it('returns rows without the empty one after the final line break', async () => {
+        expect(await parseCsv({ csv: 'csv' })).toEqual(rows);
     });
 });

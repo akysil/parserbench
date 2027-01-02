@@ -12,7 +12,7 @@ describe(parseCsv, () => {
         rows = [['a'], ['1']];
     });
 
-    it('returns every row, including the header', () => {
-        expect(parseCsv({ csv: 'csv' })).toEqual(rows);
+    it('returns every row, including the header', async () => {
+        expect(await parseCsv({ csv: 'csv' })).toEqual(rows);
     });
 });
