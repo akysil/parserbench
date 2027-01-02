@@ -1,4 +1,4 @@
 import { benchmark } from '../src/benchmark';
-import { results } from '../src/results';
+import { updateResults } from '../src/updateResults';
 
-results(await benchmark());
+updateResults(await benchmark());

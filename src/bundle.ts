@@ -2,8 +2,8 @@ import { fileURLToPath } from 'node:url';
 
 import { build } from 'esbuild';
 
+import { hash } from './hash';
 import { Bundle, Task } from './models';
-import { sha } from './sha';
 
 // Code that shapes the numbers: rounds, order, median, timeout, launch flags.
 const harness = build({
@@ -25,5 +25,5 @@ export async function bundle<R>({ entry, ...task }: Task<R>): Promise<Bundle<R>>
             outputFiles: [{ text: harnessScript }],
         },
     ] = await Promise.all([build({ bundle: true, entryPoints: [entry], format: 'esm', write: false }), harness]);
-    return { ...task, codeSha: sha({ value: script + harnessScript }), script };
+    return { ...task, codeSha: hash({ value: script + harnessScript }), script };
 }

@@ -5,8 +5,8 @@ import { bundle } from './bundle';
 vi.mock('esbuild', () => ({
     build: ({ stdin }: BuildOptions): Promise<{ outputFiles: { text: string }[] }> => Promise.resolve({ outputFiles: [{ text: stdin ? 'harness' : script }] }),
 }));
-vi.mock('./sha', () => ({
-    sha: ({ value }: { value: string }): string => `sha of ${value}`,
+vi.mock('./hash', () => ({
+    hash: ({ value }: { value: string }): string => `sha of ${value}`,
 }));
 
 let script: string;

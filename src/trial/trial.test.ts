@@ -1,7 +1,7 @@
-import { Fixture } from '../fixture';
+import { Fixture } from '../generateFixture';
 import { Bundle, Runner, TrialOutcome } from '../models';
 
-import { rounds } from './rounds';
+import { runRounds } from './runRounds';
 import { trial } from './trial';
 
 vi.mock('../configs', () => ({
@@ -12,13 +12,13 @@ vi.mock('../configs', () => ({
     ],
     describeOptions: ({ options }: { options: Record<string, string> }): Record<string, string> => options,
 }));
-vi.mock('./rounds', () => ({
-    rounds: vi.fn(() => Promise.resolve(tallies)),
+vi.mock('./runRounds', () => ({
+    runRounds: vi.fn(() => Promise.resolve(tallies)),
 }));
 
 let data: Fixture;
 let bundled: Bundle<TrialOutcome>;
-let tallies: Awaited<ReturnType<typeof rounds>>;
+let tallies: Awaited<ReturnType<typeof runRounds>>;
 let runner: Runner<TrialOutcome>;
 
 describe(trial, () => {
@@ -38,7 +38,7 @@ describe(trial, () => {
             ],
             key: { codeSha: 'code', fixtureSha: 'fixture', runnerName: 'Chromium 1', taskName: 'task' },
         });
-        expect(rounds).toHaveBeenCalledWith({ packageNames: ['a', 'b', 'c'], run: runner.run });
+        expect(runRounds).toHaveBeenCalledWith({ packageNames: ['a', 'b', 'c'], run: runner.run });
     });
 
     it('reports an error in place of the median', async () => {
