@@ -1,8 +1,14 @@
 {
     "dependencies": {
+        "@portable/csv": "^0.1.0",
+        "@vanillaes/csv": "^4.1.3",
         "csv-parse": "^7.0.3",
+        "csv-pipe": "^2.1.0",
         "d3-dsv": "^3.0.2",
+        "hucre": "^1.4.0",
+        "jquery-csv": "^1.0.40",
         "papaparse": "^5.7.1",
+        "supacsv": "^0.1.3",
         "udsv": "^0.7.3"
     },
     "description": "Benchmarks for npm CSV parsers",
